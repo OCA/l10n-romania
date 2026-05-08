@@ -18,9 +18,16 @@ msgstr ""
 "X-Generator: Poedit 3.0.1\n"
 
 #. module: l10n_ro_account_edit_currency_rate
-#: model:ir.model,name:l10n_ro_account_edit_currency_rate.model_res_currency
-msgid "Currency"
-msgstr "Monedă"
+#: model:ir.model.fields,field_description:l10n_ro_account_edit_currency_rate.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_ro_account_edit_currency_rate.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_ro_account_edit_currency_rate
+#: model:ir.model.fields,field_description:l10n_ro_account_edit_currency_rate.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_ro_account_edit_currency_rate.field_sale_order_line__id
+msgid "ID"
+msgstr ""
 
 #. module: l10n_ro_account_edit_currency_rate
 #: model:ir.model,name:l10n_ro_account_edit_currency_rate.model_account_move
@@ -28,13 +35,15 @@ msgid "Journal Entry"
 msgstr "Notă contabilă"
 
 #. module: l10n_ro_account_edit_currency_rate
-#: model:ir.model,name:l10n_ro_account_edit_currency_rate.model_account_move_line
-msgid "Journal Item"
-msgstr "Element jurnal"
+#: model:ir.model,name:l10n_ro_account_edit_currency_rate.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
 
-#. module: l10n_ro_account_edit_currency_rate
-#: model:ir.model.fields,field_description:l10n_ro_account_edit_currency_rate.field_account_bank_statement_line__l10n_ro_currency_rate
-#: model:ir.model.fields,field_description:l10n_ro_account_edit_currency_rate.field_account_move__l10n_ro_currency_rate
-#: model:ir.model.fields,field_description:l10n_ro_account_edit_currency_rate.field_account_payment__l10n_ro_currency_rate
-msgid "Romania - Currency Rate"
-msgstr "România - Cursul valutar"
+#~ msgid "Currency"
+#~ msgstr "Monedă"
+
+#~ msgid "Journal Item"
+#~ msgstr "Element jurnal"
+
+#~ msgid "Romania - Currency Rate"
+#~ msgstr "România - Cursul valutar"
