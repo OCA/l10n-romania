@@ -86,7 +86,7 @@ msgstr "Nume afișat"
 #. module: l10n_ro_stock_account_landed_cost
 #: model:ir.model.fields.selection,name:l10n_ro_stock_account_landed_cost.selection__stock_landed_cost__l10n_ro_cost_type__excise
 msgid "Excise"
-msgstr ""
+msgstr "Accize"
 
 #. module: l10n_ro_stock_account_landed_cost
 #: model:ir.model.fields,help:l10n_ro_stock_account_landed_cost.field_stock_landed_cost__l10n_ro_only_on_distributed_lines
@@ -211,7 +211,7 @@ msgstr "Mișcare stoc"
 #. module: l10n_ro_stock_account_landed_cost
 #: model:ir.model.fields.selection,name:l10n_ro_stock_account_landed_cost.selection__stock_landed_cost__l10n_ro_cost_type__transport
 msgid "Transport"
-msgstr ""
+msgstr "Transport"
 
 #. module: l10n_ro_stock_account_landed_cost
 #: model:ir.model,name:l10n_ro_stock_account_landed_cost.model_stock_valuation_adjustment_lines
