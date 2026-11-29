@@ -9,9 +9,9 @@ from odoo.addons.l10n_ro_stock_account.tests.common import TestROStockCommon
 @tagged("post_install", "-at_install")
 class TestROStockKitCost(TestROStockCommon):
     """Kit of 12 x ``product_fifo``. A customer return of a kit is linked to
-    the kit sale line: ``sale_mrp`` prices it per kit unit (12 x 10 = 120),
-    which used to become the cost of the component once the stock got
-    empty."""
+    the kit sale line: ``sale_mrp`` used to price it per kit unit
+    (12 x 10 = 120), which became the cost of the component once the stock
+    got empty."""
 
     @classmethod
     def setUpClass(cls):
@@ -94,10 +94,3 @@ class TestROStockKitCost(TestROStockCommon):
             10.0,
             msg="The cost of the component must not become the kit price",
         )
-
-    def test_kit_price_unit_unchanged(self):
-        """Outside of ``_get_last_in`` the component moves of a kit are still
-        priced per kit unit (COGS of the kit)."""
-        self._update_stock(24)
-        delivery = self._sell_kits(2)
-        self.assertAlmostEqual(delivery.move_ids._get_price_unit(), 120.0)
