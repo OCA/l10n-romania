@@ -414,6 +414,9 @@ class TestDVI(TestROStockCommon):
         dvi.customs_duty_product_id.categ_id.property_account_expense_categ_id = False
         dvi.customs_duty_product_id.property_account_expense_id = False
         dvi = dvi.save()
+        # the price difference is credited on the customs VAT account of the
+        # DVI; without it, it falls back to the product account
+        dvi.customs_vat_account_id = False
         with self.assertRaises(
             ValidationError, msg="Expense account is not set on product Custom Duty"
         ):
@@ -485,3 +488,120 @@ class TestDVI(TestROStockCommon):
         )
         self.assertEqual(dvi.journal_id.type, "general")
         self.assertTrue(dvi.customs_duty_account_id)
+
+    def test_dvi_customs_currency_rate(self):
+        """Base and VAT of a foreign invoice use the customs rate of the DVI."""
+        eur = self.env.ref("base.EUR")
+        eur.active = True
+        company = self.env.company
+        self.env["res.currency.rate"].search(
+            [("currency_id", "=", eur.id), ("company_id", "in", [company.id, False])]
+        ).unlink()
+        # 1 RON = 0.2 EUR -> 5 RON / EUR on the invoice
+        self.env["res.currency.rate"].create(
+            {"currency_id": eur.id, "name": "2026-01-01", "rate": 0.2}
+        )
+        bill = self.env["account.move"].create(
+            {
+                "move_type": "in_invoice",
+                "partner_id": self.supplier_1.id,
+                "invoice_date": "2026-01-10",
+                "date": "2026-01-10",
+                "currency_id": eur.id,
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": self.product_fifo.id,
+                            "quantity": 10,
+                            "price_unit": 100,
+                            "tax_ids": [(6, 0, [])],
+                        },
+                    )
+                ],
+            }
+        )
+        dvi = self.env["l10n.ro.account.dvi"].create(
+            {
+                "name": "DVI EUR",
+                "date": "2026-01-10",
+                "tax_id": self.tax_id[:1].id,
+                "invoice_ids": [(6, 0, bill.ids)],
+            }
+        )
+        dvi.line_ids.line_qty = 10
+        self.assertEqual(dvi.customs_currency_id, eur)
+        self.assertAlmostEqual(dvi.customs_currency_rate, 5.0)
+        self.assertAlmostEqual(dvi.invoice_base_value, 5000.0)
+
+        dvi.customs_currency_rate = 4.9765
+        self.assertAlmostEqual(dvi.invoice_base_value, 4976.5)
+        tax = self.tax_id[:1].compute_all(4976.5)
+        self.assertAlmostEqual(
+            dvi.invoice_tax_value, tax["total_included"] - tax["total_excluded"]
+        )
+        self.assertAlmostEqual(dvi.total_base_tax_value, 4976.5)
+
+    def test_dvi_broker_partner_accounts(self):
+        """Paid by a broker: duty/commission/VAT go to 462 with the partner."""
+        purchase = self.env["purchase.order"]
+        for value in self.make_purchase():
+            purchase |= self.create_purchase(value)
+        broker = self.env["res.partner"].create({"name": "Comisionar vamal"})
+        account_462 = self.env["account.account"].search(
+            [("code", "=like", "462%"), ("company_ids", "in", self.env.company.ids)],
+            order="code",
+            limit=1,
+        )
+        account_462.reconcile = True
+        dvi = self.env["l10n.ro.account.dvi"].create(
+            {
+                "name": "DVI broker",
+                "tax_id": self.tax_id[:1].id,
+                "journal_id": self.journal_id.id,
+                "customs_duty_value": 100,
+                "customs_commission_value": 50,
+                "invoice_ids": [(6, 0, purchase.invoice_ids.ids)],
+            }
+        )
+        dvi.customs_payment_type = "broker"
+        self.assertEqual(dvi.customs_duty_account_id, account_462)
+        self.assertEqual(dvi.customs_vat_account_id, account_462)
+        self.assertEqual(dvi.customs_commission_account_id, account_462)
+        with self.assertRaises(ValidationError):
+            dvi.button_post()
+        dvi.customs_partner_id = broker
+        for line in dvi.line_ids:
+            line.line_qty = line.qty
+        dvi.button_post()
+        lc = dvi.landed_cost_ids
+        lc.button_validate()
+        lines_462 = lc.account_move_id.line_ids.filtered(
+            lambda line: line.account_id == account_462
+        )
+        self.assertTrue(lines_462)
+        self.assertEqual(lines_462.partner_id, broker)
+        self.assertAlmostEqual(
+            -sum(lines_462.mapped("balance")),
+            dvi.customs_duty_value + dvi.customs_commission_value + dvi.total_tax_value,
+            places=1,
+        )
+
+    def test_dvi_hs_code_summary(self):
+        """Lines carry an editable NC code and are summed per code."""
+        purchase = self.env["purchase.order"]
+        for value in self.make_purchase():
+            purchase |= self.create_purchase(value)
+        dvi = self.env["l10n.ro.account.dvi"].create(
+            {
+                "name": "DVI NC",
+                "tax_id": self.tax_id[:1].id,
+                "invoice_ids": [(6, 0, purchase.invoice_ids.ids)],
+            }
+        )
+        dvi.line_ids.write({"hs_code": "22030001"})
+        for line in dvi.line_ids:
+            line.line_qty = line.qty
+        self.assertIn("22030001", dvi.hs_code_summary)
+        self.assertNotIn("(no NC code)", dvi.hs_code_summary)
