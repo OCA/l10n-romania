@@ -171,7 +171,7 @@ class AccountInvoiceDVI(models.Model):
         help="Currency of the invoices declared in customs. "
         "Starts from the currency of the selected invoices.",
     )
-    is_foreign_currency = fields.Boolean(compute="_compute_customs_currency_id")
+    is_foreign_currency = fields.Boolean(compute="_compute_is_foreign_currency")
     customs_currency_rate = fields.Float(
         string="Customs Exchange Rate",
         digits=(12, 6),
@@ -265,6 +265,10 @@ class AccountInvoiceDVI(models.Model):
                 )
             elif not dvi.customs_currency_id:
                 dvi.customs_currency_id = dvi.company_id.currency_id
+
+    @api.depends("customs_currency_id", "company_id")
+    def _compute_is_foreign_currency(self):
+        for dvi in self:
             dvi.is_foreign_currency = bool(
                 dvi.customs_currency_id
                 and dvi.customs_currency_id != dvi.company_id.currency_id
