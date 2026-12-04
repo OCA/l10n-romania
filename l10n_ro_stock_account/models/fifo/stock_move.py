@@ -207,7 +207,7 @@ class StockMove(models.Model):
                         move_line.quantity_product_uom,
                         lot=move_line.lot_id,
                         at_date=move.date,
-                        location=move_line.location_dest_id,
+                        location=move_line.location_id,
                     )
                 move.value = value
         # AVG: mark outgoing moves that consumed more than the on-hand qty
@@ -414,11 +414,23 @@ class StockMove(models.Model):
         # it by ``product_qty``), so it needs no conversion.
         unit_value = fifo_item["value"] / fifo_quantity
         if uom.compare(fifo_quantity, quantity) < 0:
-            new_move_vals_list = move._split(fifo_quantity)
+            new_move_vals_list = move.with_context(l10n_ro_fifo_split=True)._split(
+                fifo_quantity
+            )
             if not new_move_vals_list:
-                # Nothing could be split off; leave the quantity on the
-                # original move instead of losing it.
-                return fifo_split_vals_list, quantity
+                # A move that cannot be split here would keep the whole quantity
+                # without any FIFO value: no ``value_manual``, no ``price_unit``
+                # and no tracking, and ``_set_value`` would then value it out of
+                # the stack. A flow that refuses the split (repair does it for
+                # its own moves) has to allow it for ``l10n_ro_fifo_split``.
+                raise UserError(
+                    self.env._(
+                        "The move %(move)s for %(product)s cannot be split per"
+                        " FIFO layer, so it cannot be valued.",
+                        move=move.reference or move.display_name,
+                        product=move.product_id.display_name,
+                    )
+                )
             new_move_vals_list[0].update(
                 {
                     "value_manual": fifo_item["value"],

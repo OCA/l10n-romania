@@ -861,6 +861,9 @@ class StockScenario:
             ("company_id", "=", self.env.company.id),
             ("default_location_src_id", "=", picking_values["location"].id),
             ("default_location_dest_id.usage", "=", oper_type),
+            # ``repair`` adds its own operation type from stock to production,
+            # which the consumption scenarios must not pick up.
+            ("code", "!=", "repair_operation"),
         ]
         if picking_values.get("location1"):
             domain.append(
