@@ -77,9 +77,9 @@ class StockMove(models.Model):
             move.remaining_qty = 0
             if move.location_dest_id._should_be_valued():
                 location = move.location_dest_id
-                remaining_by_product = move.product_id._get_remaining_moves_ro(
-                    location=location
-                )
+                remaining_by_product = move.product_id.with_company(
+                    move.company_id
+                )._get_remaining_moves_ro(location=location)
                 move.remaining_qty = remaining_by_product.get(move.product_id, {}).get(
                     move, 0
                 )
@@ -156,8 +156,13 @@ class StockMove(models.Model):
             for move in moves_out_fifo_splitted:
                 move._set_quantity_done(move.quantity)
                 move.picked = True
+            # These moves now carry the value of their FIFO slice, zero
+            # included: ``_set_value`` must keep it, not walk the stack again.
             res += super(
-                StockMove, ro_fifo_moves_out + moves_out_fifo_splitted
+                StockMove,
+                (ro_fifo_moves_out + moves_out_fifo_splitted).with_context(
+                    l10n_ro_fifo_split_valued=True
+                ),
             )._action_done(cancel_backorder=cancel_backorder)
         return res
 
@@ -192,18 +197,22 @@ class StockMove(models.Model):
                     if move.price_unit:
                         move.value = -(move.price_unit * move._get_valued_qty())
                     continue
-                if move.value_manual:
+                if move.value_manual or self.env.context.get(
+                    "l10n_ro_fifo_split_valued"
+                ):
                     # The split carries the FIFO slice as a magnitude; these
                     # are all outgoing moves, which Odoo 20 stores negative.
                     move.value = -move.value_manual
                     continue
                 value = 0
                 for move_line in move.move_line_ids:
-                    value += move.product_id._run_fifo_value(
+                    value += move.product_id.with_company(
+                        move.company_id
+                    )._run_fifo_value(
                         move_line.quantity_product_uom,
                         lot=move_line.lot_id,
                         at_date=move.date,
-                        location=move_line.location_dest_id,
+                        location=move_line.location_id,
                     )
                 # Odoo 20 stores the value of an outgoing move negative, the
                 # way core does two lines up in its own FIFO branch.
@@ -330,9 +339,11 @@ class StockMove(models.Model):
             quantity_to_ship = move.uom_id._compute_quantity(
                 move.quantity, move.product_id.uom_id, round=False
             )
-            fifo_list = move.product_id.with_context(
-                location=move.location_id.ids
-            )._run_fifo_layers(quantity_to_ship, location=move.location_id)
+            fifo_list = (
+                move.product_id.with_company(move.company_id)
+                .with_context(location=move.location_id.ids)
+                ._run_fifo_layers(quantity_to_ship, location=move.location_id)
+            )
             quantity = quantity_to_ship
             vals_before = len(fifo_split_vals_list)
             while quantity >= move.quantity and fifo_list:
@@ -388,11 +399,23 @@ class StockMove(models.Model):
         if move.product_id.uom_id.compare(fifo_quantity, 0) <= 0:
             return fifo_split_vals_list, quantity
         if move.product_id.uom_id.compare(fifo_quantity, quantity) < 0:
-            new_move_vals_list = move._split(fifo_quantity)
+            new_move_vals_list = move.with_context(l10n_ro_fifo_split=True)._split(
+                fifo_quantity
+            )
             if not new_move_vals_list:
-                # Nothing could be split off; leave the quantity on the
-                # original move instead of losing it.
-                return fifo_split_vals_list, quantity
+                # A move that cannot be split here would keep the whole quantity
+                # without any FIFO value: no ``value_manual``, no ``price_unit``
+                # and no tracking, and ``_set_value`` would then value it out of
+                # the stack. A flow that refuses the split (repair does it for
+                # its own moves) has to allow it for ``l10n_ro_fifo_split``.
+                raise UserError(
+                    self.env._(
+                        "The move %(move)s for %(product)s cannot be split per"
+                        " FIFO layer, so it cannot be valued.",
+                        move=move.reference or move.display_name,
+                        product=move.product_id.display_name,
+                    )
+                )
             new_move_vals_list[0].update(
                 {
                     "value_manual": fifo_item["value"],
@@ -529,7 +552,8 @@ class StockMove(models.Model):
                         self.reference or self.name,
                     ),
                     "journal_id": journal.id,
-                    "date": fields.Date.context_today(self),
+                    "date": self.env.context.get("force_period_date")
+                    or fields.Date.context_today(self),
                     "fifo_neg_origin_move_id": self.id,
                     "line_ids": [Command.create(v) for v in line_vals],
                 }
@@ -539,38 +563,20 @@ class StockMove(models.Model):
         return adjust
 
     def _fifo_neg_build_adjust_lines(self, out_move, delta):
-        """Journal lines for the negative stock correction.
-        delta > 0: the outgoing move was undervalued; we add the difference
-                   to the variation/COGS account and credit the stock account.
-        delta < 0: the outgoing move was overvalued; we invert the direction."""
-        accounts = out_move.product_id._get_product_accounts()
-        stock_acc = out_move.location_id.valuation_account_id or accounts.get(
-            "stock_valuation"
+        """Journal lines for the negative stock correction of ``out_move``.
+
+        The correction is a top-up of the move's own entry, so it posts on the
+        same accounts, picked by its Romanian move type: expense / stock for a
+        delivery, the two stock accounts for an internal transfer, and so on.
+        An overvalued move (``delta < 0``) is corrected in red (storno)."""
+        lines = out_move._get_l10n_ro_move_line_vals_list(
+            out_move._get_l10n_ro_move_type_account_list(), [], forced_value=delta
         )
-        variation_acc = accounts.get("stock_variation") or accounts.get("expense")
-        if not stock_acc or not variation_acc:
-            return []
-        amount = abs(delta)
         label = self.env._(
             "FIFO location compensation: %(product)s / %(loc)s",
             product=out_move.product_id.display_name,
             loc=out_move.location_id.display_name,
         )
-        debit_acc = variation_acc if delta > 0 else stock_acc
-        credit_acc = stock_acc if delta > 0 else variation_acc
-        return [
-            {
-                "account_id": debit_acc.id,
-                "name": label,
-                "debit": amount,
-                "credit": 0,
-                "product_id": out_move.product_id.id,
-            },
-            {
-                "account_id": credit_acc.id,
-                "name": label,
-                "debit": 0,
-                "credit": amount,
-                "product_id": out_move.product_id.id,
-            },
-        ]
+        for line in lines:
+            line["name"] = label
+        return lines

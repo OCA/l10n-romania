@@ -1,3 +1,11 @@
+## 20.0.1.2.0
+
+- **The negative stock compensation posts on the accounts of the move it
+  corrects.** It always went to the expense account, so an internal transfer
+  out of an empty warehouse was corrected on 607 instead of between the two
+  stock accounts. It now reuses the accounts of the move's Romanian type, in
+  red when the move was overvalued, and takes `force_period_date` as its date.
+
 ## 19.0.1.11.0
 
 - Fix an internal transfer expensing the goods instead of handing them over to
