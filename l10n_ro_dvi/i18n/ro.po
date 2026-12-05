@@ -19,6 +19,12 @@ msgstr ""
 "X-Generator: Weblate 5.15.2\n"
 
 #. module: l10n_ro_dvi
+#. odoo-python
+#: code:addons/l10n_ro_dvi/models/l10n_ro_account_dvi.py:0
+msgid "(no NC code)"
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_duty_product_id
 msgid ""
 "A product type service with l10n_ro_custom_duty checked (purchase tab).  "
@@ -29,6 +35,32 @@ msgstr ""
 "cumpărare). Înregistrarea în jurnal pentru taxe va folosi acest produs și "
 "TVA implicit pentru taxe vamale și factură -pentru a o găsi în declarație "
 "bazată pe etichete"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_vat_account_id
+msgid ""
+"Account credited with the VAT paid at customs, against the deductible VAT "
+"(usually 446x). Starts from the customs duty account."
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_commission_account_id
+msgid ""
+"Account credited with the customs commission (usually 447x). Starts from the "
+"expense account of the customs commission product."
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_duty_account_id
+msgid ""
+"Account credited with the customs duty (usually 446x). Starts from the "
+"expense account of the customs duty product."
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model_terms:ir.ui.view,arch_db:l10n_ro_dvi.view_account_dvi_form
+msgid "Accounts"
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__message_needaction
@@ -70,6 +102,12 @@ msgid "Balance"
 msgstr "Sold"
 
 #. module: l10n_ro_dvi
+#. odoo-python
+#: code:addons/l10n_ro_dvi/models/l10n_ro_account_dvi.py:0
+msgid "Base"
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi_line__base_amount
 msgid "Base Amount"
 msgstr "Suma de bază"
@@ -83,6 +121,13 @@ msgstr ""
 "comision."
 
 #. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi_line__hs_code
+msgid ""
+"Combined Nomenclature (HS / Intrastat) code declared in customs. Starts from "
+"the product."
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model:ir.model,name:l10n_ro_dvi.model_res_company
 msgid "Companies"
 msgstr "Companii"
@@ -92,6 +137,11 @@ msgstr "Companii"
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi_line__company_id
 msgid "Company"
 msgstr "Companie"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields.selection,name:l10n_ro_dvi.selection__l10n_ro_account_dvi__customs_payment_type__direct
+msgid "Company pays customs"
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model,name:l10n_ro_dvi.model_l10n_ro_account_dvi
@@ -111,10 +161,22 @@ msgid "Created on"
 msgstr "Creat in"
 
 #. module: l10n_ro_dvi
+#: model_terms:ir.ui.view,arch_db:l10n_ro_dvi.view_account_dvi_form
+msgid "Credit"
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__currency_id
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi_line__currency_id
 msgid "Currency"
 msgstr "Moneda"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_currency_id
+msgid ""
+"Currency of the invoices declared in customs. Starts from the currency of "
+"the selected invoices."
+msgstr ""
 
 #. module: l10n_ro_dvi
 #. odoo-python
@@ -130,6 +192,11 @@ msgid "Customs Commission"
 msgstr "Comision vamal"
 
 #. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_commission_account_id
+msgid "Customs Commission Account"
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_commission_product_id
 msgid "Customs Commission Product"
 msgstr "Produs Comision vamal"
@@ -140,9 +207,19 @@ msgid "Customs Commission Value"
 msgstr "Valoare comision vamal"
 
 #. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_currency_id
+msgid "Customs Currency"
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model_terms:ir.ui.view,arch_db:l10n_ro_dvi.view_account_dvi_form
 msgid "Customs Duty"
 msgstr "Taxă vamală"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_duty_account_id
+msgid "Customs Duty Account"
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_duty_product_id
@@ -158,6 +235,38 @@ msgstr "Valoare taxă vamală"
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_duty_value
 msgid "Customs Duty Value"
 msgstr "Valoare taxă vamală"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_currency_rate
+msgid "Customs Exchange Rate"
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_payment_type
+msgid "Customs Paid By"
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_partner_id
+msgid "Customs Partner"
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_vat_account_id
+msgid "Customs Vat Account"
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_partner_id
+msgid ""
+"Customs authority or customs broker. It is set on the credit lines of duty, "
+"commission and VAT, so they can be reconciled with the bank payment."
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields.selection,name:l10n_ro_dvi.selection__l10n_ro_account_dvi__customs_payment_type__broker
+msgid "Customs broker pays on behalf of the company"
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.actions.act_window,name:l10n_ro_dvi.action_account_dvi
@@ -179,6 +288,8 @@ msgid "DVI Lines"
 msgstr "Linii DVI"
 
 #. module: l10n_ro_dvi
+#. odoo-python
+#: code:addons/l10n_ro_dvi/models/l10n_ro_account_dvi.py:0
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi_line__line_qty
 msgid "DVI Quantity"
 msgstr "Cantitate DVI"
@@ -187,6 +298,11 @@ msgstr "Cantitate DVI"
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi_line__dvi_id
 msgid "DVI Ref"
 msgstr "Referință DVI"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__hs_code_summary
+msgid "DVI lines grouped by NC (HS) code, to check against the DVI."
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model.fields,help:l10n_ro_dvi.field_account_bank_statement_line__l10n_ro_dvi_ids
@@ -198,6 +314,32 @@ msgstr "DVI-urile legate de această factură"
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__date
 msgid "Date"
 msgstr "Data"
+
+#. module: l10n_ro_dvi
+#: model_terms:ir.ui.view,arch_db:l10n_ro_dvi.view_account_dvi_form
+msgid "Debit"
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model_terms:ir.ui.view,arch_db:l10n_ro_dvi.view_account_dvi_form
+msgid ""
+"Debit: stock valuation account of the\n"
+"                                        products (landed cost)"
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_vat_debit_account_id
+msgid "Deductible VAT account, taken from the DVI tax."
+msgstr ""
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_payment_type
+msgid ""
+"Direct: duty, commission and VAT are owed to the customs authority (446x/"
+"447x). Broker: a customs broker pays them in the name of the company and "
+"invoices them back, so they are owed to the broker (462) and reconciled with "
+"the payment made to the broker."
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_account_move__display_name
@@ -214,6 +356,15 @@ msgstr "Nume afișat"
 #: model:ir.model.fields.selection,name:l10n_ro_dvi.selection__l10n_ro_account_dvi__state__draft
 msgid "Draft"
 msgstr "Ciornă"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_currency_rate
+msgid ""
+"Exchange rate used by customs (company currency for one unit of the customs "
+"currency), as written on the DVI. The base and VAT of the invoice lines are "
+"computed with this rate instead of the rate of the invoices, so they match "
+"the amounts on the DVI."
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__message_follower_ids
@@ -281,6 +432,11 @@ msgstr "Valoarea facturilor fără taxe"
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__message_is_follower
 msgid "Is Follower"
 msgstr "Este urmăritor"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__is_foreign_currency
+msgid "Is Foreign Currency"
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_account_move__is_l10n_ro_record
@@ -352,6 +508,12 @@ msgid "Last Updated on"
 msgstr "Ultima actualizare pe"
 
 #. module: l10n_ro_dvi
+#. odoo-python
+#: code:addons/l10n_ro_dvi/models/l10n_ro_account_dvi.py:0
+msgid "Lines"
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__message_has_error
 msgid "Message Delivery error"
 msgstr "Eroare de livrare a mesajului"
@@ -365,6 +527,13 @@ msgstr "Mesaje"
 #: model:ir.model.fields,help:l10n_ro_dvi.field_l10n_ro_account_dvi__vat_price_difference_move_id
 msgid "Move for vat price difference"
 msgstr "Mutați pentru diferența de preț cu VAT"
+
+#. module: l10n_ro_dvi
+#. odoo-python
+#: code:addons/l10n_ro_dvi/models/l10n_ro_account_dvi.py:0
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi_line__hs_code
+msgid "NC Code"
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__name
@@ -483,6 +652,12 @@ msgid "Romanian DVI"
 msgstr "DVI"
 
 #. module: l10n_ro_dvi
+#. odoo-python
+#: code:addons/l10n_ro_dvi/models/l10n_ro_account_dvi.py:0
+msgid "Set the customs broker on DVI %s."
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__state
 msgid "Status"
 msgstr "Stare"
@@ -491,6 +666,12 @@ msgstr "Stare"
 #: model:ir.model,name:l10n_ro_dvi.model_stock_landed_cost
 msgid "Stock Landed Cost"
 msgstr "Cost Adițional Stoc"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__hs_code_summary
+#: model_terms:ir.ui.view,arch_db:l10n_ro_dvi.view_account_dvi_form
+msgid "Summary by NC Code"
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model,name:l10n_ro_dvi.model_account_tax
@@ -511,6 +692,12 @@ msgstr ""
 msgid ""
 "Tax %s is a fixed amount tax; the VAT base cannot be deduced from a VAT "
 "amount."
+msgstr ""
+
+#. module: l10n_ro_dvi
+#. odoo-python
+#: code:addons/l10n_ro_dvi/models/l10n_ro_account_dvi.py:0
+msgid "The accounts owed to the customs broker must allow reconciliation: %s"
 msgstr ""
 
 #. module: l10n_ro_dvi
@@ -549,6 +736,12 @@ msgstr ""
 "dintre taxe vamale și factură"
 
 #. module: l10n_ro_dvi
+#. odoo-python
+#: code:addons/l10n_ro_dvi/models/l10n_ro_account_dvi.py:0
+msgid "Total"
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__total_base_tax_value
 msgid "Total Base Tax Value"
 msgstr "Total bază TVA"
@@ -575,9 +768,20 @@ msgid "Utility field to express amount currency"
 msgstr "Câmp utilitar pentru a exprima suma in valuta"
 
 #. module: l10n_ro_dvi
+#. odoo-python
+#: code:addons/l10n_ro_dvi/models/l10n_ro_account_dvi.py:0
+msgid "VAT"
+msgstr ""
+
+#. module: l10n_ro_dvi
 #: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi_line__vat_amount
 msgid "VAT Amount"
 msgstr "Suma TVA"
+
+#. module: l10n_ro_dvi
+#: model:ir.model.fields,field_description:l10n_ro_dvi.field_l10n_ro_account_dvi__customs_vat_debit_account_id
+msgid "VAT Debit Account"
+msgstr ""
 
 #. module: l10n_ro_dvi
 #: model:ir.model.fields,help:l10n_ro_dvi.field_stock_landed_cost__l10n_ro_tax_value
@@ -587,6 +791,7 @@ msgstr "Valoarea TVA, calculată din valoarea de bază a facturii și vamă."
 #. module: l10n_ro_dvi
 #. odoo-python
 #: code:addons/l10n_ro_dvi/models/stock_landed_cost.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_ro_dvi.view_account_dvi_form
 msgid "VAT paid at customs"
 msgstr "TVA plătit în vamă"
 
