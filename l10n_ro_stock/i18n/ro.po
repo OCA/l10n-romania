@@ -45,8 +45,8 @@ msgstr ""
 "* Client: Locație virtuală care reprezintă locația de destinație pentru "
 "produsele trimise clienților dvs.\n"
 "* Pierdere de inventar: Locație virtuală care servește ca omolog pentru "
-"operațiunile de inventar efectuate pentru a corecta nivelurile de stoc ("
-"Inventare fizice)\n"
+"operațiunile de inventar efectuate pentru a corecta nivelurile de stoc "
+"(Inventare fizice)\n"
 "* Producție: Locație virtuală omolog pentru operațiunile de producție. Adică "
 "această locație consumă componente și produce produse finite\n"
 "* Tranzit: Locație omolog care ar trebui utilizată pentru operațiuni inter-"
@@ -129,6 +129,30 @@ msgstr "Produs"
 #: model:ir.model,name:l10n_ro_stock.model_product_product
 msgid "Product Variant"
 msgstr "Variantă produs"
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of consumption"
+msgstr ""
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of purchase"
+msgstr ""
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of sales"
+msgstr ""
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of usage giving"
+msgstr ""
 
 #. module: l10n_ro_stock
 #: model:ir.model.fields,field_description:l10n_ro_stock.field_stock_warehouse__l10n_ro_consume_type_id
