@@ -671,12 +671,8 @@ class StockMove(models.Model):
         self.ensure_one()
         line = self.sale_line_id
         qty = self.quantity
-        if (
-            self.product_uom
-            and line.product_uom_id
-            and self.product_uom != line.product_uom_id
-        ):
-            qty = self.product_uom._compute_quantity(qty, line.product_uom_id)
+        if self.uom_id and line.product_uom_id and self.uom_id != line.product_uom_id:
+            qty = self.uom_id._compute_quantity(qty, line.product_uom_id)
         if line.product_uom_qty:
             unit = line.price_subtotal / line.product_uom_qty
         else:

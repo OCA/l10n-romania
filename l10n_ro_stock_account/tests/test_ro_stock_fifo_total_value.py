@@ -8,7 +8,7 @@ class FifoTotalValueCases:
             {
                 "product_id": self.product_fifo.id,
                 "product_uom_qty": qty,
-                "product_uom": self.product_fifo.uom_id.id,
+                "uom_id": self.product_fifo.uom_id.id,
                 "location_id": src.id,
                 "location_dest_id": dest.id,
                 "company_id": self.env.company.id,

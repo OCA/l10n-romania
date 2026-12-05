@@ -17,7 +17,10 @@ class StockQuant(models.Model):
         ro_fifo_quants = self.filtered(
             lambda quant: (
                 quant.company_id.fifo_per_location
-                and quant.product_id.cost_method == "fifo"
+                # ``cost_method`` depends on the company: read it in the
+                # quant's own, not the active one.
+                and quant.product_id.with_company(quant.company_id).cost_method
+                == "fifo"
                 and not quant.product_id.lot_valuated
             )
         )

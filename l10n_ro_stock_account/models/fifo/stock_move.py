@@ -156,8 +156,13 @@ class StockMove(models.Model):
             for move in moves_out_fifo_splitted:
                 move._set_quantity_done(move.quantity)
                 move.picked = True
+            # These moves now carry the value of their FIFO slice, zero
+            # included: ``_set_value`` must keep it, not walk the stack again.
             res += super(
-                StockMove, ro_fifo_moves_out + moves_out_fifo_splitted
+                StockMove,
+                (ro_fifo_moves_out + moves_out_fifo_splitted).with_context(
+                    l10n_ro_fifo_split_valued=True
+                ),
             )._action_done(cancel_backorder=cancel_backorder)
         return res
 
@@ -192,7 +197,9 @@ class StockMove(models.Model):
                     if move.price_unit:
                         move.value = -(move.price_unit * move._get_valued_qty())
                     continue
-                if move.value_manual:
+                if move.value_manual or self.env.context.get(
+                    "l10n_ro_fifo_split_valued"
+                ):
                     # The split carries the FIFO slice as a magnitude; these
                     # are all outgoing moves, which Odoo 20 stores negative.
                     move.value = -move.value_manual
