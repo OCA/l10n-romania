@@ -29,13 +29,21 @@ msgid "(in letters)"
 msgstr "(în litere)"
 
 #. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
 msgid ""
-")\n"
-"                        <br/>"
+",\n"
+"                suma de"
 msgstr ""
-")\n"
-"                        <br/>"
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid ", NRC"
+msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid ", cu adresa"
+msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -50,8 +58,8 @@ msgid ""
 "\">Signature ..........................................</span>"
 msgstr ""
 "<br/>\n"
-"                                    <span style=\"padding-left:100px;\""
-">Semnătură ..........................................</span>"
+"                                    <span style=\"padding-left:100px;"
+"\">Semnătură ..........................................</span>"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -61,8 +69,8 @@ msgid ""
 "</span>"
 msgstr ""
 "<br/>\n"
-"                                    <span>Semnătură "
-".........................................</span>"
+"                                    <span>Semnătură ........................................."
+"</span>"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -75,8 +83,8 @@ msgid ""
 "<span style=\"padding-left:300px;"
 "\">............................................</span>"
 msgstr ""
-"<span style=\"padding-left:300px;\""
-">............................................</span>"
+"<span style=\"padding-left:300px;"
+"\">............................................</span>"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -102,14 +110,9 @@ msgstr ""
 "dispoziții</strong>"
 
 #. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
-msgid "<span>NRC:</span>"
-msgstr "<span>NRC:</span>"
-
-#. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
-msgid "<span>Signature and stamp</span>"
-msgstr "<span>Semnătura și ștampila</span>"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid "<strong style=\"font-size:1.1rem;\">CHITANȚĂ</strong>"
+msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -124,8 +127,8 @@ msgstr ""
 "<strong>DATE SUPLIMENTARE PRIVIND BENEFICIARUL SUMEI:</strong>\n"
 "                                    <br/>\n"
 "                                    <br/>\n"
-"                                    <span>Act de identitate ........ Seria "
-"........... Nr. .........................</span>\n"
+"                                    <span>Act de identitate ........ "
+"Seria ........... Nr. .........................</span>\n"
 "                                    <br/>"
 
 #. module: l10n_ro_payment_receipt_report
@@ -145,6 +148,16 @@ msgstr "<strong>Conducatorul Unitatii</strong>"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
+msgid "<strong>Visa for preventive financial control</strong>"
+msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid "Am primit de la"
+msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
 msgid "Amount:"
 msgstr "Suma:"
 
@@ -154,15 +167,44 @@ msgid "Bank Statement Line"
 msgstr "Linie extras bacă"
 
 #. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid "CIF"
+msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid "Casier,"
+msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid "Data"
+msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
 msgid "Date"
 msgstr "Data"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
 msgid "Date:"
 msgstr "Data:"
+
+#. module: l10n_ro_payment_receipt_report
+#: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_account_bank_statement_line__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
+msgid "Exemplar casierie"
+msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
+msgid "Exemplar client"
+msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -175,9 +217,19 @@ msgid "I received the amount of"
 msgstr "Am primit suma de"
 
 #. module: l10n_ro_payment_receipt_report
+#: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_account_bank_statement_line__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
 msgid "Name:"
 msgstr "Nume:"
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid "Nr."
+msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -188,11 +240,6 @@ msgstr "Plătit"
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
 msgid "Payment Disposal:"
 msgstr "Dispoziție de Plată:"
-
-#. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
-msgid "Payment Receipt:"
-msgstr "Chitanța:"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -220,19 +267,9 @@ msgid "Romania Payment Receipt"
 msgstr "Chitanța de plată"
 
 #. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
-msgid "We received from:"
-msgstr "Am primit de la:"
-
-#. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
-msgid "We send to:"
-msgstr "Trimitem la:"
-
-#. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
-msgid "amount of"
-msgstr "suma de"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid "Semnătura și ștampila"
+msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -240,14 +277,14 @@ msgid "disposal"
 msgstr "dispoziția"
 
 #. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
-msgid "for payment of:"
-msgstr "pentru plata:"
-
-#. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
 msgid "reception"
 msgstr "incasare"
+
+#. module: l10n_ro_payment_receipt_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid "reprezentând contravaloarea"
+msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
@@ -255,14 +292,48 @@ msgid "the amount of"
 msgstr "suma de"
 
 #. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
-msgid "with address:"
-msgstr "cu adresa:"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
+msgid "· NRC"
+msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
-msgid "Visa for preventive financial control"
-msgstr "Viza de control financiar-preventiv"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_document
+msgid "— se rupe —"
+msgstr ""
+
+#~ msgid ""
+#~ ")\n"
+#~ "                        <br/>"
+#~ msgstr ""
+#~ ")\n"
+#~ "                        <br/>"
+
+#~ msgid "<span>NRC:</span>"
+#~ msgstr "<span>NRC:</span>"
+
+#~ msgid "<span>Signature and stamp</span>"
+#~ msgstr "<span>Semnătura și ștampila</span>"
+
+#~ msgid "Payment Receipt:"
+#~ msgstr "Chitanța:"
+
+#~ msgid "We received from:"
+#~ msgstr "Am primit de la:"
+
+#~ msgid "We send to:"
+#~ msgstr "Trimitem la:"
+
+#~ msgid "amount of"
+#~ msgstr "suma de"
+
+#~ msgid "for payment of:"
+#~ msgstr "pentru plata:"
+
+#~ msgid "with address:"
+#~ msgstr "cu adresa:"
+
+#~ msgid "Visa for preventive financial control"
+#~ msgstr "Viza de control financiar-preventiv"
 
 #~ msgid ""
 #~ "<br/>\n"
@@ -318,9 +389,6 @@ msgstr "Viza de control financiar-preventiv"
 #~ "identitate ........ Seria ........... Nr. .........................</"
 #~ "span>\n"
 #~ "                                        <br/>"
-
-#~ msgid "Display Name"
-#~ msgstr "Nume afișat"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Ultima modificare la"
