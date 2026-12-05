@@ -15,12 +15,17 @@ msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "(Goods receipt and inspection note)"
+msgid "<strong>Additional Charges</strong>"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Additional Charges</strong>"
+msgid "<strong>Cant.</strong>"
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
+msgid "<strong>Cod</strong>"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
@@ -30,12 +35,7 @@ msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Company</strong>"
-msgstr ""
-
-#. module: l10n_ro_stock_picking_valued_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Date:</strong>"
+msgid "<strong>Denumire</strong>"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
@@ -45,17 +45,7 @@ msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Excise value:</strong>"
-msgstr ""
-
-#. module: l10n_ro_stock_picking_valued_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Goods Receipt Note</strong>"
-msgstr ""
-
-#. module: l10n_ro_stock_picking_valued_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Location:</strong>"
+msgid "<strong>EAN</strong>"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
@@ -65,12 +55,7 @@ msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>No.:</strong>"
-msgstr ""
-
-#. module: l10n_ro_stock_picking_valued_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Packages</strong>"
+msgid "<strong>PLU</strong>"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
@@ -80,12 +65,17 @@ msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Purchase Value</strong>"
+msgid "<strong>Poz.</strong>"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Purchase order value:</strong>"
+msgid "<strong>Preț</strong>"
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
+msgid "<strong>Purchase Value</strong>"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
@@ -100,17 +90,7 @@ msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Source Document:</strong>"
-msgstr ""
-
-#. module: l10n_ro_stock_picking_valued_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
 msgid "<strong>Subtotal</strong>"
-msgstr ""
-
-#. module: l10n_ro_stock_picking_valued_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "<strong>Supplier</strong>"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
@@ -130,6 +110,11 @@ msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
+msgid "<strong>U.M.</strong>"
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
 msgid "<strong>Unit Price</strong>"
 msgstr ""
 
@@ -144,12 +129,29 @@ msgid "<strong>VAT</strong>"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
+msgid "<strong>Valoare</strong>"
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
+#: model:ir.model,name:l10n_ro_stock_picking_valued_report.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
+#: model:ir.model,name:l10n_ro_stock_picking_valued_report.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
 #: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_stock_picking__l10n_ro_currency_id
 msgid "Currency"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_stock_move_line__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_stock_picking__display_name
 msgid "Display Name"
@@ -157,9 +159,16 @@ msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_res_config_settings__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_stock_move_line__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_stock_picking__id
 msgid "ID"
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
+#: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_stock_picking__l10n_ro_is_nir
+msgid "Is NIR"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
@@ -209,6 +218,20 @@ msgid "L10N Ro Price Unit"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
+#: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_res_company__l10n_ro_print_aviz_with_prices
+#: model:ir.model.fields,field_description:l10n_ro_stock_picking_valued_report.field_res_config_settings__l10n_ro_print_aviz_with_prices
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.res_config_settings_view_form
+msgid "Print delivery note (aviz) with prices"
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.res_config_settings_view_form
+msgid ""
+"Print the unit price and value columns on the outgoing Romanian delivery "
+"note (aviz). Only affects outgoing pickings."
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
 #: model:ir.model,name:l10n_ro_stock_picking_valued_report.model_stock_move_line
 msgid "Product Moves (Stock Move Line)"
 msgstr ""
@@ -226,6 +249,14 @@ msgstr ""
 #. module: l10n_ro_stock_picking_valued_report
 #: model:ir.model,name:l10n_ro_stock_picking_valued_report.model_ir_actions_report
 msgid "Report Action"
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
+#: model:ir.model.fields,help:l10n_ro_stock_picking_valued_report.field_stock_picking__l10n_ro_is_nir
+msgid ""
+"Romanian goods receipt note (Nota de intrare-receptie): goods received into "
+"stock from a supplier or back from a customer. Printed as a NIR instead of "
+"the standard delivery-style reception slip."
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
@@ -249,6 +280,15 @@ msgid "Untaxed Amount"
 msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
+#: model:ir.model.fields,help:l10n_ro_stock_picking_valued_report.field_res_company__l10n_ro_print_aviz_with_prices
+#: model:ir.model.fields,help:l10n_ro_stock_picking_valued_report.field_res_config_settings__l10n_ro_print_aviz_with_prices
+msgid ""
+"When enabled, the outgoing delivery note (aviz) prints the unit price and "
+"value columns. Only affects outgoing pickings; the reception note (NIR) and "
+"internal transfers are unaffected."
+msgstr ""
+
+#. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "x"
+msgid "of which"
 msgstr ""
