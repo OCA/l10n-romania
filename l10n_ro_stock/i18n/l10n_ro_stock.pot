@@ -104,6 +104,30 @@ msgid "Product Variant"
 msgstr ""
 
 #. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of consumption"
+msgstr ""
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of purchase"
+msgstr ""
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of sales"
+msgstr ""
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of usage giving"
+msgstr ""
+
+#. module: l10n_ro_stock
 #: model:ir.model.fields,field_description:l10n_ro_stock.field_stock_warehouse__l10n_ro_consume_type_id
 msgid "Romania - Consume Type"
 msgstr ""
