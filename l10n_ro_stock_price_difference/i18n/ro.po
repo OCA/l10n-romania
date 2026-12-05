@@ -19,11 +19,6 @@ msgstr ""
 "X-Generator: Weblate 5.15.2\n"
 
 #. module: l10n_ro_stock_price_difference
-#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__amount_difference
-msgid "Amount Difference"
-msgstr "Diferența de sumă"
-
-#. module: l10n_ro_stock_price_difference
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_price_difference.view_price_difference_confirmation_form
 msgid "Cancel"
 msgstr "Anulare"
@@ -56,14 +51,20 @@ msgid "Currency"
 msgstr "Moneda"
 
 #. module: l10n_ro_stock_price_difference
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_confirm_dialog__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_stock_landed_cost__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: l10n_ro_stock_price_difference
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_account_move_line__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_confirm_dialog__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_stock_landed_cost__id
 msgid "ID"
 msgstr "ID"
 
@@ -72,6 +73,11 @@ msgstr "ID"
 #: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__invoice_id
 msgid "Invoice"
 msgstr "Factură fiscală"
+
+#. module: l10n_ro_stock_price_difference
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__invoice_line_id
+msgid "Invoice Line"
+msgstr ""
 
 #. module: l10n_ro_stock_price_difference
 #: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_account_move_line__is_l10n_ro_record
@@ -119,11 +125,6 @@ msgid "Last Updated on"
 msgstr "Ultima actualizare pe"
 
 #. module: l10n_ro_stock_price_difference
-#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__picking_id
-msgid "Picking"
-msgstr "Transfer stoc"
-
-#. module: l10n_ro_stock_price_difference
 #: model:ir.model.fields.selection,name:l10n_ro_stock_price_difference.selection__stock_landed_cost__l10n_ro_cost_type__price_diff
 msgid "Price Difference"
 msgstr "Diferență de preț"
@@ -135,14 +136,34 @@ msgid "Price Difference Confirmation"
 msgstr "Confirmarea diferenței de preț"
 
 #. module: l10n_ro_stock_price_difference
+#. odoo-python
+#: code:addons/l10n_ro_stock_price_difference/models/account_move_line.py:0
+msgid ""
+"Price difference landed cost created from bill %(bill)s for receipt(s) %"
+"(pickings)s."
+msgstr ""
+
+#. module: l10n_ro_stock_price_difference
+#. odoo-python
+#: code:addons/l10n_ro_stock_price_difference/models/account_move_line.py:0
+msgid "Price difference landed cost created from bill %(bill)s."
+msgstr ""
+
+#. module: l10n_ro_stock_price_difference
+#. odoo-python
+#: code:addons/l10n_ro_stock_price_difference/models/account_move.py:0
+msgid "Price difference landed cost(s) created: %(landed_costs)s."
+msgstr ""
+
+#. module: l10n_ro_stock_price_difference
 #: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__product_id
 msgid "Product"
 msgstr "Produs"
 
 #. module: l10n_ro_stock_price_difference
-#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__quantity_difference
-msgid "Quantity Difference"
-msgstr "Diferența de cantitate"
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__qty_diff
+msgid "Qty Diff"
+msgstr ""
 
 #. module: l10n_ro_stock_price_difference
 #: model:ir.model,name:l10n_ro_stock_price_difference.model_stock_landed_cost
@@ -150,15 +171,33 @@ msgid "Stock Landed Cost"
 msgstr "Costuri Adiționale Stoc"
 
 #. module: l10n_ro_stock_price_difference
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__stock_move_id
+msgid "Stock Move"
+msgstr ""
+
+#. module: l10n_ro_stock_price_difference
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_price_difference.view_price_difference_confirmation_form
 msgid "There are price differences between reception pickings and this bill !"
+msgstr "Există diferențe de preț între ridicarea recepției și această factură!"
+
+#. module: l10n_ro_stock_price_difference
+#: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__value_diff
+msgid "Value Diff"
 msgstr ""
-"Există diferențe de preț între ridicarea recepției și această factură!"
 
 #. module: l10n_ro_stock_price_difference
 #: model:ir.model,name:l10n_ro_stock_price_difference.model_l10n_ro_price_difference_confirm_dialog
 msgid "Wizard to show price differences between invoice and reception"
 msgstr "Expert pentru a afișa diferențele de preț între factură și recepție"
+
+#~ msgid "Amount Difference"
+#~ msgstr "Diferența de sumă"
+
+#~ msgid "Picking"
+#~ msgstr "Transfer stoc"
+
+#~ msgid "Quantity Difference"
+#~ msgstr "Diferența de cantitate"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Ultima modificare pe"
