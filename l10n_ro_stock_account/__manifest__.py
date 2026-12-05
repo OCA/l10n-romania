@@ -1,7 +1,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 {
     "name": "Romania - Stock Accounting",
-    "version": "20.0.1.2.1",
+    "version": "20.0.1.2.2",
     "category": "Localization",
     "countries": ["ro"],
     "summary": "Romania - Stock Accounting",
