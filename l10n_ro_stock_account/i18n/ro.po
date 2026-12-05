@@ -94,6 +94,7 @@ msgstr "Returnare Livrare"
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_category__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_product__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_template__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_res_company__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_stock_location__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_stock_move__display_name
@@ -168,6 +169,7 @@ msgstr "Valoare forțată pentru %(qty)s unități"
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_category__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_product__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_product_template__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account.field_purchase_order__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_res_company__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_stock_location__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account.field_stock_move__id
@@ -372,6 +374,11 @@ msgstr "Returnare Producție"
 #: model:ir.actions.server,name:l10n_ro_stock_account.action_location_account_propagate
 msgid "Propagate Accounts"
 msgstr "Propagare Conturi"
+
+#. module: l10n_ro_stock_account
+#: model:ir.model,name:l10n_ro_stock_account.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
 
 #. module: l10n_ro_stock_account
 #: model:ir.model.fields,help:l10n_ro_stock_account.field_stock_move__fifo_neg_pending_qty
