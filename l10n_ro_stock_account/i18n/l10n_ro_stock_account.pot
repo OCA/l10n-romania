@@ -477,6 +477,14 @@ msgid ""
 msgstr ""
 
 #. module: l10n_ro_stock_account
+#. odoo-python
+#: code:addons/l10n_ro_stock_account/models/fifo/stock_move.py:0
+msgid ""
+"The move %(move)s for %(product)s cannot be split per FIFO layer, so it "
+"cannot be valued."
+msgstr ""
+
+#. module: l10n_ro_stock_account
 #: model:ir.model.fields,help:l10n_ro_stock_account.field_stock_location__l10n_ro_property_account_expense_location_id
 msgid ""
 "This account will overwrite the expense accounts from product or category."
