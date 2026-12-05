@@ -48,8 +48,8 @@ msgstr "<strong>Denumire</strong>"
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
-msgid "of which"
-msgstr "din care"
+msgid "<strong>Excise value:</strong>"
+msgstr ""
 
 #. module: l10n_ro_stock_picking_valued_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_picking_valued_report.report_delivery_document
@@ -256,4 +256,5 @@ msgstr "Valoare fără taxe"
 msgid "x"
 msgstr "x"
 
-
+#~ msgid "of which"
+#~ msgstr "din care"
