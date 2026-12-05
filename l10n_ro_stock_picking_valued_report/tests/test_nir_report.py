@@ -127,3 +127,48 @@ class TestNirReport(TestStockPickingValued):
         Report = self.env["ir.actions.report"]
         slip_env = Report._l10n_ro_picking_report_env("stock.report_deliveryslip")
         self.assertEqual(picking.with_env(slip_env.env)._get_report_lang(), "ro_RO")
+
+    def _move_in(self, source, picking_type):
+        """Bring 5 units from ``source`` into stock on ``picking_type``."""
+        picking = self.env["stock.picking"].create(
+            {
+                "picking_type_id": picking_type.id,
+                "location_id": source.id,
+                "location_dest_id": self.location.id,
+            }
+        )
+        self.env["stock.move"].create(
+            {
+                "picking_id": picking.id,
+                "product_id": self.product.id,
+                "product_uom": self.uom_unit.id,
+                "product_uom_qty": 5,
+                "location_id": source.id,
+                "location_dest_id": self.location.id,
+            }
+        )
+        picking.action_confirm()
+        picking.move_ids.quantity = 5
+        picking.move_ids.picked = True
+        picking.button_validate()
+        return picking
+
+    def test_nir_customer_return_on_receipts(self):
+        """Goods coming back from a customer are received with a NIR."""
+        picking = self._move_in(
+            self.env.ref("stock.stock_location_customers"),
+            self.warehouse.in_type_id,
+        )
+        self.assertTrue(picking.l10n_ro_is_nir)
+
+    def test_nir_not_for_inventory_gain_on_receipts(self):
+        """An inventory gain booked on a receipts operation is not a NIR."""
+        picking = self._move_in(
+            self.product.property_stock_inventory, self.warehouse.in_type_id
+        )
+        self.assertFalse(picking.l10n_ro_is_nir)
+
+    def test_nir_reception_on_internal_operation(self):
+        """A reception from a supplier is a NIR whatever the operation type."""
+        picking = self._move_in(self.supplier_location, self.warehouse.int_type_id)
+        self.assertTrue(picking.l10n_ro_is_nir)

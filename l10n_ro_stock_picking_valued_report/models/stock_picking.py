@@ -3,6 +3,15 @@
 
 from odoo import api, fields, models
 
+# Romanian move types of goods received into stock from a third party.
+NIR_MOVE_TYPES = (
+    "reception",
+    "reception_notice",
+    "reception_in_progress",
+    "delivery_return",
+    "delivery_notice_return",
+)
+
 
 class StockPicking(models.Model):
     _name = "stock.picking"
@@ -36,18 +45,25 @@ class StockPicking(models.Model):
     l10n_ro_is_nir = fields.Boolean(
         compute="_compute_l10n_ro_is_nir",
         string="Is NIR",
-        help="Romanian goods receipt note (Nota de intrare-receptie) - an "
-        "incoming transfer registered by a Romanian company. Printed as a NIR "
-        "instead of the standard delivery-style reception slip.",
+        help="Romanian goods receipt note (Nota de intrare-receptie): goods "
+        "received into stock from a supplier or back from a customer. Printed "
+        "as a NIR instead of the standard delivery-style reception slip.",
     )
 
-    @api.depends("picking_type_id.code", "company_id", "is_l10n_ro_record")
+    @api.depends("move_ids.l10n_ro_move_type", "is_l10n_ro_record")
     def _compute_l10n_ro_is_nir(self):
+        """A NIR records goods coming into stock from a third party: a
+        reception from a supplier or a return from a customer. It is read on
+        the moves (their source and destination locations), not on the
+        operation type, so a customer return or an inventory gain on a
+        receipts operation, or a reception on a misconfigured one, is still
+        printed right."""
         for pick in self:
             pick.l10n_ro_is_nir = bool(
                 pick.is_l10n_ro_record
-                and pick.company_id.country_id.code == "RO"
-                and pick.picking_type_id.code == "incoming"
+                and any(
+                    move.l10n_ro_move_type in NIR_MOVE_TYPES for move in pick.move_ids
+                )
             )
 
     def _l10n_ro_nir_charge_breakdown(self):
