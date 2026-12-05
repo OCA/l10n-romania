@@ -130,3 +130,32 @@ class FifoZeroQtyCases:
             sum(abs(value) for value in out_moves.mapped("value")),
             10 * 100 + 5 * self.product_fifo.standard_price,
         )
+
+    def test_fifo_out_move_from_zero_value_layer(self):
+        """Goods received free of charge make a FIFO layer worth 0, and the
+        delivery consuming it must be valued at 0, not re-run on the stack
+        (#1763)."""
+        self._receive(10, 100, "zv_po1")
+        first = self._deliver(10, "zv_so1")
+        self.assertAlmostEqual(sum(abs(v) for v in first.mapped("value")), 1000.0)
+        in_move = self._receive(5, 0, "zv_po2")
+        self.assertAlmostEqual(in_move.value, 0.0)
+        out_moves = self._deliver(5, "zv_so2")
+        self.assertAlmostEqual(sum(out_moves.mapped("quantity")), 5.0)
+        self.assertAlmostEqual(
+            sum(abs(v) for v in out_moves.mapped("value")),
+            0.0,
+            msg="The delivery consumes the zero-value layer only",
+        )
+
+    def test_fifo_out_move_from_zero_value_layer_with_newer_layer(self):
+        """The zero-value layer is consumed first even when a newer, valued
+        layer is still in stock after the delivery (#1763)."""
+        self._receive(5, 0, "zv2_po1")
+        self._receive(5, 50, "zv2_po2")
+        out_moves = self._deliver(5, "zv2_so")
+        self.assertAlmostEqual(
+            sum(abs(v) for v in out_moves.mapped("value")),
+            0.0,
+            msg="The delivery consumes the oldest, zero-value layer",
+        )
