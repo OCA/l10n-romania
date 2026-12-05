@@ -129,6 +129,26 @@ msgid "Price Difference Confirmation"
 msgstr ""
 
 #. module: l10n_ro_stock_price_difference
+#. odoo-python
+#: code:addons/l10n_ro_stock_price_difference/models/account_move_line.py:0
+msgid ""
+"Price difference landed cost created from bill %(bill)s for receipt(s) "
+"%(pickings)s."
+msgstr ""
+
+#. module: l10n_ro_stock_price_difference
+#. odoo-python
+#: code:addons/l10n_ro_stock_price_difference/models/account_move_line.py:0
+msgid "Price difference landed cost created from bill %(bill)s."
+msgstr ""
+
+#. module: l10n_ro_stock_price_difference
+#. odoo-python
+#: code:addons/l10n_ro_stock_price_difference/models/account_move.py:0
+msgid "Price difference landed cost(s) created: %(landed_costs)s."
+msgstr ""
+
+#. module: l10n_ro_stock_price_difference
 #: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__product_id
 msgid "Product"
 msgstr ""
