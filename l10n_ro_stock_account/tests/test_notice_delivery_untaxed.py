@@ -66,7 +66,7 @@ class TestNoticeDeliveryUntaxed(TestROStockCommon):
         )
 
     def test_notice_revenue_is_untaxed_and_discounted(self):
-        so, move = self._deliver_on_notice(5, 121.0, discount=10.0)
+        _so, move = self._deliver_on_notice(5, 121.0, discount=10.0)
         self.assertEqual(move.l10n_ro_move_type, "delivery_notice")
         # 121 with 21 % VAT included is 100 without; less 10 % is 90; times 5.
         self.assertAlmostEqual(self._418(), 450.0, places=2)
