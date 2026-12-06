@@ -91,7 +91,8 @@ RGER LOGISTICS ROU"""
         """Test correct creation of single statement Raiffeisen."""
         testfile = file_path(TESTFILE)
         parser = self._parser()
-        datafile = open(testfile, "rb").read()
+        with open(testfile, "rb") as f:
+            datafile = f.read()
         statements = parser.parse(datafile, header_lines=1)
         self._prepare_statement_lines(statements)
         self._load_statement(testfile, mt940_type="mt940_ro_rffsn")
@@ -110,13 +111,13 @@ RGER LOGISTICS ROU"""
         """The wizard must recognise a Raiffeisen statement both from the
         journal's BIC and from the explicit context flag, and stay out of the
         way otherwise."""
-        self.bank.bank_id.bic = "RZBRROBU"
+        self.bank.bank_bic = "RZBRROBU"
         wizard = self.env["account.statement.import"].with_context(
             journal_id=self.journal.id
         )
         self.assertTrue(wizard._is_rffsn())
 
-        self.bank.bank_id.bic = "BRDEROBU"
+        self.bank.bank_bic = "BRDEROBU"
         self.assertFalse(wizard._is_rffsn())
 
         wizard = self.env["account.statement.import"].with_context(mt940_ro_rffsn=True)
