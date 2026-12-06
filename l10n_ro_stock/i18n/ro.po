@@ -69,7 +69,7 @@ msgid ""
 "   !! changes will be overwritten.                   !!\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "   !! source digest: "
-"sha256:a9c468a29e08845943d323617060a490bea07f8d865c89116e089f66ef28b4f9\n"
+"sha256:e7dafded3e2ac6a248e1ee8881495c650a366b5e23d68c8214196043a15351bd\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "\n"
 ".. |badge1| image:: https://img.shields.io/badge/maturity-Mature-"
@@ -261,6 +261,30 @@ msgstr "Produs"
 #: model:ir.model,name:l10n_ro_stock.model_product_product
 msgid "Product Variant"
 msgstr "Variantă produs"
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of consumption"
+msgstr ""
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of purchase"
+msgstr ""
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of sales"
+msgstr ""
+
+#. module: l10n_ro_stock
+#. odoo-python
+#: code:addons/l10n_ro_stock/models/stock_warehouse.py:0
+msgid "Return of usage giving"
+msgstr ""
 
 #. module: l10n_ro_stock
 #: model:ir.model.fields,field_description:l10n_ro_stock.field_stock_warehouse__l10n_ro_consume_type_id
