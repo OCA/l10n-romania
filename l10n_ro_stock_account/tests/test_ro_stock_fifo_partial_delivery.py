@@ -260,3 +260,104 @@ class FifoPartialDeliveryCases:
         self.assertAlmostEqual(
             self._qty_at_location(), 10.0, msg="The stock must be left untouched"
         )
+
+    def test_fifo_split_keeps_the_picked_lots(self):
+        """The move split off for a FIFO layer ships the lots the operator
+        picked, not the lot the removal strategy would reserve again."""
+        product = self.env["product.product"].create(
+            {
+                "name": "FIFO lot product",
+                "is_storable": True,
+                "categ_id": self.category_marfa_fifo.id,
+                "tracking": "lot",
+            }
+        )
+        lot_a, lot_b = self.env["stock.lot"].create(
+            [
+                {"name": "SPLIT-LOT-A", "product_id": product.id},
+                {"name": "SPLIT-LOT-B", "product_id": product.id},
+            ]
+        )
+        supplier = self.env.ref("stock.stock_location_suppliers")
+        for lot in (lot_a, lot_b):
+            receipt = self.env["stock.picking"].create(
+                {
+                    "picking_type_id": self.location.warehouse_id.in_type_id.id,
+                    "location_id": supplier.id,
+                    "location_dest_id": self.location.id,
+                    "move_ids": [
+                        Command.create(
+                            {
+                                "product_id": product.id,
+                                "product_uom_qty": 5,
+                                "location_id": supplier.id,
+                                "location_dest_id": self.location.id,
+                            }
+                        )
+                    ],
+                }
+            )
+            receipt.action_confirm()
+            receipt.move_ids.move_line_ids.unlink()
+            receipt.move_ids.move_line_ids = [
+                Command.create(
+                    {
+                        "product_id": product.id,
+                        "lot_id": lot.id,
+                        "quantity": 5,
+                        "location_id": supplier.id,
+                        "location_dest_id": self.location.id,
+                    }
+                )
+            ]
+            receipt.move_ids.picked = True
+            receipt.button_validate()
+        picking = self.env["stock.picking"].create(
+            {
+                "partner_id": self.customer_1.id,
+                "picking_type_id": self.out_type.id,
+                "location_id": self.location.id,
+                "location_dest_id": self.customer_location.id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "product_id": product.id,
+                            "product_uom_qty": 6,
+                            "location_id": self.location.id,
+                            "location_dest_id": self.customer_location.id,
+                        }
+                    )
+                ],
+            }
+        )
+        picking.action_confirm()
+        move = picking.move_ids
+        move.move_line_ids.unlink()
+        # the operator ships the newer lot first: 5 of B, 1 of A
+        move.move_line_ids = [
+            Command.create(
+                {
+                    "product_id": product.id,
+                    "lot_id": lot.id,
+                    "quantity": qty,
+                    "location_id": self.location.id,
+                    "location_dest_id": self.customer_location.id,
+                }
+            )
+            for lot, qty in ((lot_b, 5), (lot_a, 1))
+        ]
+        move.picked = True
+        picking.button_validate()
+
+        done = picking.move_ids.filtered(lambda m: m.product_id == product)
+        self.assertEqual(len(done), 2, "two FIFO layers, two moves")
+        shipped = {}
+        for line in done.move_line_ids:
+            shipped[line.lot_id] = shipped.get(line.lot_id, 0) + line.quantity
+        self.assertEqual(shipped, {lot_b: 5, lot_a: 1})
+        quants = self.env["stock.quant"]._gather(product, self.location)
+        self.assertEqual(
+            {q.lot_id: q.quantity for q in quants if q.quantity},
+            {lot_a: 4},
+        )
+        self.assertEqual(sorted(done.mapped("quantity")), [1.0, 5.0])
