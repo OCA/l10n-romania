@@ -220,3 +220,35 @@ class TestRetailPickingReport(TestRetailCommon):
             move.picking_id.l10n_ro_retail_incoming,
             "The transfer still prints without its reception note title",
         )
+
+    def test_shop_reception_prints_on_landscape(self):
+        """The shop reception is printed on landscape, a depot transfer is
+        left on the company's paper format."""
+        Report = self.env["ir.actions.report"]
+        report = Report._get_report("stock.action_report_delivery")
+        landscape = self.env.ref(
+            "l10n_ro_stock_account_retail_picking_report."
+            "paperformat_retail_nir_landscape"
+        )
+        self._set_initial_stock(self.location, self.product_retail, 10)
+        shop = self._do_transfer(
+            self.location, self.loc_mag1, self.product_retail, 4
+        ).picking_id
+        shelf = self.env["stock.location"].create(
+            {
+                "name": "Raft depozit",
+                "usage": "internal",
+                "location_id": self.location.id,
+            }
+        )
+        depot = self._do_transfer(
+            self.location, shelf, self.product_retail, 2
+        ).picking_id
+        self.assertTrue(Report._l10n_ro_retail_landscape(report, shop.ids))
+        self.assertFalse(Report._l10n_ro_retail_landscape(report, depot.ids))
+        self.assertFalse(Report._l10n_ro_retail_landscape(report, (shop | depot).ids))
+        flagged = report.with_context(
+            l10n_ro_retail_landscape_pf=landscape.get_external_id()[landscape.id]
+        )
+        self.assertEqual(flagged.get_paperformat(), landscape)
+        self.assertNotEqual(report.get_paperformat(), landscape)
