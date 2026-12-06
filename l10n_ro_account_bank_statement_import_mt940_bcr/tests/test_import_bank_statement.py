@@ -109,7 +109,8 @@ class TestImport(TestMT940BankStatementImport):
         )
         parser = self.env["l10n.ro.account.bank.statement.import.mt940.parser"]
         parser = parser.with_context(type="mt940_ro_bcr")
-        datafile = open(testfile, "rb").read()
+        with open(testfile, "rb") as f:
+            datafile = f.read()
         statements = parser.parse(datafile, header_lines=1)
         self._prepare_statement_lines(statements)
         self._load_statement(testfile, mt940_type="mt940_ro_bcr")
@@ -128,7 +129,7 @@ class TestImport(TestMT940BankStatementImport):
         """Test _is_bcr function."""
         # Create a journal with BCR BIC
         bank = self.create_partner_bank("RO48RNCB0090000506460002")
-        bank.bank_id.bic = "RNCBROBU"
+        bank.bank_bic = "RNCBROBU"
         journal = self.create_journal("BCRJRNL", bank, self.env.ref("base.RON"))
 
         wizard = self.env["account.statement.import"].with_context(

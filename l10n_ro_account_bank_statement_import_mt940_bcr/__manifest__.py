@@ -4,7 +4,7 @@
 
 {
     "name": "MT940 BCR Format Bank Statements Import",
-    "version": "19.0.0.3.0",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "NextERP Romania SRL,Terrabit,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-romania",

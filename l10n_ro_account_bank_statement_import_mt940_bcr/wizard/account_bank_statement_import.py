@@ -24,7 +24,7 @@ class AccountBankStatementImport(models.TransientModel):
         return super()._parse_file(data_file)
 
     def _post_parse_file(self, data):
-        currency, account_num, all_statements = data
+        _currency, _account_num, all_statements = data
         for statements in all_statements:
             for transaction in statements["transactions"]:
                 vat = transaction.pop("vat", False)
