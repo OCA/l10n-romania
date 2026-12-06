@@ -55,7 +55,7 @@
                     t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"
                 />
             </strong>
-                (<span t-esc="o.currency_id.amount_to_text(o.amount)" />)
+                (<span t-esc="o.currency_id.l10n_ro_amount_to_text(o.amount, lang)" />)
                 <t t-if="o.reconciled_invoice_ids">
                     reprezentând contravaloarea
                     <span t-esc="', '.join(o.reconciled_invoice_ids.mapped('name'))" />

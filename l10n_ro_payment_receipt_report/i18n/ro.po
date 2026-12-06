@@ -107,7 +107,8 @@ msgid ""
 msgstr ""
 "<span>\n"
 "                                        <strong>Se completează doar la "
-"dispoziții</strong>"
+"dispoziții de plată</strong>\n"
+"                                    </span>"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
@@ -149,7 +150,7 @@ msgstr "<strong>Conducatorul Unitatii</strong>"
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
 msgid "<strong>Visa for preventive financial control</strong>"
-msgstr ""
+msgstr "<strong>Viză control financiar preventiv</strong>"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
@@ -164,7 +165,7 @@ msgstr "Suma:"
 #. module: l10n_ro_payment_receipt_report
 #: model:ir.model,name:l10n_ro_payment_receipt_report.model_account_bank_statement_line
 msgid "Bank Statement Line"
-msgstr "Linie extras bacă"
+msgstr "Linie extras bancă"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
@@ -175,6 +176,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
 msgid "Casier,"
 msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
+#: model:ir.model,name:l10n_ro_payment_receipt_report.model_res_currency
+msgid "Currency"
+msgstr "Monedă"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
@@ -193,6 +199,7 @@ msgstr "Data:"
 
 #. module: l10n_ro_payment_receipt_report
 #: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_res_currency__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
 
@@ -218,6 +225,7 @@ msgstr "Am primit suma de"
 
 #. module: l10n_ro_payment_receipt_report
 #: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_res_currency__id
 msgid "ID"
 msgstr ""
 
@@ -279,7 +287,7 @@ msgstr "dispoziția"
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_bank_statement_line_payment_document
 msgid "reception"
-msgstr "incasare"
+msgstr "încasare"
 
 #. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
@@ -331,9 +339,6 @@ msgstr ""
 
 #~ msgid "with address:"
 #~ msgstr "cu adresa:"
-
-#~ msgid "Visa for preventive financial control"
-#~ msgstr "Viza de control financiar-preventiv"
 
 #~ msgid ""
 #~ "<br/>\n"
