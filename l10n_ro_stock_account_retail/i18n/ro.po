@@ -597,14 +597,14 @@ msgid "Reference"
 msgstr "Referință"
 
 #. module: l10n_ro_stock_account_retail
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_stock_location__l10n_ro_retail
-msgid "Retail Location"
-msgstr "Locație de magazin"
-
-#. module: l10n_ro_stock_account_retail
 #: model:ir.ui.menu,name:l10n_ro_stock_account_retail.menu_retail_report_root
 msgid "Retail"
 msgstr "Retail"
+
+#. module: l10n_ro_stock_account_retail
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_stock_location__l10n_ro_retail
+msgid "Retail Location"
+msgstr "Locație de magazin"
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.actions.act_window,name:l10n_ro_stock_account_retail.action_retail_markup_line
