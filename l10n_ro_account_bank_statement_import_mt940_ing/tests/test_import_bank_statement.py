@@ -19,7 +19,7 @@ class TestImport(TestMT940BankStatementImport):
         ron_curr = self.env.ref("base.RON")
         ron_curr.write({"active": True})
         self.bank = self.create_partner_bank("RO19INGB0000999904621843")
-        self.bank.bank_id.bic = "INGBROBU"
+        self.bank.bank_bic = "INGBROBU"
         self.journal = self.create_journal("TBNK2MT940", self.bank, ron_curr)
 
         self.data = """035~20AMT RCD RON 1000,00        ~21                           ~
@@ -105,7 +105,8 @@ class TestImport(TestMT940BankStatementImport):
         )
         parser = self.env["l10n.ro.account.bank.statement.import.mt940.parser"]
         parser = parser.with_context(type="mt940_ro_ing")
-        datafile = open(testfile, "rb").read()
+        with open(testfile, "rb") as f:
+            datafile = f.read()
         statements = parser.parse(datafile, header_lines=1)
         self._prepare_statement_lines(statements)
         self._load_statement(testfile, mt940_type="mt940_ro_ing")
@@ -128,7 +129,8 @@ class TestImport(TestMT940BankStatementImport):
         )
         parser = self.env["l10n.ro.account.bank.statement.import.mt940.parser"]
         parser = parser.with_context(type="mt940_ro_ing", journal_id=self.journal.id)
-        datafile = open(testfile, "rb").read()
+        with open(testfile, "rb") as f:
+            datafile = f.read()
         statements = parser.parse(datafile, header_lines=1)
         self._prepare_statement_lines(statements)
         self._load_statement(testfile, mt940_type="mt940_ro_ing")
@@ -159,8 +161,12 @@ class TestImport(TestMT940BankStatementImport):
         testfile = file_path(
             "l10n_ro_account_bank_statement_import_mt940_ing/test_files/test_ing_940.txt",
         )
-        datafile = open(testfile, "rb").read()
+        with open(testfile, "rb") as f:
+            datafile = f.read()
         # Create a wizard without the bank account in company bank_ids
+        self.env["account.journal"].search(
+            [("bank_account_id", "=", self.bank.id)]
+        ).bank_account_id = False
         self.bank.unlink()
         wizard = self.env["account.statement.import"].with_context(mt940_ro_ing=True)
         res = wizard._parse_file(datafile)

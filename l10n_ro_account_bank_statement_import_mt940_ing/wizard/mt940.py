@@ -31,7 +31,7 @@ class MT940Parser(models.AbstractModel):
             if parsed_data and result["statement"]:
                 result["statement"]["transactions"].append({})
                 transaction = result["statement"]["transactions"][-1]
-                transaction["date"] = datetime.strptime(data[:6], "%y%m%d")
+                transaction["date"] = datetime.strptime(data[:6], "%y%m%d")  # noqa: DTZ007
                 transaction["amount"] = self.parse_amount(
                     parsed_data["sign"], parsed_data["amount"]
                 )
@@ -204,8 +204,11 @@ class MT940Parser(models.AbstractModel):
             patterns = journal.bank_account_id.l10n_ro_unstructured_tag86.split("\n")
         else:
             patterns = [
-                "INCASARE[\n]?[ ]*(?P<partner_name>.*)[ ](?P<vat>[A-Z]{0,}[0-9]{8})?[ ]"
-                "(?P<account_number>[A-Z]{2}[0-9]{2}[A-Z]{4}\\w{16}).*",
+                (
+                    "INCASARE[\n]?[ ]*(?P<partner_name>.*)[ ]"
+                    "(?P<vat>[A-Z]{0,}[0-9]{8})?[ ]"
+                    "(?P<account_number>[A-Z]{2}[0-9]{2}[A-Z]{4}\\w{16}).*"
+                ),
                 r"(.*)(?P<account_number>[A-Z]{2}[0-9]{2}[A-Z]{4}\w{16}).*",
             ]
 
@@ -264,7 +267,7 @@ class MT940Parser(models.AbstractModel):
             result["statement"]["balance_end_real"] = self.parse_amount(
                 data[0], data[10:]
             )
-            result["statement"]["date"] = datetime.strptime(data[1:7], "%y%m%d")
+            result["statement"]["date"] = datetime.strptime(data[1:7], "%y%m%d")  # noqa: DTZ007
 
             # Only replace logically empty (only whitespace or zeroes) id's:
             # But do replace statement_id's added before (therefore starting
