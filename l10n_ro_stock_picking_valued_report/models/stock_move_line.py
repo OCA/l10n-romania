@@ -58,24 +58,51 @@ class StockMoveLine(models.Model):
             agg_move_lines[aggregated_move_line]["l10n_ro_price_subtotal"] = 0
             agg_move_lines[aggregated_move_line]["l10n_ro_price_tax"] = 0
             agg_move_lines[aggregated_move_line]["l10n_ro_price_total"] = 0
+        quantities = {}
         for move_line in self:
+            # The delivery slip asks for the lines outside packages
+            # (``except_package``); the packed ones are not in the dict.
+            if kwargs.get("except_package") and move_line.result_package_id:
+                continue
             aggregated_properties = move_line._get_aggregated_properties(
                 move_line=move_line
             )
             line_key = aggregated_properties["line_key"]
-            agg_line = agg_move_lines[line_key]
+            agg_line = agg_move_lines.get(line_key)
+            if not agg_line:
+                # Core may aggregate some lines (e.g. packages) under a key not
+                # returned here; skip rather than raising KeyError.
+                continue
             agg_line["l10n_ro_currency_id"] = move_line.l10n_ro_currency_id.id
-            agg_line["l10n_ro_price_unit"] += move_line.l10n_ro_price_unit
             agg_line["l10n_ro_additional_charges"] += (
                 move_line.l10n_ro_additional_charges
             )
             agg_line["l10n_ro_price_subtotal"] += move_line.l10n_ro_price_subtotal
             agg_line["l10n_ro_price_tax"] += move_line.l10n_ro_price_tax
             agg_line["l10n_ro_price_total"] += move_line.l10n_ro_price_total
+            quantities[line_key] = (
+                quantities.get(line_key, 0.0) + move_line._get_move_line_quantity()
+            )
+        # The unit price of a product split over several lines (lots,
+        # shelves) is the price of the whole, not the sum of the lines' prices.
+        for line_key, quantity in quantities.items():
+            agg_line = agg_move_lines[line_key]
+            if quantity:
+                agg_line["l10n_ro_price_unit"] = (
+                    agg_line["l10n_ro_price_subtotal"] / quantity
+                )
         return agg_move_lines
 
     def _get_move_line_quantity(self):
-        return self.quantity or self.reserved_qty
+        """Quantity of the line in the product's reference UoM.
+
+        Every unit price this module works with - the sale line price
+        converted with ``_compute_price``, and ``value / _get_valued_qty()``
+        coming from ``_get_value_data`` - is per product UoM, so the quantity
+        it multiplies must be too. ``quantity``/``reserved_qty`` are stored in
+        the line's own UoM."""
+        qty = self.quantity or self.reserved_qty
+        return self.uom_id._compute_quantity(qty, self.product_id.uom_id, round=False)
 
     def _get_l10n_ro_values_from_sale_line(self):
         self.ensure_one()
@@ -90,16 +117,22 @@ class StockMoveLine(models.Model):
             price_unit, sale_line.product_id.uom_id
         )
         price_subtotal = move_qty * price_unit_converted
-        price_tax = (
-            (sale_line.price_tax / sale_line.product_uom_qty) * move_qty
+        # ``price_tax``/``price_total`` per sale-line unit have to be
+        # converted to the product UoM as well, since ``move_qty`` is.
+        tax_unit = sale_line.product_uom_id._compute_price(
+            (sale_line.price_tax / sale_line.product_uom_qty)
             if sale_line.product_uom_qty
-            else 0
+            else 0,
+            sale_line.product_id.uom_id,
         )
-        price_total = (
-            (sale_line.price_total / sale_line.product_uom_qty) * move_qty
+        total_unit = sale_line.product_uom_id._compute_price(
+            (sale_line.price_total / sale_line.product_uom_qty)
             if sale_line.product_uom_qty
-            else 0
+            else 0,
+            sale_line.product_id.uom_id,
         )
+        price_tax = tax_unit * move_qty
+        price_total = total_unit * move_qty
         return {
             "l10n_ro_currency_id": sale_line.currency_id.id,
             "l10n_ro_price_unit": price_unit_converted,
