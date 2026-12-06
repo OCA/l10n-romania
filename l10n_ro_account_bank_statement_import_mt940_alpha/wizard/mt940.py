@@ -89,7 +89,7 @@ class MT940Parser(models.AbstractModel):
                 result["statement"]["balance_end_real"] = self.parse_amount(
                     data[0], amount
                 )
-                result["statement"]["date"] = datetime.strptime(data[1:7], "%y%m%d")
+                result["statement"]["date"] = datetime.strptime(data[1:7], "%y%m%d")  # noqa: DTZ007
 
                 # Only replace logically empty (only whitespace or zeroes) id's:
                 # But do replace statement_id's added before (therefore starting
