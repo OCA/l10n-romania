@@ -78,11 +78,17 @@
     </record>
 
     <menuitem
+        id="menu_retail_report_root"
+        name="Retail"
+        parent="stock.menu_warehouse_report"
+        sequence="100"
+    />
+    <menuitem
         id="menu_retail_markup_line"
         name="Retail Markup Ledger"
-        parent="stock.menu_warehouse_report"
+        parent="menu_retail_report_root"
         action="action_retail_markup_line"
-        sequence="101"
+        sequence="40"
         groups="account.group_account_user"
     />
 </odoo>
