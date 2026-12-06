@@ -88,7 +88,8 @@ class TestImport(TestMT940BankStatementImport):
         )
         parser = self.env["l10n.ro.account.bank.statement.import.mt940.parser"]
         parser = parser.with_context(type="mt940_general")
-        datafile = open(testfile, "rb").read()
+        with open(testfile, "rb") as f:
+            datafile = f.read()
         statements = parser.parse(datafile, header_lines=1)
         self._prepare_statement_lines(statements)
         self._load_statement(testfile)
@@ -109,7 +110,8 @@ class TestImport(TestMT940BankStatementImport):
         )
         parser = self.env["l10n.ro.account.bank.statement.import.mt940.parser"]
         parser = parser.with_context(type="mt940_general")
-        datafile = open(testfile, "rb").read()
+        with open(testfile, "rb") as f:
+            datafile = f.read()
         self.assertFalse(parser.parse(datafile, header_lines=1))
 
     def test_clean_codewords(self):

@@ -84,9 +84,7 @@ class MT940Parser(models.AbstractModel):
         """determine if a line is the header of a statement"""
         if bool(re.match(self.get_header_regex(), line)):
             return True
-        if line.startswith("{4:"):
-            return True
-        return False
+        return line.startswith("{4:")
 
     def is_mt940_statement(self, line):
         """determine if line is the start of a statement"""
@@ -298,8 +296,8 @@ class MT940Parser(models.AbstractModel):
         if tag_match:
             tag = tag_match.group(0).strip(":")
             if not hasattr(self, f"handle_tag_{tag}"):  # pragma: no cover
-                logging.error(f"Unknown tag {tag}")
-                logging.error(line)
+                _logger.error(f"Unknown tag {tag}")
+                _logger.error(line)
                 return
             handler = getattr(self, f"handle_tag_{tag}")
             result = handler(line[tag_match.end() :], result)
@@ -337,7 +335,7 @@ class MT940Parser(models.AbstractModel):
         if result["statement"]:
             result["statement"]["balance_start"] = self.parse_amount(data[0], data[10:])
             if not result["statement"]["date"]:
-                result["statement"]["date"] = datetime.strptime(data[1:7], "%y%m%d")
+                result["statement"]["date"] = datetime.strptime(data[1:7], "%y%m%d")  # noqa: DTZ007
         return result
 
     def handle_tag_61(self, data, result):
@@ -349,7 +347,7 @@ class MT940Parser(models.AbstractModel):
             if parsed_data and result["statement"]:
                 result["statement"]["transactions"].append({})
                 transaction = result["statement"]["transactions"][-1]
-                transaction["date"] = datetime.strptime(data[:6], "%y%m%d")
+                transaction["date"] = datetime.strptime(data[:6], "%y%m%d")  # noqa: DTZ007
                 transaction["amount"] = self.parse_amount(
                     parsed_data["sign"], parsed_data["amount"]
                 )
@@ -380,7 +378,7 @@ class MT940Parser(models.AbstractModel):
             result["statement"]["balance_end_real"] = self.parse_amount(
                 data[0], data[10:]
             )
-            result["statement"]["date"] = datetime.strptime(data[1:7], "%y%m%d")
+            result["statement"]["date"] = datetime.strptime(data[1:7], "%y%m%d")  # noqa: DTZ007
 
             # Only replace logically empty (only whitespace or zeroes) id's:
             # But do replace statement_id's added before (therefore starting
