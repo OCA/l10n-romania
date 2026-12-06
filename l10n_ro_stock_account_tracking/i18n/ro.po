@@ -35,7 +35,7 @@ msgid ""
 "   !! changes will be overwritten.                   !!\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "   !! source digest: "
-"sha256:a6637f8ef26a6cdc5655e10a39f803c103166c04c0e06d30a909a9cca54fed8f\n"
+"sha256:1e5923f97f72faabc312e36704a85fd9a571cca066b2f74796d8ce764f3abcc8\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "\n"
 ".. |badge1| image:: https://img.shields.io/badge/maturity-Mature-"
@@ -245,6 +245,12 @@ msgstr "Mișcare stoc"
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_tracking.field_l10n_ro_stock_move_tracking__value
 msgid "Value"
 msgstr "Valoare"
+
+#. module: l10n_ro_stock_account_tracking
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_tracking/models/stock_move.py:0
+msgid "Value based on source move %(reference)s"
+msgstr ""
 
 #~ msgid "Company"
 #~ msgstr "Companie"
