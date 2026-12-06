@@ -309,3 +309,34 @@ class TestInternalTransferExpenseAccount(TestROStockCommon):
         listed = set(action["domain"][0][2])
         self.assertTrue(set(valuation_lines.ids) <= listed)
         self.assertTrue(set(extra_lines.ids) <= listed)
+
+    def test_transfer_into_a_warehouse_with_a_fiscal_position(self):
+        """A shop keeps its own 371 analytic in its warehouse's fiscal position.
+
+        The transfer from the depot into the shop has to land on that
+        analytic. Both legs used to be mapped with the source warehouse's
+        position (none here), so the goods stayed on the category account.
+        """
+        category_account = self.product_avg.categ_id.property_stock_valuation_account_id
+        shop_account = category_account.copy({"code": "371777", "name": "Shop goods"})
+        position = self.env["account.fiscal.position"].create(
+            {
+                "name": "Shop",
+                "account_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "account_src_id": category_account.id,
+                            "account_dest_id": shop_account.id,
+                        },
+                    )
+                ],
+            }
+        )
+        self.location.warehouse_id.l10n_ro_fiscal_position_id = position
+        self._receive(self.product_avg, self.location1, 10.0, 100.0)
+
+        moves = self._transfer(self.product_avg, self.location1, self.location, 10.0)
+
+        self._check_transfer_entry(moves, 1000.0, shop_account)
