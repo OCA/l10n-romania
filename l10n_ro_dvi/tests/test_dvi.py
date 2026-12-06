@@ -481,6 +481,52 @@ class TestDVI(TestROStockCommon):
         self.assertEqual(vat_counterpart.account_id, vat_account)
         self.assertAlmostEqual(vat_counterpart.credit, dvi.total_tax_value)
 
+    def test_dvi_commission_as_expense(self):
+        """Commission as expense: 6xx = 446x, outside the cost of the goods."""
+        company = self.env.company
+        commission_product = company._l10n_ro_get_or_create_customs_commission_product()
+        duty_product = company._l10n_ro_get_or_create_custom_duty_product()
+        expense_account = self.env["account.account"].search(
+            [("code", "=like", "628%"), ("company_ids", "in", company.ids)],
+            order="code",
+            limit=1,
+        )
+        commission_product.property_account_expense_id = expense_account
+        company.l10n_ro_customs_commission_expense = True
+        purchase = self.env["purchase.order"]
+        for value in self.make_purchase():
+            purchase |= self.create_purchase(value)
+        dvi = self.env["l10n.ro.account.dvi"].create(
+            {
+                "name": "DVI comision cheltuiala",
+                "tax_id": self.tax_id[:1].id,
+                "journal_id": self.journal_id.id,
+                "customs_duty_value": 100,
+                "customs_commission_value": 50,
+                "invoice_ids": [(6, 0, purchase.invoice_ids.ids)],
+            }
+        )
+        self.assertTrue(dvi.customs_commission_expense)
+        duty_account = duty_product.property_account_expense_id
+        self.assertEqual(dvi.customs_commission_debit_account_id, expense_account)
+        self.assertEqual(dvi.customs_commission_account_id, duty_account)
+        for line in dvi.line_ids:
+            line.line_qty = line.qty
+        dvi.button_post()
+        lc = dvi.landed_cost_ids
+        self.assertNotIn(commission_product, lc.cost_lines.product_id)
+        self.assertAlmostEqual(lc.amount_total, 100)
+        move = dvi.customs_commission_move_id
+        self.assertEqual(move.state, "posted")
+        debit = move.line_ids.filtered(lambda line: line.debit)
+        credit = move.line_ids.filtered(lambda line: line.credit)
+        self.assertEqual(debit.account_id, expense_account)
+        self.assertEqual(credit.account_id, duty_account)
+        self.assertAlmostEqual(debit.debit, 50)
+        lc.button_validate()
+        dvi.button_reverse()
+        self.assertEqual(move.state, "cancel")
+
     def test_dvi_created_without_form(self):
         """default_get returns ids: a DVI created in code or by import saves."""
         dvi = self.env["l10n.ro.account.dvi"].create(

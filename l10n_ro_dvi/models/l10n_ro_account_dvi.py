@@ -97,6 +97,30 @@ class AccountInvoiceDVI(models.Model):
         "(in purchase tab). Journal entry for commission will be with this product",
     )
     customs_commission_value = fields.Monetary(help="taken from dvi if exists")
+    customs_commission_expense = fields.Boolean(
+        string="Commission as Expense",
+        default=lambda self: self.env.company.l10n_ro_customs_commission_expense,
+        help="Book the commission as an expense (debit the expense account of "
+        "the commission product, credit the customs authority) instead of "
+        "adding it to the cost of the goods.",
+    )
+    customs_commission_debit_account_id = fields.Many2one(
+        "account.account",
+        string="Commission Expense Account",
+        compute="_compute_customs_commission_debit_account_id",
+        store=True,
+        readonly=False,
+        check_company=True,
+        help="Expense account debited with the commission when it is booked "
+        "as an expense. Starts from the expense account of the commission "
+        "product.",
+    )
+    customs_commission_move_id = fields.Many2one(
+        "account.move",
+        readonly=True,
+        copy=False,
+        help="Entry of the commission booked as an expense",
+    )
 
     customs_payment_type = fields.Selection(
         [
@@ -233,10 +257,19 @@ class AccountInvoiceDVI(models.Model):
             limit=1,
         )
 
+    @api.depends("customs_commission_product_id")
+    def _compute_customs_commission_debit_account_id(self):
+        for dvi in self:
+            commission = dvi.customs_commission_product_id.product_tmpl_id
+            dvi.customs_commission_debit_account_id = (
+                commission.get_product_accounts()["expense"] if commission else False
+            )
+
     @api.depends(
         "customs_duty_product_id",
         "customs_commission_product_id",
         "customs_payment_type",
+        "customs_commission_expense",
     )
     def _compute_customs_accounts(self):
         for dvi in self:
@@ -251,9 +284,16 @@ class AccountInvoiceDVI(models.Model):
             duty_account = duty.get_product_accounts()["expense"] if duty else False
             dvi.customs_duty_account_id = duty_account
             dvi.customs_vat_account_id = duty_account
-            dvi.customs_commission_account_id = (
-                commission.get_product_accounts()["expense"] if commission else False
-            )
+            if dvi.customs_commission_expense:
+                # The product account is the expense: the commission is owed
+                # to the customs authority, like the duty.
+                dvi.customs_commission_account_id = duty_account
+            else:
+                dvi.customs_commission_account_id = (
+                    commission.get_product_accounts()["expense"]
+                    if commission
+                    else False
+                )
 
     @api.depends("invoice_ids.currency_id", "company_id")
     def _compute_customs_currency_id(self):
@@ -600,10 +640,60 @@ class AccountInvoiceDVI(models.Model):
             move.action_post()
             self.vat_price_difference_move_id = move.id
 
+        if self.customs_commission_expense and self.customs_commission_value:
+            move = self.env["account.move"].create(
+                self._prepare_commission_expense_move()
+            )
+            move.action_post()
+            self.customs_commission_move_id = move
+
         action["views"] = [(False, "form")]
         action["res_id"] = landed_cost.id
         self.state = "posted"
         return action
+
+    def _prepare_commission_expense_move(self):
+        self.ensure_one()
+        debit = self.customs_commission_debit_account_id
+        credit = self.customs_commission_account_id
+        if not debit or not credit:
+            raise ValidationError(
+                self.env._(
+                    "Set the commission expense and credit accounts on DVI %s.",
+                    self.name,
+                )
+            )
+        name = self.env._("Customs commission %s", self.name)
+        amount = self.customs_commission_value
+        return {
+            "ref": name,
+            "journal_id": self.journal_id.id,
+            "move_type": "entry",
+            "date": self.date,
+            "line_ids": [
+                (
+                    0,
+                    0,
+                    {
+                        "name": name,
+                        "account_id": debit.id,
+                        "debit": amount,
+                        "credit": 0.0,
+                    },
+                ),
+                (
+                    0,
+                    0,
+                    {
+                        "name": name,
+                        "account_id": credit.id,
+                        "partner_id": self.customs_partner_id.id,
+                        "debit": 0.0,
+                        "credit": amount,
+                    },
+                ),
+            ],
+        }
 
     def _get_customs_credit_accounts(self):
         self.ensure_one()
@@ -662,6 +752,11 @@ class AccountInvoiceDVI(models.Model):
                 self.vat_price_difference_move_id.button_draft()
             if self.vat_price_difference_move_id.state == "draft":
                 self.vat_price_difference_move_id.button_cancel()
+        if self.customs_commission_move_id:
+            if self.customs_commission_move_id.state == "posted":
+                self.customs_commission_move_id.button_draft()
+            if self.customs_commission_move_id.state == "draft":
+                self.customs_commission_move_id.button_cancel()
 
         self.state = "reversed"
         return action
@@ -677,7 +772,7 @@ class AccountInvoiceDVI(models.Model):
                 product, self.customs_duty_value, accounts_data
             )
 
-        if self.customs_commission_value:
+        if self.customs_commission_value and not self.customs_commission_expense:
             product = self.customs_commission_product_id
             accounts_data = dict(product.product_tmpl_id.get_product_accounts())
             if self.customs_commission_account_id:

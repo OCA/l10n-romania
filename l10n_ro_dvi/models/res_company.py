@@ -14,6 +14,12 @@ class ResCompany(models.Model):
         help="This product will be used in create an accounting note "
         "for the difference between customs duty and bill",
     )
+    l10n_ro_customs_commission_expense = fields.Boolean(
+        string="Romania - Customs Commission as Expense",
+        help="Book the customs commission of a DVI as an expense (debit the "
+        "expense account of the commission product, credit the customs "
+        "authority) instead of adding it to the cost of the goods.",
+    )
 
     def _l10n_ro_get_or_create_custom_duty_product(self):
         self.ensure_one()

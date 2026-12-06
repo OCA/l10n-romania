@@ -88,6 +88,10 @@
                                 name="vat_price_difference_move_id"
                                 invisible="vat_price_difference == 0.0"
                             />
+                            <field
+                                name="customs_commission_move_id"
+                                invisible="not customs_commission_move_id"
+                            />
                         </group>
                         <group string="Invoices">
                             <field
@@ -189,10 +193,24 @@
                                     />
                                 </group>
                                 <group string="Customs Commission">
-                                    <div class="text-muted" colspan="2">
+                                    <field
+                                        name="customs_commission_expense"
+                                        readonly="state != 'draft'"
+                                    />
+                                    <div
+                                        class="text-muted"
+                                        colspan="2"
+                                        invisible="customs_commission_expense"
+                                    >
                                         Debit: stock valuation account of the
                                         products (landed cost)
                                     </div>
+                                    <field
+                                        name="customs_commission_debit_account_id"
+                                        string="Debit"
+                                        invisible="not customs_commission_expense"
+                                        readonly="state != 'draft'"
+                                    />
                                     <field
                                         name="customs_commission_account_id"
                                         string="Credit"
