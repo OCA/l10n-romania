@@ -55,7 +55,7 @@ class MT940Parser(models.AbstractModel):
             parsed_data = re_61.groupdict()
             result["statement"]["transactions"].append({})
             transaction = result["statement"]["transactions"][-1]
-            transaction["date"] = datetime.strptime(
+            transaction["date"] = datetime.strptime(  # noqa: DTZ007
                 parsed_data["date"], "%y%m%d"
             ).date()
             transaction["amount"] = self.parse_amount(
