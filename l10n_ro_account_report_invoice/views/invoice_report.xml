@@ -83,6 +83,17 @@
             </t>
         </xpath>
 
+        <!-- RO: codul produsului (Cod) înaintea denumirii pe fiecare linie -->
+        <xpath
+            expr="//td[@name='account_invoice_line_name']/span[@t-field='line.label']"
+            position="before"
+        >
+            <strong
+                t-if="o.is_l10n_ro_record and line.product_id.default_code and line.product_id.default_code not in (line.label or '')"
+                class="me-1"
+            >[<span t-field="line.product_id.default_code" />]</strong>
+        </xpath>
+
         <xpath expr="//p[@name='note']" position="after">
             <t t-if="o.is_l10n_ro_record">
                 <p t-if="o.company_id.l10n_ro_no_signature_text" id="sign_info">
@@ -100,15 +111,15 @@
             expr="//p[hasclass('tax_computation_company_currency')]"
             position="after"
         >
-            <tr t-if="o.company_id.country_id.code == 'RO'">
+            <tr t-if="o.is_l10n_ro_record">
                 <td>Exchange Rate</td>
                 <td class="text-end">
                     1 <span t-out="o.currency_id.symbol" /> =
                     <span
-                    t-out="o.invoice_currency_rate"
-                    t-options='{"widget": "float", "precision": 5}'
+                    t-out="o.l10n_ro_currency_rate"
+                    t-options='{"widget": "float", "precision": 4}'
                 />
-                    <span t-out="o.company_id.currency_id.symbol" />
+                    <span t-out="o.company_currency_id.symbol" />
                 </td>
             </tr>
         </xpath>
