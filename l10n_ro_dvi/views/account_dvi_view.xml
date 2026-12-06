@@ -64,6 +64,15 @@
                             <field name="currency_id" />
                             <field name="company_id" readonly="state != 'draft'" />
                             <field name="journal_id" readonly="state != 'draft'" />
+                            <field
+                                name="customs_payment_type"
+                                readonly="state != 'draft'"
+                            />
+                            <field
+                                name="customs_partner_id"
+                                required="customs_payment_type == 'broker'"
+                                readonly="state != 'draft'"
+                            />
                             <field name="total_base_tax_value" decoration-primary="1" />
                             <field name="total_tax_value" decoration-primary="1" />
                             <field
@@ -84,6 +93,16 @@
                             <field
                                 name="invoice_ids"
                                 widget="many2many_tags"
+                                readonly="state != 'draft'"
+                            />
+                            <field
+                                name="customs_currency_id"
+                                readonly="state != 'draft'"
+                            />
+                            <field name="is_foreign_currency" invisible="1" />
+                            <field
+                                name="customs_currency_rate"
+                                invisible="not is_foreign_currency"
                                 readonly="state != 'draft'"
                             />
                             <field name="invoice_base_value" decoration-primary="1" />
@@ -131,6 +150,7 @@
                                     <field name="invoice_line_id" />
                                     <field name="name" />
                                     <field name="product_id" />
+                                    <field name="hs_code" />
                                     <field name="qty" />
                                     <field name="product_uom_id" />
                                     <field name="price_unit" />
@@ -140,6 +160,46 @@
                                     <field name="vat_amount" />
                                 </list>
                             </field>
+                        </page>
+                        <page string="Summary by NC Code" name="dvi_hs_summary">
+                            <field name="hs_code_summary" nolabel="1" />
+                        </page>
+                        <page string="Accounts" name="dvi_accounts">
+                            <group>
+                                <group string="VAT paid at customs">
+                                    <field
+                                        name="customs_vat_debit_account_id"
+                                        string="Debit"
+                                    />
+                                    <field
+                                        name="customs_vat_account_id"
+                                        string="Credit"
+                                        readonly="state != 'draft'"
+                                    />
+                                </group>
+                                <group string="Customs Duty">
+                                    <div class="text-muted" colspan="2">
+                                        Debit: stock valuation account of the
+                                        products (landed cost)
+                                    </div>
+                                    <field
+                                        name="customs_duty_account_id"
+                                        string="Credit"
+                                        readonly="state != 'draft'"
+                                    />
+                                </group>
+                                <group string="Customs Commission">
+                                    <div class="text-muted" colspan="2">
+                                        Debit: stock valuation account of the
+                                        products (landed cost)
+                                    </div>
+                                    <field
+                                        name="customs_commission_account_id"
+                                        string="Credit"
+                                        readonly="state != 'draft'"
+                                    />
+                                </group>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>
