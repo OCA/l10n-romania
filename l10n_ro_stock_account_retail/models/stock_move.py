@@ -367,6 +367,7 @@ class StockMove(models.Model):
     def _create_account_move_ro_extra(self):
         account_moves = super()._create_account_move_ro_extra()
         Ledger = self.env["l10n.ro.retail.markup.line"].sudo()
+        AccountMove = self.env["account.move"].sudo()
         for move in self.filtered(lambda m: m.is_l10n_ro_record):
             if move.l10n_ro_retail_markup_line_ids:
                 # Already booked. The base module calls this once per move, but
@@ -387,7 +388,9 @@ class StockMove(models.Model):
                             company=move.company_id.display_name,
                         )
                     )
-                account_move = self.env["account.move"].create(
+                # Booked by the transfer, not typed by whoever validates it (a
+                # warehouse user): no accounting rights needed.
+                account_move = AccountMove.create(
                     {
                         "l10n_ro_extra_stock_move_id": move.id,
                         "journal_id": journal.id,
