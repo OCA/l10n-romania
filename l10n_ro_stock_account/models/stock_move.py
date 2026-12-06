@@ -450,7 +450,13 @@ class StockMove(models.Model):
         # job, not a right the user validating the transfer must hold.
         ro_internal_moves.sudo()._set_value()
         res = super()._action_done(cancel_backorder=cancel_backorder)
-        for move in ro_moves:
+        # Selling a FIFO product across several layers splits the move per
+        # layer inside ``super()``: the new moves are in ``res`` only, and
+        # leaving them out skipped their extra entries altogether.
+        done_moves = ro_moves | res.filtered(
+            lambda m: m.is_l10n_ro_record and m.state == "done"
+        )
+        for move in done_moves:
             move._create_account_move_ro_extra()
         return res
 

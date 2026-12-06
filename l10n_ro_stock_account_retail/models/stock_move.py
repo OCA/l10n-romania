@@ -196,7 +196,7 @@ class StockMove(models.Model):
         #
         # This move's own rows are written after the entry is built, so what
         # the ledger holds here is the position before it.
-        qty_before, _cost, markup, vat = Ledger._l10n_ro_balance(
+        qty_before, cost, markup, vat = Ledger._l10n_ro_balance(
             warehouse, self.product_id, self.company_id
         )
         rounding = self.product_id.uom_id.rounding
@@ -211,7 +211,21 @@ class StockMove(models.Model):
             # everything it carries goes with it and both accounts close.
             return markup, vat
         ratio = qty / qty_before
-        return markup * ratio, vat * ratio
+        # 371 is relieved at the retail value - the shelf value the ledger
+        # carries, spread over the quantity carrying it - never at the cost
+        # of the layer that happens to leave plus an average markup. Under
+        # FIFO the layer leaving costs more or less than the average, and
+        # adding the average markup and VAT to it took off 371 more (or less)
+        # than the goods are priced at, so the shelf value of what stayed
+        # behind drifted away from quantity x PVA with no price ever moving.
+        # The VAT is released pro rata; the markup is what is left of the
+        # retail value once the VAT and the cost the valuation actually
+        # credited are taken out, so 378 absorbs the difference between
+        # layers and the last unit out still closes it.
+        retail_out = (cost + markup + vat) * ratio
+        vat_out = vat * ratio
+        cost_out = abs(self.value)
+        return retail_out - vat_out - cost_out, vat_out
 
     # ------------------------------------------------------------------
     # Journal entries

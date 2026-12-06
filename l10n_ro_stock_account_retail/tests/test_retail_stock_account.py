@@ -1240,3 +1240,74 @@ class TestRetailStockAccount(TestRetailCommon):
                 ]
             ),
         )
+
+    # -------------------------------------------------------------------
+    # FIFO layers at different costs, one shelf price
+    # -------------------------------------------------------------------
+    def _retail_position(self, warehouse, product):
+        qty, cost, markup, vat = self.env[
+            "l10n.ro.retail.markup.line"
+        ]._l10n_ro_balance(warehouse, product, self.env.company)
+        return qty, cost + markup + vat
+
+    def _account_balance(self, account, product):
+        lines = self.env["account.move.line"].search(
+            [
+                ("account_id", "=", account.id),
+                ("product_id", "=", product.id),
+                ("parent_state", "=", "posted"),
+            ]
+        )
+        return sum(lines.mapped("balance"))
+
+    def test_fifo_release_relieves_371_at_retail_value(self):
+        """Selling FIFO layers of different costs takes 371 down at PVA.
+
+        Three receptions at 40, 60 and 52 a unit, all shelved at 119. The
+        layer that leaves first is not the average, so releasing its cost plus
+        the average markup and VAT took more or less than 119 a unit off 371
+        and the stock left behind drifted from quantity x 119, showing an
+        amount to revalue although the price never moved. The markup has to
+        absorb the difference between layers instead.
+        """
+        product = self.env["product.product"].create(
+            {
+                "name": "Produs Magazin FIFO",
+                "is_storable": True,
+                "categ_id": self.category_marfa_fifo.id,
+                "list_price": 119.0,
+                "standard_price": 40.0,
+                "taxes_id": [(6, 0, self.tax_19.ids)],
+            }
+        )
+        for qty, price in ((3, 40.0), (2, 60.0), (5, 52.0)):
+            self._do_purchase_receipt(self.warehouse_mag1, product, qty, price)
+        qty, retail = self._retail_position(self.warehouse_mag1, product)
+        self.assertAlmostEqual(qty, 10.0)
+        self.assertAlmostEqual(retail, 1190.0, places=2)
+
+        for sold in (2, 2, 3, 2, 1):
+            moves = self._do_sale_delivery(self.warehouse_mag1, product, sold, 119.0)
+            rows = moves.l10n_ro_retail_markup_line_ids
+            # The ledger cost is the cost the valuation credited.
+            self.assertAlmostEqual(
+                -sum(rows.mapped("cost")),
+                sum(abs(m.value) for m in moves),
+                places=2,
+            )
+            self.assertAlmostEqual(
+                sum(rows.mapped("retail_value")), -119.0 * sold, places=2
+            )
+            qty, retail = self._retail_position(self.warehouse_mag1, product)
+            # Nothing to revalue: the shelf value left is quantity x PVA.
+            self.assertAlmostEqual(retail, 119.0 * qty, places=2)
+
+        self.assertAlmostEqual(qty, 0.0)
+        self.assertAlmostEqual(retail, 0.0, places=2)
+        for account in (
+            self.account_378_mag1,
+            self.account_4428_mag1,
+        ):
+            self.assertAlmostEqual(
+                self._account_balance(account, product), 0.0, places=2
+            )
