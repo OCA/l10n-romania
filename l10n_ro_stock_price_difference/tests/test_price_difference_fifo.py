@@ -106,8 +106,6 @@ class TestStockFifo(TestROStockCommon):
         )
         try:
             wizard.action_confirm()
-        # the helper reports whether the confirmation went through, so any
-        # failure is an answer rather than something to let through
         except Exception:  # noqa: BLE001
             return True, False
         return True, invoice.state == "posted"
