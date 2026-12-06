@@ -38,6 +38,7 @@ class TestWarehouseUserAccess(TestROStockCommon):
         cls.account_transfer = (
             cls.env.company.l10n_ro_property_stock_transfer_account_id
         )
+        cls.location1.propagate_account()
         cls.stock_user = cls.env["res.users"].create(
             {
                 "name": "Warehouse user (test)",
@@ -58,7 +59,7 @@ class TestWarehouseUserAccess(TestROStockCommon):
         self.env = self.env(su=True)
 
         self._check_transfer_entry(
-            moves,
+            moves.with_env(self.env),
             1300.0,
             self.product_fifo.categ_id.property_stock_valuation_account_id,
         )
