@@ -32,6 +32,10 @@ class TestAmountToText(AccountTestInvoicingCommon):
             "și cincizeci și șase de bani",
             2000: "două mii de lei",
             100000: "o sută de mii de lei",
+            12000: "douăsprezece mii de lei",
+            119000: "o sută nouăsprezece mii de lei",
+            2000000: "două milioane de lei",
+            1000000.02: "un milion de lei și doi bani",
         }
         for amount, text in expected.items():
             with self.subTest(amount=amount):
