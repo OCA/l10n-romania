@@ -33,8 +33,8 @@
                             </div>
                             <div class="col-6 text-center">
                                 <h4 class="text-center">
-                                    <span t-if="j.type == 'bank'">Bank Statement</span>
-                                    <span t-else="">Cash Statement</span>
+                                    <span t-if="j.type == 'bank'">Bank Register</span>
+                                    <span t-else="">Cash Register</span>
                                 </h4>
                                 <h5>
                                     <strong>
@@ -304,8 +304,50 @@
                                         class="text-right"
                                     >
                                         <strong>
-                                            <span t-field="s.balance_end_real" />
+                                            <span t-field="s.balance_end" />
                                         </strong>
+                                    </td>
+                                    <td style="border: 1px solid black;" />
+                                    <t t-if="with_currency">
+                                        <td style="border: 1px solid black;" />
+                                    </t>
+                                </tr>
+                                <tr
+                                    t-if="s.currency_id.compare_amounts(s.balance_end_real, s.balance_end)"
+                                >
+                                    <td style="border: 1px solid black;" colspan="3" />
+                                    <td style="border: 1px solid black;" colspan="2">
+                                        <span>Counted closing balance</span>
+                                    </td>
+                                    <td
+                                        style="border: 1px solid black;"
+                                        class="text-right"
+                                    >
+                                        <span
+                                            t-esc="s.balance_end_real"
+                                            t-options='{"widget": "monetary", "display_currency": s.currency_id}'
+                                        />
+                                    </td>
+                                    <td style="border: 1px solid black;" />
+                                    <t t-if="with_currency">
+                                        <td style="border: 1px solid black;" />
+                                    </t>
+                                </tr>
+                                <tr
+                                    t-if="s.currency_id.compare_amounts(s.balance_end_real, s.balance_end)"
+                                >
+                                    <td style="border: 1px solid black;" colspan="3" />
+                                    <td style="border: 1px solid black;" colspan="2">
+                                        <span>Difference</span>
+                                    </td>
+                                    <td
+                                        style="border: 1px solid black;"
+                                        class="text-right"
+                                    >
+                                        <span
+                                            t-esc="s.balance_end_real - s.balance_end"
+                                            t-options='{"widget": "monetary", "display_currency": s.currency_id}'
+                                        />
                                     </td>
                                     <td style="border: 1px solid black;" />
                                     <t t-if="with_currency">
