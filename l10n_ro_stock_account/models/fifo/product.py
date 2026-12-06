@@ -233,9 +233,13 @@ class ProductProduct(models.Model):
                 "description": move.display_name,
             }
             if at_date:
-                move_values = move.with_context(
-                    l10n_ro_valuation_date=at_date
-                )._get_value_data()
+                # The value data reads the landed costs of the move (Inventory
+                # Administrator only): it is a valuation, not a user action.
+                move_values = (
+                    move.sudo()
+                    .with_context(l10n_ro_valuation_date=at_date)
+                    ._get_value_data()
+                )
                 move_values["move_id"] = move.id
             rem_qty = move_values["quantity"]
             move_value = move_values["value"]
