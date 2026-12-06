@@ -54,7 +54,7 @@ msgid ""
 "   !! changes will be overwritten.                   !!\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "   !! source digest: "
-"sha256:46a67eac06d75015a1b357afd8e5708ee58a6e22baec3a80dac330b9564db889\n"
+"sha256:b07ec63a398152c7d5b74fd90ae520a29ff9a062329041dd5606471215ced40b\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "\n"
 ".. |badge1| image:: https://img.shields.io/badge/maturity-Mature-"
@@ -388,24 +388,24 @@ msgid "<p>Auto-generated from a change affecting pricelist %(pl)s.</p>"
 msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "<span> of </span>"
-msgstr "<span> din </span>"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "<span> din </span>"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "<strong>Pricelist:</strong>"
-msgstr "<strong>Lista de prețuri:</strong>"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "<strong>Gestiune:</strong>"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "<strong>Listă de prețuri:</strong>"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
 msgid "<strong>Total</strong>"
 msgstr "<strong>Total</strong>"
-
-#. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "<strong>Warehouse:</strong>"
-msgstr "<strong>Gestiunea:</strong>"
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__account_move_id
@@ -443,9 +443,14 @@ msgid "Activity Type Icon"
 msgstr "Pictogramă tip activitate"
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "Approved by,"
-msgstr "Aprobat,"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Adaos comercial (378)"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Aprobat,"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__message_attachment_count
@@ -459,9 +464,14 @@ msgid "Auto Created"
 msgstr "Generat automat"
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "Breakdown of the difference by account"
-msgstr "Repartizarea diferenței pe conturi"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid ""
+"Având în vedere evoluția cererii și a ofertei pe piață,\n"
+"                    se modifică prețul cu amănuntul al următoarelor mărfuri\n"
+"                    aflate în stoc, în limita adaosului comercial "
+"practicat.\n"
+"                    Prețurile sunt exprimate cu TVA inclus."
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.view_retail_price_change_form
@@ -474,9 +484,14 @@ msgid "Cancelled"
 msgstr "Anulat"
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "Commercial Markup (378)"
-msgstr "Adaos comercial (378)"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Cantitate"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Cod"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model,name:l10n_ro_stock_account_retail_price_change.model_res_company
@@ -519,7 +534,11 @@ msgid "Date"
 msgstr "Dată"
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Defalcarea diferenței pe conturi"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail_price_change
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.view_retail_price_change_form
 msgid "Deferred VAT (4428)"
 msgstr "TVA neexigibilă (4428)"
@@ -531,9 +550,14 @@ msgstr ""
 "TVA neexigibilă purtată de stoc în 4428 pe bucată, așa cum e înregistrată."
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "Difference"
-msgstr "Diferență"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Diferență"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Diferență unitară"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_markup_line__display_name
@@ -580,20 +604,9 @@ msgid "Followers (Partners)"
 msgstr "Persoane urmăritoare (parteneri)"
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid ""
-"Given the movement of supply and demand on the market,\n"
-"                            the retail price of the following goods held in "
-"stock is\n"
-"                            changed, within the commercial markup practised. "
-"Prices\n"
-"                            are stated VAT included."
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Gestionar,"
 msgstr ""
-"Având în vedere evoluția cererii și a ofertei pe piață,\n"
-"                            se modifică prețul de vânzare cu amănuntul al\n"
-"                            următoarelor produse aflate în stoc, în limita\n"
-"                            adaosului comercial practicat. Prețurile sunt\n"
-"                            exprimate cu TVA inclus."
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__has_message
@@ -748,19 +761,9 @@ msgid "New PVA"
 msgstr "PVA nou"
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "New Price"
-msgstr "Preț nou"
-
-#. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change_line__new_vat_unit
 msgid "New VAT / Unit"
 msgstr "TVA unitară nouă"
-
-#. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "New Value"
-msgstr "Valoare nouă"
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change_line__new_price_with_vat
@@ -795,14 +798,14 @@ msgid "No lines to post on %s."
 msgstr "Nu există linii de contabilizat pe %s."
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "No."
-msgstr "Nr."
-
-#. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__notes
 msgid "Notes"
 msgstr "Note"
+
+#. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Nr."
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__message_needaction_counter
@@ -835,19 +838,9 @@ msgid "Old PVA"
 msgstr "PVA vechi"
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "Old Price"
-msgstr "Preț vechi"
-
-#. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change_line__old_vat_unit
 msgid "Old VAT / Unit"
 msgstr "TVA unitară veche"
-
-#. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "Old Value"
-msgstr "Valoare veche"
 
 #. module: l10n_ro_stock_account_retail_price_change
 #. odoo-python
@@ -861,9 +854,14 @@ msgid "Post"
 msgstr "Contabilizează"
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "Prepared by,"
-msgstr "Întocmit,"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Preț nou"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Preț vechi"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_markup_line__price_change_id
@@ -897,9 +895,13 @@ msgid "Print"
 msgstr "Tipărește"
 
 #. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Proces-verbal de modificare a prețurilor"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model,name:l10n_ro_stock_account_retail_price_change.model_product_template
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change_line__product_id
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
 msgid "Product"
 msgstr "Produs"
 
@@ -909,8 +911,12 @@ msgid "Product Variant"
 msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Produs"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change_line__quantity
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
 msgid "Quantity"
 msgstr "Cantitate"
 
@@ -941,7 +947,6 @@ msgstr "Linie din procesul verbal de schimbare a prețului"
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.actions.report,name:l10n_ro_stock_account_retail_price_change.action_report_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
 msgid "Retail Price Change Report"
 msgstr "Proces-verbal de schimbare a prețului"
 
@@ -1009,9 +1014,9 @@ msgstr ""
 "Planificat: activități viitoare."
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "Stock keeper,"
-msgstr "Gestionar,"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "TVA neexigibilă (4428)"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
 #. odoo-python
@@ -1027,7 +1032,7 @@ msgid ""
 msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
 msgid "Total (371)"
 msgstr "Total (371)"
 
@@ -1045,9 +1050,9 @@ msgid "Type of the exception activity on record."
 msgstr "Tipul activității de excepție de pe înregistrare."
 
 #. module: l10n_ro_stock_account_retail_price_change
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change
-msgid "UoM"
-msgstr "UM"
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "U.M."
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change_line__vat_diff_total
@@ -1055,6 +1060,16 @@ msgstr "UM"
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.view_retail_price_change_line_history_list
 msgid "VAT Delta"
 msgstr "Variație TVA"
+
+#. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Valoare nouă"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Valoare veche"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__warehouse_id
@@ -1078,6 +1093,73 @@ msgstr ""
 #: model:ir.actions.report,print_report_name:l10n_ro_stock_account_retail_price_change.action_report_retail_price_change
 msgid "object.name"
 msgstr "object.name"
+
+#. module: l10n_ro_stock_account_retail_price_change
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
+msgid "Întocmit,"
+msgstr ""
+
+#~ msgid "<span> of </span>"
+#~ msgstr "<span> din </span>"
+
+#~ msgid "<strong>Pricelist:</strong>"
+#~ msgstr "<strong>Lista de prețuri:</strong>"
+
+#~ msgid "<strong>Warehouse:</strong>"
+#~ msgstr "<strong>Gestiunea:</strong>"
+
+#~ msgid "Approved by,"
+#~ msgstr "Aprobat,"
+
+#~ msgid "Breakdown of the difference by account"
+#~ msgstr "Repartizarea diferenței pe conturi"
+
+#~ msgid "Commercial Markup (378)"
+#~ msgstr "Adaos comercial (378)"
+
+#~ msgid "Difference"
+#~ msgstr "Diferență"
+
+#~ msgid ""
+#~ "Given the movement of supply and demand on the market,\n"
+#~ "                            the retail price of the following goods held "
+#~ "in stock is\n"
+#~ "                            changed, within the commercial markup "
+#~ "practised. Prices\n"
+#~ "                            are stated VAT included."
+#~ msgstr ""
+#~ "Având în vedere evoluția cererii și a ofertei pe piață,\n"
+#~ "                            se modifică prețul de vânzare cu amănuntul "
+#~ "al\n"
+#~ "                            următoarelor produse aflate în stoc, în "
+#~ "limita\n"
+#~ "                            adaosului comercial practicat. Prețurile "
+#~ "sunt\n"
+#~ "                            exprimate cu TVA inclus."
+
+#~ msgid "New Price"
+#~ msgstr "Preț nou"
+
+#~ msgid "New Value"
+#~ msgstr "Valoare nouă"
+
+#~ msgid "No."
+#~ msgstr "Nr."
+
+#~ msgid "Old Price"
+#~ msgstr "Preț vechi"
+
+#~ msgid "Old Value"
+#~ msgstr "Valoare veche"
+
+#~ msgid "Prepared by,"
+#~ msgstr "Întocmit,"
+
+#~ msgid "Stock keeper,"
+#~ msgstr "Gestionar,"
+
+#~ msgid "UoM"
+#~ msgstr "UM"
 
 #~ msgid ""
 #~ "%s already moved the markup carried by the stock. Post a new price change "
