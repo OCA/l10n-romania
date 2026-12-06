@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (C) 2026 NextERP Romania
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="action_report_retail_management" model="ir.actions.report">
+        <field name="name">Retail Management Report (14-3-14)</field>
+        <field name="model">l10n.ro.stock.retail.management.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >l10n_ro_stock_account_retail_report.report_retail_mgmt</field>
+        <field
+            name="report_file"
+        >l10n_ro_stock_account_retail_report.report_retail_mgmt</field>
+        <field
+            name="print_report_name"
+        >'Raport gestiune %s %s - %s' % (object.warehouse_id.code, object.date_from, object.date_to)</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_retail_management_document">
+        <t t-call="web.external_layout">
+            <t t-set="data" t-value="report_data[o.id]" />
+            <t t-set="cur" t-value="o.company_id.currency_id" />
+            <div class="page" style="font-size: 10pt;">
+                <h4 class="text-center">Retail Management Report</h4>
+                <p class="text-center mb-1">
+                    Form 14-3-14 - stock kept at shelf price, VAT included
+                </p>
+                <table class="table table-sm table-borderless mb-2">
+                    <tr>
+                        <td>
+                            <strong>Shop:</strong>
+                            <span t-field="o.warehouse_id.name" />
+                        </td>
+                        <td class="text-end"><strong>Period:</strong> <span
+                            t-field="o.date_from"
+                        /> - <span t-field="o.date_to" /></td>
+                    </tr>
+                </table>
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th style="width: 12%;">Date</th>
+                            <th>Document type</th>
+                            <th>Document no.</th>
+                            <th>Partner / explanation</th>
+                            <th class="text-end" style="width: 16%;">Entries</th>
+                            <th class="text-end" style="width: 16%;">Exits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fw-bold">
+                            <td>
+                                <span t-field="o.date_from" />
+                            </td>
+                            <td colspan="3">Opening balance</td>
+                            <td class="text-end">
+                                <span
+                                    t-out="data['opening']"
+                                    t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                />
+                            </td>
+                            <td />
+                        </tr>
+                        <tr t-foreach="data['entries']" t-as="line">
+                            <td>
+                                <span
+                                    t-out="line['date']"
+                                    t-options="{'widget': 'date'}"
+                                />
+                            </td>
+                            <td>
+                                <span t-out="line['label']" />
+                            </td>
+                            <td>
+                                <span t-out="line['document']" />
+                            </td>
+                            <td>
+                                <span t-out="line['partner']" />
+                            </td>
+                            <td class="text-end">
+                                <span
+                                    t-out="line['amount']"
+                                    t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                />
+                            </td>
+                            <td />
+                        </tr>
+                        <tr class="fw-bold">
+                            <td colspan="4">Total entries</td>
+                            <td class="text-end">
+                                <span
+                                    t-out="data['total_in']"
+                                    t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                />
+                            </td>
+                            <td />
+                        </tr>
+                        <tr class="fw-bold">
+                            <td colspan="4">Opening balance + entries</td>
+                            <td class="text-end">
+                                <span
+                                    t-out="data['opening'] + data['total_in']"
+                                    t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                />
+                            </td>
+                            <td />
+                        </tr>
+                        <tr t-foreach="data['exits']" t-as="line">
+                            <td>
+                                <span
+                                    t-out="line['date']"
+                                    t-options="{'widget': 'date'}"
+                                />
+                            </td>
+                            <td>
+                                <span t-out="line['label']" />
+                            </td>
+                            <td>
+                                <span t-out="line['document']" />
+                            </td>
+                            <td>
+                                <span t-out="line['partner']" />
+                            </td>
+                            <td />
+                            <td class="text-end">
+                                <span
+                                    t-out="line['amount']"
+                                    t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                />
+                            </td>
+                        </tr>
+                        <tr class="fw-bold">
+                            <td colspan="5">Total exits</td>
+                            <td class="text-end">
+                                <span
+                                    t-out="data['total_out']"
+                                    t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                />
+                            </td>
+                        </tr>
+                        <tr class="fw-bold">
+                            <td>
+                                <span t-field="o.date_to" />
+                            </td>
+                            <td colspan="3">Closing balance</td>
+                            <td class="text-end">
+                                <span
+                                    t-out="data['closing']"
+                                    t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                />
+                            </td>
+                            <td />
+                        </tr>
+                    </tbody>
+                </table>
+
+                <t t-if="data['reconciliation']">
+                    <h6>Reconciliation with the general ledger at <span
+                        t-field="o.date_to"
+                    /></h6>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Account</th>
+                                <th class="text-end">Retail ledger</th>
+                                <th class="text-end">General ledger</th>
+                                <th class="text-end">Difference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="data['reconciliation']" t-as="rec">
+                                <td>
+                                    <span t-out="rec['account']" />
+                                    <small
+                                        t-if="rec['shared']"
+                                        class="d-block text-muted"
+                                    >
+                                        shared with other shops: compared for all of them
+                                    </small>
+                                </td>
+                                <td class="text-end">
+                                    <span
+                                        t-out="rec['ledger']"
+                                        t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                    />
+                                </td>
+                                <td class="text-end">
+                                    <span
+                                        t-out="rec['balance']"
+                                        t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                    />
+                                </td>
+                                <td class="text-end">
+                                    <span
+                                        t-out="rec['difference']"
+                                        t-options="{'widget': 'monetary', 'display_currency': cur}"
+                                    />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+
+                <div class="row mt-5">
+                    <div class="col-6 text-center">
+                        <strong>Storekeeper (gestionar)</strong><br />
+                        Name and signature<br /><br />
+                        ____________________
+                    </div>
+                    <div class="col-6 text-center">
+                        <strong>Received by accounting</strong><br />
+                        Name and signature<br /><br />
+                        ____________________
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_retail_mgmt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t
+                    t-call="l10n_ro_stock_account_retail_report.report_retail_management_document"
+                />
+            </t>
+        </t>
+    </template>
+</odoo>

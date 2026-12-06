@@ -375,12 +375,10 @@ ul.auto-toc {
 !! source digest: sha256:f8aa14fe73507f949950e4e34dd7f16b54eee1fd8b6956d4b1b0f692852ff2c2
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Mature" src="https://img.shields.io/badge/maturity-Mature-brightgreen.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/l10n-romania/tree/19.0/l10n_ro_stock_account_retail_report"><img alt="OCA/l10n-romania" src="https://img.shields.io/badge/github-OCA%2Fl10n--romania-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/l10n-romania-19-0/l10n-romania-19-0-l10n_ro_stock_account_retail_report"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/l10n-romania&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
-<div class="section" id="romania-retail-stock-report-marfa-in-magazin-1">
-<h2>Romania - Retail Stock Report (Marfa in Magazin)</h2>
 <p>Reporting for the retail merchandise accounting of
 <tt class="docutils literal">l10n_ro_stock_account_retail</tt>.</p>
 <div class="section" id="retail-stock">
-<h3>Retail stock</h3>
+<h2>Retail stock</h2>
 <p><tt class="docutils literal">l10n.ro.stock.retail.report</tt> lists, per (warehouse, product), the
 quantity on hand, its cost, the markup (378) and the deferred VAT (4428)
 actually carried by that stock, and the retail value they add up to -
@@ -391,16 +389,46 @@ Revalue</strong> column shows the difference between the current shelf price
 and what the stock carries: anything other than zero means a Proces
 Verbal de Schimbare Pret is due for that product.</p>
 </div>
+<div class="section" id="management-report-14-3-14">
+<h2>Management report (14-3-14)</h2>
+<p>The Romanian stock management report (<em>raport de gestiune</em>, form
+14-3-14) of a shop that keeps its stock at shelf price, VAT included.
+For a shop and a period it prints the opening balance, the entries and
+the exits document by document - receptions, transfers, price change
+minutes, the daily POS sales (Z), returns, inventory differences - and
+the closing balance. Under it, the retail accounts of the shop (371,
+378, 4428) are compared with the general ledger, each ledger row on the
+accounts its product actually hits, as mapped by the warehouse fiscal
+position. The paper ends with the signatures of the storekeeper and of
+accounting.</p>
+<p>All amounts are read from the markup ledger, so the report states what
+is on the accounts, not a recalculation from today’s prices.</p>
+</div>
 <div class="section" id="storage-sheet">
-<h3>Storage sheet</h3>
+<h2>Storage sheet</h2>
 <p>Retail columns on the Romanian storage sheet (fisa de magazie) are not
 implemented yet; the module already depends on <tt class="docutils literal">l10n_ro_stock_report</tt>
 so they can be added here without moving anything.</p>
 <p><strong>Table of contents</strong></p>
+<div class="contents local topic" id="contents">
+<ul class="simple">
+<li><a class="reference internal" href="#usage" id="toc-entry-1">Usage</a></li>
+<li><a class="reference internal" href="#bug-tracker" id="toc-entry-2">Bug Tracker</a></li>
+<li><a class="reference internal" href="#credits" id="toc-entry-3">Credits</a></li>
+</ul>
 </div>
+<div class="section" id="usage">
+<h3><a class="toc-backref" href="#toc-entry-1">Usage</a></h3>
+<ul class="simple">
+<li><em>Inventory &gt; Reporting &gt; Retail Stock by Period</em> and <em>Retail Stock</em>:
+the stock of the retail shops at a date or over a period.</li>
+<li><em>Inventory &gt; Reporting</em> or <em>Accounting &gt; Reporting &gt; Romania</em>,
+<strong>Retail Management Report (14-3-14)</strong>: choose the shop and the
+period, then <strong>Print</strong>.</li>
+</ul>
 </div>
 <div class="section" id="bug-tracker">
-<h2>Bug Tracker</h2>
+<h3><a class="toc-backref" href="#toc-entry-2">Bug Tracker</a></h3>
 <p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/l10n-romania/issues">GitHub Issues</a>.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
@@ -408,16 +436,18 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <p>Do not contact contributors directly about support or help with technical issues.</p>
 </div>
 <div class="section" id="credits">
-<h2>Credits</h2>
+<h3><a class="toc-backref" href="#toc-entry-3">Credits</a></h3>
+</div>
+</div>
 <div class="section" id="authors">
-<h3>Authors</h3>
+<h2>Authors</h2>
 <ul class="simple">
 <li>NextERP Romania</li>
 <li>Dakai Soft SRL</li>
 </ul>
 </div>
 <div class="section" id="contributors">
-<h3>Contributors</h3>
+<h2>Contributors</h2>
 <ul class="simple">
 <li><a class="reference external" href="https://www.nexterp.ro">NextERP Romania</a>:<ul>
 <li>Fekete Mihai &lt;<a class="reference external" href="mailto:contact&#64;nexterp.ro">contact&#64;nexterp.ro</a>&gt;</li>
@@ -432,7 +462,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 technical issues.</p>
 </div>
 <div class="section" id="maintainers">
-<h3>Maintainers</h3>
+<h2>Maintainers</h2>
 <p>This module is maintained by the OCA.</p>
 <a class="reference external image-reference" href="https://odoo-community.org">
 <img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />
@@ -444,7 +474,6 @@ promote its widespread use.</p>
 <p><a class="reference external image-reference" href="https://github.com/feketemihai"><img alt="feketemihai" src="https://github.com/feketemihai.png?size=40px" /></a> <a class="reference external image-reference" href="https://github.com/adrian-dks"><img alt="adrian-dks" src="https://github.com/adrian-dks.png?size=40px" /></a></p>
 <p>This module is part of the <a class="reference external" href="https://github.com/OCA/l10n-romania/tree/19.0/l10n_ro_stock_account_retail_report">OCA/l10n-romania</a> project on GitHub.</p>
 <p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
-</div>
 </div>
 </div>
 </div>
