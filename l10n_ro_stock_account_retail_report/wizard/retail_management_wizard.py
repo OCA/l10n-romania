@@ -260,7 +260,12 @@ class StockRetailManagementWizard(models.TransientModel):
                 if not loc:
                     continue
                 account = getattr(loc, method)(product=Product.browse(product_id))
-                if not account:
+                # Only the shop's own 371/378/4428 are reconciled. A product
+                # whose category books its "stock" elsewhere - a packaging
+                # deposit held on a liability account (4629), say - is not
+                # retail stock, and its general ledger also carries the
+                # deposits collected on sales, so comparing it is noise.
+                if not account or not (account.code or "").startswith(code):
                     continue
                 if code == "371":
                     amount = (cost or 0.0) + (markup or 0.0) + (vat or 0.0)

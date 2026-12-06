@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 {
     "name": "Romania - Retail Stock Report (Marfa in Magazin)",
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.1.2",
     "category": "Localization",
     "countries": ["ro"],
     "summary": "Romania - Retail stock report (adaos si TVA neexigibila "
