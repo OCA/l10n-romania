@@ -87,7 +87,8 @@ class TestImport(TestMT940BankStatementImport):
         )
         parser = self.env["l10n.ro.account.bank.statement.import.mt940.parser"]
         parser = parser.with_context(type="mt940_ro_brd")
-        datafile = open(testfile, "rb").read()
+        with open(testfile, "rb") as f:
+            datafile = f.read()
         statements = parser.parse(datafile, header_lines=1)
         self._prepare_statement_lines(statements)
         self._load_statement(testfile, mt940_type="mt940_ro_brd")
@@ -106,7 +107,7 @@ class TestImport(TestMT940BankStatementImport):
         """The wizard must recognise a BRD statement both from the journal's
         BIC and from the explicit context flag, and stay out of the way
         otherwise."""
-        self.bank.bank_id.bic = "BRDEROBU"
+        self.bank.bank_bic = "BRDEROBU"
         wizard = self.env["account.statement.import"].with_context(
             journal_id=self.journal.id
         )
