@@ -153,3 +153,42 @@ class TestRetailManagementReport(TestRetailCommon):
             self.assertFalse(row["shared"])
             self.assertAlmostEqual(row["difference"], 0.0, places=2)
         self.assertAlmostEqual(data["closing"], 1190.0, places=2)
+
+    def test_reconciliation_skips_non_stock_accounts(self):
+        """A product whose category stock account is not a 371 (a deposit
+        kept on a liability account) never gets a reconciliation row."""
+        deposit_account = self.env["account.account"].create(
+            {
+                "name": "Deposits",
+                "code": "4629dep",
+                "account_type": "liability_current",
+                "reconcile": True,
+            }
+        )
+        category = self.product_retail.categ_id.copy(
+            {"property_stock_valuation_account_id": deposit_account.id}
+        )
+        deposit = self.env["product.product"].create(
+            {"name": "Deposit", "is_storable": True, "categ_id": category.id}
+        )
+        self._set_initial_stock(self.loc_mag1, self.product_retail, 10)
+        self.env["l10n.ro.retail.markup.line"].sudo().create(
+            {
+                "company_id": self.env.company.id,
+                "date": fields.Date.context_today(self.Wizard),
+                "product_id": deposit.id,
+                "location_id": self.loc_mag1.id,
+                "quantity": 5,
+                "cost": 2.5,
+                "markup": 0.0,
+                "vat": 0.0,
+                "origin_type": "move",
+                "reference": "DEPOSIT",
+            }
+        )
+        today = fields.Date.context_today(self.Wizard)
+        rows = self._wizard(today, today)._report_data()["reconciliation"]
+        self.assertEqual({row["code"] for row in rows}, {"371", "378", "4428"})
+        self.assertFalse(
+            [row for row in rows if deposit_account.code in row["account"]]
+        )
