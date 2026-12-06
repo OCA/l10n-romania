@@ -174,7 +174,12 @@ class StockMove(models.Model):
         if ro_fifo_moves_out:
             moves_out_fifo_splitted = ro_fifo_moves_out._split_for_fifo_assignment()
             for move in moves_out_fifo_splitted:
-                move._set_quantity_done(move.quantity)
+                # a split move that took the picked lines over already ships
+                # them: setting the quantity again would put it all on the
+                # first line and lose the lots of the others
+                lines_qty = sum(move.move_line_ids.mapped("quantity_product_uom"))
+                if move.product_id.uom_id.compare(lines_qty, move.product_qty):
+                    move._set_quantity_done(move.quantity)
                 move.picked = True
             res += super(
                 StockMove, ro_fifo_moves_out + moves_out_fifo_splitted
@@ -450,9 +455,13 @@ class StockMove(models.Model):
                 }
             )
             quantity -= fifo_quantity
-            move.quantity = uom._compute_quantity(
-                quantity, move.product_uom, round=False
-            )
+            move_lines = move._l10n_ro_detach_move_lines(fifo_quantity)
+            if move_lines:
+                new_move_vals_list[0]["move_line_ids"] = [Command.set(move_lines.ids)]
+            else:
+                move.quantity = uom._compute_quantity(
+                    quantity, move.product_uom, round=False
+                )
         else:
             quantity = 0
             # What is left on the move after the previous slices were split
@@ -486,6 +495,37 @@ class StockMove(models.Model):
                 )
         fifo_split_vals_list += new_move_vals_list
         return fifo_split_vals_list, quantity
+
+    def _l10n_ro_detach_move_lines(self, quantity):
+        """Take ``quantity`` (product UoM) of the move lines off this move.
+
+        The lines leave the move as they are - with the lot, package and
+        owner the operator picked - so the move split off for a FIFO layer
+        ships those, instead of reserving its quantity again from the quants
+        by the removal strategy, which ships whatever lot comes first. The
+        last lines go first; a line larger than what is left is cut in two.
+        Returns the detached lines, to be linked to the split move.
+        """
+        self.ensure_one()
+        uom = self.product_id.uom_id
+        detached = self.env["stock.move.line"]
+        lines = self.move_line_ids.filtered(lambda ml: ml.quantity)
+        if not lines:
+            return detached
+        for line in reversed(lines):
+            if uom.compare(quantity, 0) <= 0:
+                break
+            line_qty = line.quantity_product_uom
+            if uom.compare(line_qty, quantity) <= 0:
+                detached |= line
+                quantity -= line_qty
+                continue
+            take = uom._compute_quantity(quantity, line.product_uom_id, round=False)
+            detached |= line.copy({"quantity": take, "picked": line.picked})
+            line.quantity -= take
+            quantity = 0
+        detached.write({"move_id": False})
+        return detached
 
     @api.model
     def _l10n_ro_update_fifo_split_move_vals(
