@@ -1,9 +1,10 @@
 [project]
 name = "odoo-addons-oca-l10n-romania"
-version = "20.0.20261206.0"
+version = "20.0.20261206.1"
 dependencies = [
     "odoo-addon-l10n_ro_account==20.0.*",
     "odoo-addon-l10n_ro_account_bank_statement_report==20.0.*",
+    "odoo-addon-l10n_ro_account_edit_currency_rate==20.0.*",
     "odoo-addon-l10n_ro_account_period_close==20.0.*",
     "odoo-addon-l10n_ro_account_report_invoice==20.0.*",
     "odoo-addon-l10n_ro_city==20.0.*",
