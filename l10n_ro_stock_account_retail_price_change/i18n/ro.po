@@ -218,6 +218,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_markup_line__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change_line__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_pricelist__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_pricelist_item__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_product__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_template__display_name
@@ -249,6 +250,17 @@ msgid "Draft"
 msgstr "Ciornă"
 
 #. module: l10n_ro_stock_account_retail_price_change
+#: model:ir.model.fields,help:l10n_ro_stock_account_retail_price_change.field_product_pricelist_item__l10n_ro_price_change_pin_id
+msgid ""
+"Draft retail price change document this rule belongs to. The rule keeps the "
+"old shelf price in the shop until the document is posted, and is removed "
+"when it is."
+msgstr ""
+"Documentul de schimbare a prețului cu amănuntul, în ciornă, căruia îi "
+"aparține regula. Regula păstrează prețul vechi de raft în magazin până la "
+"validarea documentului și este ștearsă la validare."
+
+#. module: l10n_ro_stock_account_retail_price_change
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__message_follower_ids
 msgid "Followers"
 msgstr "Persoane urmăritoare"
@@ -277,6 +289,7 @@ msgstr "Are mesaj"
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_markup_line__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change_line__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_pricelist__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_pricelist_item__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_product__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_template__id
@@ -504,6 +517,11 @@ msgid "Only draft documents can be loaded."
 msgstr "Doar documentele în ciornă pot fi încărcate."
 
 #. module: l10n_ro_stock_account_retail_price_change
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_pricelist_item__l10n_ro_price_change_pin_id
+msgid "Pinned by Price Change"
+msgstr "Fixat de schimbarea de preț"
+
+#. module: l10n_ro_stock_account_retail_price_change
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.view_retail_price_change_form
 msgid "Post"
 msgstr "Contabilizează"
@@ -535,6 +553,7 @@ msgid "Price change %s"
 msgstr "Schimbare de preț %s"
 
 #. module: l10n_ro_stock_account_retail_price_change
+#: model:ir.model,name:l10n_ro_stock_account_retail_price_change.model_product_pricelist
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_l10n_ro_retail_price_change__pricelist_id
 msgid "Pricelist"
 msgstr "Listă de prețuri"
@@ -753,22 +772,6 @@ msgstr "object.name"
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_price_change.report_retail_price_change_document
 msgid "Întocmit,"
 msgstr ""
-
-#. module: l10n_ro_stock_account_retail_price_change
-#: model:ir.model.fields,help:l10n_ro_stock_account_retail_price_change.field_product_pricelist_item__l10n_ro_price_change_pin_id
-msgid ""
-"Draft retail price change document this rule belongs to. The rule keeps the "
-"old shelf price in the shop until the document is posted, and is removed "
-"when it is."
-msgstr ""
-"Documentul de schimbare a prețului cu amănuntul, în ciornă, căruia îi "
-"aparține regula. Regula păstrează prețul vechi de raft în magazin până la "
-"validarea documentului și este ștearsă la validare."
-
-#. module: l10n_ro_stock_account_retail_price_change
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_price_change.field_product_pricelist_item__l10n_ro_price_change_pin_id
-msgid "Pinned by Price Change"
-msgstr "Fixat de schimbarea de preț"
 
 #~ msgid ""
 #~ "%s already moved the markup carried by the stock. Post a new price change "
