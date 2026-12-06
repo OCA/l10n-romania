@@ -35,7 +35,7 @@ msgid ""
 "   !! changes will be overwritten.                   !!\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "   !! source digest: "
-"sha256:0a1c2ccde10f5ebf6f0deb8f7f5aff97013cc6f07d41fbe508d520d52e606015\n"
+"sha256:c1bb5e67ce30f54fb19f7c615a3aaaf9fee989dc35c373c4c4569302d8969155\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "\n"
 ".. |badge1| image:: https://img.shields.io/badge/maturity-Mature-"
@@ -285,6 +285,26 @@ msgstr "Diferență de preț"
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_price_difference.view_price_difference_confirmation_form
 msgid "Price Difference Confirmation"
 msgstr "Confirmarea diferenței de preț"
+
+#. module: l10n_ro_stock_price_difference
+#. odoo-python
+#: code:addons/l10n_ro_stock_price_difference/models/account_move_line.py:0
+msgid ""
+"Price difference landed cost created from bill %(bill)s for receipt(s) %"
+"(pickings)s."
+msgstr ""
+
+#. module: l10n_ro_stock_price_difference
+#. odoo-python
+#: code:addons/l10n_ro_stock_price_difference/models/account_move_line.py:0
+msgid "Price difference landed cost created from bill %(bill)s."
+msgstr ""
+
+#. module: l10n_ro_stock_price_difference
+#. odoo-python
+#: code:addons/l10n_ro_stock_price_difference/models/account_move.py:0
+msgid "Price difference landed cost(s) created: %(landed_costs)s."
+msgstr ""
 
 #. module: l10n_ro_stock_price_difference
 #: model:ir.model.fields,field_description:l10n_ro_stock_price_difference.field_l10n_ro_price_difference_item__product_id
