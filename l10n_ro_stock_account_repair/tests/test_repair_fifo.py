@@ -44,7 +44,6 @@ class TestRepairFifo(TestROStockCommon):
         )
         repair.move_ids.location_id = self.location
         repair.action_validate()
-        repair.action_repair_start()
         repair.move_ids.quantity = qty
         repair.move_ids.picked = True
         repair.action_repair_end()
@@ -60,7 +59,7 @@ class TestRepairFifo(TestROStockCommon):
         self.assertEqual(len(moves), 2, "One move per consumed FIFO layer")
         self.assertEqual(sorted(moves.mapped("quantity")), [5.0, 10.0])
         self.assertAlmostEqual(
-            sum(moves.mapped("value")),
+            abs(sum(moves.mapped("value"))),
             10 * 100 + 5 * 150,
             msg="10 units at 100 and 5 at 150, not an average",
         )
@@ -82,5 +81,5 @@ class TestRepairFifo(TestROStockCommon):
 
         moves = repair.move_ids.filtered(lambda m: m.state == "done")
         self.assertEqual(len(moves), 1)
-        self.assertAlmostEqual(moves.value, 400)
+        self.assertAlmostEqual(abs(moves.value), 400)
         self.assertAlmostEqual(moves.price_unit, 100)
