@@ -94,6 +94,28 @@ one, so three price moves in a morning are one document quoting the price
 that is actually on the label — and the nightly reconciliation does not
 add the same divergence again every night until somebody posts it.
 
+## The old price stays on the shelf until posting
+
+A price changed on a list, or on the product, does not reach the till of a
+shop holding the goods straight away. The automatic draft adds a fixed rule
+per product on the shop's own retail pricelist holding the old price, marked
+with the document (*Pinned by Price Change*). The till, the labels and the
+valuation of every movement read that rule, so the shop sells at the price its
+stock is valued at. Posting the document removes the rule and the shop sells
+at the new price from then on.
+
+- Each shop has its own document and its own rules: one shop posting does not
+  change the price in another.
+- A second change while the draft waits updates the new price on the draft;
+  the old price stays pinned.
+- Cancelling the draft keeps the old price: the rule stays as an ordinary
+  fixed rule, because the stock is still valued at the old price. Delete that
+  rule, which raises a new draft, to take the new price after all.
+- A shop that holds none of the goods gets no document and no rule, and sells
+  at the new price at once - there is nothing to revalue.
+- A retail pricelist shared by several shops is not pinned, because a rule on
+  it would hold the price of all of them.
+
 ## Posting does not replace your price rules
 
 Posting writes a fixed rule per variant only where the price list does not
