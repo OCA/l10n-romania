@@ -32,6 +32,18 @@ msgstr "<span>Cont</span>"
 #. module: l10n_ro_account_bank_statement_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_daily
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_period
+msgid "<span>Counted closing balance</span>"
+msgstr "<span>Sold numărat la închidere</span>"
+
+#. module: l10n_ro_account_bank_statement_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_daily
+#: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_period
+msgid "<span>Difference</span>"
+msgstr "<span>Diferență</span>"
+
+#. module: l10n_ro_account_bank_statement_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_daily
+#: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_period
 msgid "<strong>CIF:</strong>"
 msgstr "<strong>Cod Identificare Fiscală:</strong>"
 
@@ -44,7 +56,7 @@ msgstr "<strong>Casier</strong>"
 #. module: l10n_ro_account_bank_statement_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_daily
 msgid "<strong>Ending Balance</strong>"
-msgstr "<strong>Sold Final</strong>"
+msgstr "<strong>Sold final</strong>"
 
 #. module: l10n_ro_account_bank_statement_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_daily
@@ -79,17 +91,21 @@ msgid "<strong>Total Balance</strong>"
 msgstr "<strong>Total Sold</strong>"
 
 #. module: l10n_ro_account_bank_statement_report
-#: model:ir.model,name:l10n_ro_account_bank_statement_report.model_account_bank_statement
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_daily
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_period
+msgid "Bank Register"
+msgstr "Registru de bancă"
+
+#. module: l10n_ro_account_bank_statement_report
+#: model:ir.model,name:l10n_ro_account_bank_statement_report.model_account_bank_statement
 msgid "Bank Statement"
 msgstr "Extras bancă"
 
 #. module: l10n_ro_account_bank_statement_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_daily
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_period
-msgid "Cash Statement"
-msgstr "Registru de Casă"
+msgid "Cash Register"
+msgstr "Registru de casă"
 
 #. module: l10n_ro_account_bank_statement_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_daily
@@ -112,7 +128,7 @@ msgstr "Data"
 #. module: l10n_ro_account_bank_statement_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_period
 msgid "Ending Balance"
-msgstr "Sold Final"
+msgstr "Sold final"
 
 #. module: l10n_ro_account_bank_statement_report
 #: model:ir.model.fields,field_description:l10n_ro_account_bank_statement_report.field_account_bank_statement__is_l10n_ro_record

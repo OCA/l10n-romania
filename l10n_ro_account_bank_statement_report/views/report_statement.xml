@@ -9,14 +9,21 @@
             <t t-set="no_l10n_ro_records" t-value="docs-l10n_ro_records" />
             <t t-if="l10n_ro_records">
                 <t t-set="docs" t-value="l10n_ro_records" />
+                <!-- Legal RO document: company language, not the user's -->
+                <t
+                    t-set="lang"
+                    t-value="docs[0].company_id.partner_id.lang or 'ro_RO'"
+                />
                 <t t-if="len(docs)==1">
                     <t
                         t-call="l10n_ro_account_bank_statement_report.report_l10n_ro_statement_daily"
+                        t-lang="lang"
                     />
                 </t>
                 <t t-else="">
                     <t
                         t-call="l10n_ro_account_bank_statement_report.report_l10n_ro_statement_period"
+                        t-lang="lang"
                     />
                 </t>
             </t>
