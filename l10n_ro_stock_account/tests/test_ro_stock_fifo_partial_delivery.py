@@ -358,3 +358,115 @@ class FifoPartialDeliveryCases:
             {lot_a: 4},
         )
         self.assertEqual(sorted(done.mapped("quantity")), [1.0, 5.0])
+
+    def _receive_lots(self, product, lot_quantities, price):
+        """One receipt per lot, all at ``price``: one FIFO layer each."""
+        supplier = self.env.ref("stock.stock_location_suppliers")
+        lots = self.env["stock.lot"]
+        for name, qty in lot_quantities:
+            lot = self.env["stock.lot"].create({"name": name, "product_id": product.id})
+            lots |= lot
+            receipt = self.env["stock.picking"].create(
+                {
+                    "picking_type_id": self.location.warehouse_id.in_type_id.id,
+                    "location_id": supplier.id,
+                    "location_dest_id": self.location.id,
+                    "move_ids": [
+                        Command.create(
+                            {
+                                "product_id": product.id,
+                                "product_uom_qty": qty,
+                                "price_unit": price,
+                                "location_id": supplier.id,
+                                "location_dest_id": self.location.id,
+                            }
+                        )
+                    ],
+                }
+            )
+            receipt.action_confirm()
+            receipt.move_ids.move_line_ids.unlink()
+            receipt.move_ids.move_line_ids = [
+                Command.create(
+                    {
+                        "product_id": product.id,
+                        "lot_id": lot.id,
+                        "quantity": qty,
+                        "location_id": supplier.id,
+                        "location_dest_id": self.location.id,
+                    }
+                )
+            ]
+            receipt.move_ids.picked = True
+            receipt.button_validate()
+        return lots
+
+    def test_fifo_single_layer_keeps_the_picked_lots(self):
+        """An internal transfer to another warehouse taken from one FIFO layer
+        ships the lots the operator picked: 2 of the older lot and 1 of the
+        newer one must not become 3 of the older lot."""
+        product = self.env["product.product"].create(
+            {
+                "name": "FIFO lot single layer",
+                "is_storable": True,
+                "categ_id": self.category_marfa_fifo.id,
+                "tracking": "lot",
+            }
+        )
+        lot_old, lot_new = self._receive_lots(
+            product, (("ONE-LAYER-S214", 12), ("ONE-LAYER-S213", 6)), 50
+        )
+        destination = self.location1
+        picking = self.env["stock.picking"].create(
+            {
+                "picking_type_id": self.location.warehouse_id.int_type_id.id,
+                "location_id": self.location.id,
+                "location_dest_id": destination.id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "product_id": product.id,
+                            "product_uom_qty": 3,
+                            "location_id": self.location.id,
+                            "location_dest_id": destination.id,
+                        }
+                    )
+                ],
+            }
+        )
+        picking.action_confirm()
+        picking.action_assign()
+        move = picking.move_ids
+        move.move_line_ids.unlink()
+        move.move_line_ids = [
+            Command.create(
+                {
+                    "product_id": product.id,
+                    "lot_id": lot.id,
+                    "quantity": qty,
+                    "location_id": self.location.id,
+                    "location_dest_id": destination.id,
+                }
+            )
+            for lot, qty in ((lot_old, 2), (lot_new, 1))
+        ]
+        move.picked = True
+        picking.button_validate()
+
+        self.assertEqual(picking.state, "done")
+        done = picking.move_ids
+        self.assertEqual(len(done), 1, "one FIFO layer, no split")
+        shipped = {}
+        for line in done.move_line_ids:
+            shipped[line.lot_id] = shipped.get(line.lot_id, 0) + line.quantity
+        self.assertEqual(shipped, {lot_old: 2, lot_new: 1})
+        arrived = self.env["stock.quant"]._gather(product, destination)
+        self.assertEqual(
+            {q.lot_id: q.quantity for q in arrived if q.quantity},
+            {lot_old: 2, lot_new: 1},
+        )
+        left = self.env["stock.quant"]._gather(product, self.location)
+        self.assertEqual(
+            {q.lot_id: q.quantity for q in left if q.quantity},
+            {lot_old: 10, lot_new: 5},
+        )
