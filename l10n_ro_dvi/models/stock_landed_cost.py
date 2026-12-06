@@ -120,7 +120,10 @@ class LandedCost(models.Model):
                         "name": self.env._("VAT paid at customs expense"),
                         "debit": 0.0,
                         "credit": cost.l10n_ro_tax_value,
-                        "account_id": accounts_data["expense"].id,
+                        "account_id": (
+                            cost.l10n_ro_account_dvi_id.customs_vat_account_id
+                            or accounts_data["expense"]
+                        ).id,
                         "move_id": cost.account_move_id.id,
                     },
                     {
@@ -158,9 +161,29 @@ class LandedCost(models.Model):
                     }
                 )
                 # self.env["account.move.line"].create(aml)
+                cost._l10n_ro_set_customs_partner()
                 if cost.account_move_id and cost.account_move_id.state != "posted":
                     cost.account_move_id._post()
         return res
+
+    def _l10n_ro_set_customs_partner(self):
+        """Put the customs partner on the lines owed to customs or broker.
+
+        Only the credit lines of duty, commission and VAT get the partner, so
+        the balance of 446/447/462 can be reconciled with the payment.
+        """
+        for cost in self:
+            dvi = cost.l10n_ro_account_dvi_id
+            if not dvi.customs_partner_id or not cost.account_move_id:
+                continue
+            lines = cost.account_move_id.line_ids.filtered(
+                lambda line, dvi=dvi: (
+                    line.account_id in dvi._get_customs_credit_accounts()
+                    and line.partner_id != dvi.customs_partner_id
+                )
+            )
+            if lines:
+                lines.partner_id = dvi.customs_partner_id
 
 
 class AdjustmentLines(models.Model):
