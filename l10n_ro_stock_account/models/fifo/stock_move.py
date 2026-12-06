@@ -405,7 +405,15 @@ class StockMove(models.Model):
     @api.model
     def _l10n_ro_update_fifo_move(self, fifo_item, move):
         """Updates the move based on FIFO item."""
-        if move:
+        if not move:
+            return
+        # The picked lines already carry the move's quantity: setting it again
+        # would refill the first line from its own lot and drop the lines of
+        # the other lots, so the transfer would ship lots nobody picked.
+        uom = move.product_id.uom_id
+        lines_qty = sum(move.move_line_ids.mapped("quantity_product_uom"))
+        move_qty = move.product_uom._compute_quantity(move.quantity, uom, round=False)
+        if uom.compare(lines_qty, move_qty):
             move._set_quantity_done(move.quantity)
 
     @api.model
