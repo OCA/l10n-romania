@@ -10,11 +10,18 @@ msgstr ""
 "PO-Revision-Date: 2026-09-06 17:10+0000\n"
 "Last-Translator: NextERP Romania\n"
 "Language-Team: Romanian\n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
-"Language: ro\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2);\n"
+
+#. module: l10n_ro_stock_account_retail
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_retail/models/product_product.py:0
+msgid "(none set on the warehouse)"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail.res_config_settings_view_form_retail
@@ -30,9 +37,12 @@ msgstr "4428 - TVA neexigibilă implicită pentru gestiunile de tip magazin"
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail.view_retail_opening_balance_form
 msgid ""
 "A shop that was trading before this module was installed\n"
-"                    carries its stock at cost: 371 holds what the goods cost,\n"
-"                    and 378 and 4428 hold nothing for them. This brings 371 up\n"
-"                    to the price on the shelf label, and records the position\n"
+"                    carries its stock at cost: 371 holds what the goods "
+"cost,\n"
+"                    and 378 and 4428 hold nothing for them. This brings 371 "
+"up\n"
+"                    to the price on the shelf label, and records the "
+"position\n"
 "                    in the markup ledger so later sales release the right\n"
 "                    amount. Run it once per company."
 msgstr ""
@@ -51,18 +61,30 @@ msgstr "Notă contabilă"
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_stock_location__l10n_ro_account_deferred_vat_id
 msgid ""
-"Account used for the VAT included in the retail price but not yet collected."
-" Applies to this location and, unless they override it, to its sublocations."
-" Overrides the product / category / company defaults."
-msgstr "Contul folosit pentru TVA inclusă în prețul de vânzare dar încă neexigibilă. Se aplică acestei locații și, dacă nu îl suprascriu, sublocațiilor ei. Are prioritate față de valorile implicite de pe produs, categorie sau companie."
+"Account used for the VAT included in the retail price but not yet collected. "
+"Applies to this location and, unless they override it, to its sublocations. "
+"Overrides the product / category / company defaults."
+msgstr ""
+"Contul folosit pentru TVA inclusă în prețul de vânzare dar încă neexigibilă. "
+"Se aplică acestei locații și, dacă nu îl suprascriu, sublocațiilor ei. Are "
+"prioritate față de valorile implicite de pe produs, categorie sau companie."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_stock_location__l10n_ro_account_markup_id
 msgid ""
-"Account used for the commercial markup between cost and retail price without"
-" VAT. Applies to this location and, unless they override it, to its "
+"Account used for the commercial markup between cost and retail price without "
+"VAT. Applies to this location and, unless they override it, to its "
 "sublocations. Overrides the product / category / company defaults."
-msgstr "Contul folosit pentru adaosul comercial dintre cost și prețul de vânzare fără TVA. Se aplică acestei locații și, dacă nu îl suprascriu, sublocațiilor ei. Are prioritate față de valorile implicite de pe produs, categorie sau companie."
+msgstr ""
+"Contul folosit pentru adaosul comercial dintre cost și prețul de vânzare "
+"fără TVA. Se aplică acestei locații și, dacă nu îl suprascriu, sublocațiilor "
+"ei. Are prioritate față de valorile implicite de pe produs, categorie sau "
+"companie."
+
+#. module: l10n_ro_stock_account_retail
+#: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__date
+msgid "Accounting date of the event, the same one its journal entry carries."
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_stock_warehouse__l10n_ro_retail_allow_negative_markup
@@ -77,7 +99,12 @@ msgid ""
 "wrong. Tick this for a shop that legitimately sells below cost - clearance, "
 "perishables close to expiry, the cases in OG 99/2000 - where the negative "
 "markup is intended."
-msgstr "Implicit, un preț de raft mai mic decât costul este refuzat, fiindcă înregistrează adaos negativ în 378 și aproape întotdeauna înseamnă că prețul sau costul este greșit. Bifați pentru un magazin care vinde în mod legitim sub cost - lichidare de stoc, produse aproape de expirare, cazurile din OG 99/2000 - unde adaosul negativ este intenționat."
+msgstr ""
+"Implicit, un preț de raft mai mic decât costul este refuzat, fiindcă "
+"înregistrează adaos negativ în 378 și aproape întotdeauna înseamnă că prețul "
+"sau costul este greșit. Bifați pentru un magazin care vinde în mod legitim "
+"sub cost - lichidare de stoc, produse aproape de expirare, cazurile din OG "
+"99/2000 - unde adaosul negativ este intenționat."
 
 #. module: l10n_ro_stock_account_retail
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail.view_retail_opening_balance_form
@@ -121,14 +148,18 @@ msgstr "Cost deja în 371"
 msgid ""
 "Cost plus markup plus deferred VAT: what this event put on, or took off, "
 "account 371."
-msgstr "Cost plus adaos plus TVA neexigibilă: ce a pus, sau a scos, acest eveniment din contul 371."
+msgstr ""
+"Cost plus adaos plus TVA neexigibilă: ce a pus, sau a scos, acest eveniment "
+"din contul 371."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_stock_quant__l10n_ro_retail_value
 msgid ""
 "Cost plus the markup and deferred VAT actually loaded on this stock - what "
 "account 371 carries for it."
-msgstr "Costul plus adaosul și TVA neexigibilă încărcate efectiv pe acest stoc - ceea ce poartă contul 371 pentru el."
+msgstr ""
+"Costul plus adaosul și TVA neexigibilă încărcate efectiv pe acest stoc - "
+"ceea ce poartă contul 371 pentru el."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__create_uid
@@ -189,7 +220,9 @@ msgstr "Cont implicit de adaos comercial (378)"
 msgid ""
 "Default deferred VAT account used as a fallback when no override is set on "
 "the location, product, or category."
-msgstr "Contul de TVA neexigibilă folosit când nu este setat nimic pe locație, produs sau categorie."
+msgstr ""
+"Contul de TVA neexigibilă folosit când nu este setat nimic pe locație, "
+"produs sau categorie."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_res_company__l10n_ro_account_markup_id
@@ -197,7 +230,9 @@ msgstr "Contul de TVA neexigibilă folosit când nu este setat nimic pe locație
 msgid ""
 "Default markup account used as a fallback when no override is set on the "
 "location, product, or category."
-msgstr "Contul de adaos comercial folosit când nu este setat nimic pe locație, produs sau categorie."
+msgstr ""
+"Contul de adaos comercial folosit când nu este setat nimic pe locație, "
+"produs sau categorie."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__vat
@@ -221,14 +256,18 @@ msgstr "Cont de TVA neexigibilă (4428)"
 msgid ""
 "Deferred VAT account for this product. If empty, falls back to category, "
 "then to company default."
-msgstr "Contul de TVA neexigibilă pentru acest produs. Dacă e gol, se folosește cel de pe categorie, apoi cel implicit al companiei."
+msgstr ""
+"Contul de TVA neexigibilă pentru acest produs. Dacă e gol, se folosește cel "
+"de pe categorie, apoi cel implicit al companiei."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_product_category__l10n_ro_account_deferred_vat_id
 msgid ""
 "Deferred VAT account used for retail accounting. Falls back to the company "
 "default if empty."
-msgstr "Contul de TVA neexigibilă folosit în contabilitatea de retail. Dacă e gol, se folosește cel implicit al companiei."
+msgstr ""
+"Contul de TVA neexigibilă folosit în contabilitatea de retail. Dacă e gol, "
+"se folosește cel implicit al companiei."
 
 #. module: l10n_ro_stock_account_retail
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail.view_retail_opening_balance_form
@@ -236,6 +275,7 @@ msgid "Deferred VAT to post (4428)"
 msgstr "TVA neexigibilă de înregistrat (4428)"
 
 #. module: l10n_ro_stock_account_retail
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_account_tax__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_opening_balance__display_name
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_opening_balance_line__display_name
@@ -257,6 +297,7 @@ msgid "Has Shortfall"
 msgstr "Are produse sub cost"
 
 #. module: l10n_ro_stock_account_retail
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_account_tax__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_opening_balance__id
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_opening_balance_line__id
@@ -277,7 +318,9 @@ msgstr "ID"
 msgid ""
 "Internal location belonging to a retail warehouse. Stock movements in/out "
 "generate the 378/4428 markup entries."
-msgstr "Locație internă dintr-o gestiune de tip magazin. Mișcările de stoc de intrare și ieșire generează notele de 378/4428."
+msgstr ""
+"Locație internă dintr-o gestiune de tip magazin. Mișcările de stoc de "
+"intrare și ieșire generează notele de 378/4428."
 
 #. module: l10n_ro_stock_account_retail
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail.view_retail_markup_line_search
@@ -336,10 +379,13 @@ msgstr "Manual"
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_stock_warehouse__l10n_ro_retail
 msgid ""
-"Mark this warehouse as retail. Goods in its internal locations are valued at"
-" retail price (PVA) on account 371, with the markup booked on 378 and the "
+"Mark this warehouse as retail. Goods in its internal locations are valued at "
+"retail price (PVA) on account 371, with the markup booked on 378 and the "
 "deferred VAT on 4428."
-msgstr "Marchează gestiunea ca fiind de tip magazin. Marfa din locațiile ei interne este evaluată la preț de vânzare cu amănuntul (PVA) în contul 371, cu adaosul în 378 și TVA neexigibilă în 4428."
+msgstr ""
+"Marchează gestiunea ca fiind de tip magazin. Marfa din locațiile ei interne "
+"este evaluată la preț de vânzare cu amănuntul (PVA) în contul 371, cu "
+"adaosul în 378 și TVA neexigibilă în 4428."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__markup
@@ -363,14 +409,18 @@ msgstr "Cont de adaos comercial (378)"
 msgid ""
 "Markup account for this product. If empty, falls back to category, then to "
 "company default."
-msgstr "Contul de adaos comercial pentru acest produs. Dacă e gol, se folosește cel de pe categorie, apoi cel implicit al companiei."
+msgstr ""
+"Contul de adaos comercial pentru acest produs. Dacă e gol, se folosește cel "
+"de pe categorie, apoi cel implicit al companiei."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_product_category__l10n_ro_account_markup_id
 msgid ""
-"Markup account used for retail accounting. Falls back to the company default"
-" if empty."
-msgstr "Contul de adaos comercial folosit în contabilitatea de retail. Dacă e gol, se folosește cel implicit al companiei."
+"Markup account used for retail accounting. Falls back to the company default "
+"if empty."
+msgstr ""
+"Contul de adaos comercial folosit în contabilitatea de retail. Dacă e gol, "
+"se folosește cel implicit al companiei."
 
 #. module: l10n_ro_stock_account_retail
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail.view_retail_opening_balance_form
@@ -388,7 +438,9 @@ msgstr "Măsoară diferența"
 msgid ""
 "Missing markup (378) or deferred VAT (4428) account for product %(p)s at "
 "location %(l)s."
-msgstr "Lipsește contul de adaos (378) sau de TVA neexigibilă (4428) pentru produsul %(p)s în locația %(l)s."
+msgstr ""
+"Lipsește contul de adaos (378) sau de TVA neexigibilă (4428) pentru produsul "
+"%(p)s în locația %(l)s."
 
 #. module: l10n_ro_stock_account_retail
 #. odoo-python
@@ -396,7 +448,9 @@ msgstr "Lipsește contul de adaos (378) sau de TVA neexigibilă (4428) pentru pr
 msgid ""
 "Missing stock valuation (371), markup (378) or deferred VAT (4428) account "
 "for %(product)s in %(warehouse)s."
-msgstr "Lipsește contul de stoc (371), de adaos (378) sau de TVA neexigibilă (4428) pentru %(product)s în %(warehouse)s."
+msgstr ""
+"Lipsește contul de stoc (371), de adaos (378) sau de TVA neexigibilă (4428) "
+"pentru %(product)s în %(warehouse)s."
 
 #. module: l10n_ro_stock_account_retail
 #. odoo-python
@@ -404,7 +458,21 @@ msgstr "Lipsește contul de stoc (371), de adaos (378) sau de TVA neexigibilă (
 msgid ""
 "No journal to post the opening balance on. Set the stock journal on the "
 "company, or pick one here."
-msgstr "Nu există jurnal în care să se înregistreze soldul inițial. Setați jurnalul de stoc pe companie sau alegeți unul aici."
+msgstr ""
+"Nu există jurnal în care să se înregistreze soldul inițial. Setați jurnalul "
+"de stoc pe companie sau alegeți unul aici."
+
+#. module: l10n_ro_stock_account_retail
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_retail/models/product_product.py:0
+msgid ""
+"No shelf price (PVA) for %(product)s in %(warehouse)s.\n"
+"\n"
+"The retail price has to come from a rule on the retail pricelist of the "
+"warehouse, VAT included: it is what account 371 carries, and the markup on "
+"378 is measured against it. Add a price for this product on the retail "
+"pricelist %(pricelist)s."
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail
 #. odoo-python
@@ -416,16 +484,26 @@ msgstr "Nu este definit un jurnal de stoc pe compania %(company)s."
 #. odoo-python
 #: code:addons/l10n_ro_stock_account_retail/models/stock_move.py:0
 msgid ""
-"No stock valuation account (371) for product %(product)s at location "
-"%(location)s. Set it on the location, the product or its category before "
+"No stock valuation account (371) for product %(product)s at location %"
+"(location)s. Set it on the location, the product or its category before "
 "moving goods in or out of a retail warehouse."
-msgstr "Nu există cont de stoc (371) pentru produsul %(product)s în locația %(location)s. Setați-l pe locație, pe produs sau pe categoria lui înainte de a mișca marfă în sau din gestiunea de tip magazin."
+msgstr ""
+"Nu există cont de stoc (371) pentru produsul %(product)s în locația %"
+"(location)s. Setați-l pe locație, pe produs sau pe categoria lui înainte de "
+"a mișca marfă în sau din gestiunea de tip magazin."
+
+#. module: l10n_ro_stock_account_retail
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_account_tax__l10n_ro_retail_non_vat
+msgid "Not VAT (Retail)"
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail
 #. odoo-python
 #: code:addons/l10n_ro_stock_account_retail/wizard/retail_opening_balance.py:0
 msgid "Nothing to post: every shop already carries its stock at shelf price."
-msgstr "Nu este nimic de înregistrat: toate magazinele își poartă deja stocul la preț de raft."
+msgstr ""
+"Nu este nimic de înregistrat: toate magazinele își poartă deja stocul la "
+"preț de raft."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields.selection,name:l10n_ro_stock_account_retail.selection__l10n_ro_retail_markup_line__origin_type__opening
@@ -471,10 +549,12 @@ msgstr "Preț sub cost"
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_stock_warehouse__l10n_ro_retail_pricelist_id
 msgid ""
 "Pricelist holding the shelf price (PVA) of the products in this warehouse. "
-"Prices on a retail pricelist are always VAT included: it is the price on the"
-" shelf label, and the price account 371 carries. If empty, the product sale "
-"price is used."
-msgstr "Lista de prețuri care ține prețul de raft (PVA) al produselor din această gestiune. Prețurile dintr-o listă de retail sunt întotdeauna cu TVA inclus: este prețul de pe eticheta de raft și prețul pe care îl poartă contul 371. Dacă e goală, se folosește prețul de vânzare al produsului."
+"Prices on a retail pricelist are always VAT included: it is the price on the "
+"shelf label, and the price account 371 carries. Required: a product moving "
+"in or out of the shop without a price on this pricelist is refused, rather "
+"than valued at its sale price - which is a price without VAT, and would put "
+"the wrong figure on 371."
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model,name:l10n_ro_stock_account_retail.model_product_template
@@ -606,7 +686,8 @@ msgstr "Magazine"
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__vat
 msgid "Signed amount posted to the deferred VAT account by this event."
-msgstr "Suma cu semn înregistrată în contul de TVA neexigibilă de acest eveniment."
+msgstr ""
+"Suma cu semn înregistrată în contul de TVA neexigibilă de acest eveniment."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__markup
@@ -618,20 +699,25 @@ msgstr "Suma cu semn înregistrată în contul de adaos de acest eveniment."
 msgid ""
 "Signed cost this event moved. Together with the markup and the deferred VAT "
 "it makes up what the event put on, or took off, account 371."
-msgstr "Costul cu semn mișcat de acest eveniment. Împreună cu adaosul și TVA neexigibilă formează ce a pus, sau a scos, evenimentul din contul 371."
+msgstr ""
+"Costul cu semn mișcat de acest eveniment. Împreună cu adaosul și TVA "
+"neexigibilă formează ce a pus, sau a scos, evenimentul din contul 371."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__quantity
 msgid ""
 "Signed quantity: positive when goods enter the shop, negative when they "
 "leave. Price changes and cost corrections carry zero."
-msgstr "Cantitate cu semn: pozitivă la intrarea mărfii în magazin, negativă la ieșire. Schimbările de preț și corecțiile de cost au zero."
+msgstr ""
+"Cantitate cu semn: pozitivă la intrarea mărfii în magazin, negativă la "
+"ieșire. Schimbările de preț și corecțiile de cost au zero."
 
 #. module: l10n_ro_stock_account_retail
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail.view_retail_opening_balance_form
 msgid ""
 "Some products are priced below what they cost. Raise their\n"
-"                    shelf price, or allow selling below cost on the warehouse,\n"
+"                    shelf price, or allow selling below cost on the "
+"warehouse,\n"
 "                    before posting."
 msgstr ""
 "Unele produse au prețul sub cost. Măriți-le prețul de\n"
@@ -646,43 +732,71 @@ msgid "Stock Move"
 msgstr "Mișcare stoc"
 
 #. module: l10n_ro_stock_account_retail
+#: model:ir.model,name:l10n_ro_stock_account_retail.model_account_tax
+msgid "Tax"
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail
 #. odoo-python
 #: code:addons/l10n_ro_stock_account_retail/models/stock_move.py:0
 msgid ""
-"The retail price of %(product)s in %(warehouse)s is below cost: it would book a negative markup on 378.\n"
+"The retail price of %(product)s in %(warehouse)s is below cost: it would "
+"book a negative markup on 378.\n"
 "Cost per unit: %(cost).2f\n"
 "Shelf price (PVA, VAT included): %(price).2f\n"
 "Minimum shelf price: %(minimum).2f\n"
 "\n"
-"Correct the price on the retail pricelist, or tick 'Allow Selling Below Cost' on the warehouse if the shop genuinely sells this below cost."
+"Correct the price on the retail pricelist, or tick 'Allow Selling Below "
+"Cost' on the warehouse if the shop genuinely sells this below cost."
 msgstr ""
-"Prețul de vânzare al produsului %(product)s în %(warehouse)s este sub cost: ar înregistra adaos negativ în 378.\n"
+"Prețul de vânzare al produsului %(product)s în %(warehouse)s este sub cost: "
+"ar înregistra adaos negativ în 378.\n"
 "Cost unitar: %(cost).2f\n"
 "Preț de raft (PVA, cu TVA inclus): %(price).2f\n"
 "Preț minim de raft: %(minimum).2f\n"
 "\n"
-"Corectați prețul din lista de prețuri de retail sau bifați „Permite vânzarea sub costul de achiziție” pe gestiune, dacă magazinul chiar vinde acest produs sub cost."
+"Corectați prețul din lista de prețuri de retail sau bifați „Permite vânzarea "
+"sub costul de achiziție” pe gestiune, dacă magazinul chiar vinde acest "
+"produs sub cost."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_l10n_ro_retail_opening_balance_line__below_cost
 msgid ""
-"The shelf price does not cover the cost, so the opening balance would book a"
-" negative markup."
-msgstr "Prețul de raft nu acoperă costul, deci soldul inițial ar înregistra adaos negativ."
+"The shelf price does not cover the cost, so the opening balance would book a "
+"negative markup."
+msgstr ""
+"Prețul de raft nu acoperă costul, deci soldul inițial ar înregistra adaos "
+"negativ."
 
 #. module: l10n_ro_stock_account_retail
 #. odoo-python
 #: code:addons/l10n_ro_stock_account_retail/wizard/retail_opening_balance.py:0
 msgid ""
-"These products are priced below what they cost, so the opening balance would book a negative markup:\n"
+"These products are priced below what they cost, so the opening balance would "
+"book a negative markup:\n"
 "%(products)s\n"
 "\n"
-"Raise their shelf price, or tick 'Allow Selling Below Cost' on the warehouse if the shop means to sell them that way."
+"Raise their shelf price, or tick 'Allow Selling Below Cost' on the warehouse "
+"if the shop means to sell them that way."
 msgstr ""
-"Aceste produse au prețul sub cost, deci soldul inițial ar înregistra adaos negativ:\n"
+"Aceste produse au prețul sub cost, deci soldul inițial ar înregistra adaos "
+"negativ:\n"
 "%(products)s\n"
 "\n"
-"Măriți prețul lor de raft sau bifați „Permite vânzarea sub costul de achiziție” pe gestiune, dacă magazinul chiar vrea să le vândă așa."
+"Măriți prețul lor de raft sau bifați „Permite vânzarea sub costul de "
+"achiziție” pe gestiune, dacă magazinul chiar vrea să le vândă așa."
+
+#. module: l10n_ro_stock_account_retail
+#: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_account_tax__l10n_ro_retail_non_vat
+msgid ""
+"Tick this on a sale tax that is not VAT - a packaging deposit (SGR), an eco "
+"fee, a WEEE contribution. In a retail warehouse the shelf price is split "
+"into cost, markup (378) and the VAT that becomes exigible on sale (4428); a "
+"charge collected on behalf of somebody else is none of those, so it is kept "
+"out of the split and out of the value carried on 371.\n"
+"Tick it on every variant of the charge a fiscal position can map to, the VAT "
+"included one included."
+msgstr ""
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model,name:l10n_ro_stock_account_retail.model_stock_warehouse
@@ -693,13 +807,38 @@ msgid "Warehouse"
 msgstr "Depozit"
 
 #. module: l10n_ro_stock_account_retail
+#: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_l10n_ro_retail_markup_line__warehouse_id
+msgid ""
+"Warehouse the markup was loaded on, written once when the row is created."
+msgstr ""
+
+#. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail.field_l10n_ro_retail_opening_balance_line__cost
 msgid ""
-"What that quantity cost, as the quants value it. It is already on 371, so it"
-" is recorded rather than posted."
-msgstr "Cât a costat acea cantitate, așa cum o evaluează stocul. Este deja în 371, deci se înregistrează, nu se contabilizează."
+"What that quantity cost, as the quants value it. It is already on 371, so it "
+"is recorded rather than posted."
+msgstr ""
+"Cât a costat acea cantitate, așa cum o evaluează stocul. Este deja în 371, "
+"deci se înregistrează, nu se contabilizează."
 
 #. module: l10n_ro_stock_account_retail
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail.field_l10n_ro_retail_opening_balance_line__wizard_id
 msgid "Wizard"
 msgstr "Asistent"
+
+#. module: l10n_ro_stock_account_retail
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_retail/models/product_product.py:0
+msgid "this warehouse"
+msgstr ""
+
+#~ msgid ""
+#~ "Pricelist holding the shelf price (PVA) of the products in this "
+#~ "warehouse. Prices on a retail pricelist are always VAT included: it is "
+#~ "the price on the shelf label, and the price account 371 carries. If "
+#~ "empty, the product sale price is used."
+#~ msgstr ""
+#~ "Lista de prețuri care ține prețul de raft (PVA) al produselor din această "
+#~ "gestiune. Prețurile dintr-o listă de retail sunt întotdeauna cu TVA "
+#~ "inclus: este prețul de pe eticheta de raft și prețul pe care îl poartă "
+#~ "contul 371. Dacă e goală, se folosește prețul de vânzare al produsului."
