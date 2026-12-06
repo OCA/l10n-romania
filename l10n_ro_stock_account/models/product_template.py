@@ -102,10 +102,27 @@ class ProductTemplate(models.Model):
             ].l10n_ro_reception_in_progress_account_id
 
         warehouse = src_location.warehouse_id or dest_location.warehouse_id
-        if warehouse and warehouse.l10n_ro_fiscal_position_id:
-            for key in accounts.keys() - {"stock_journal"}:
-                if accounts.get(key):
-                    accounts[key] = warehouse.l10n_ro_fiscal_position_id.map_account(
-                        accounts[key]
-                    )
+        dest_position = False
+        if stock_move.l10n_ro_move_type == "internal_transfer":
+            # Each leg of a transfer belongs to its own warehouse: the goods
+            # leave the source's accounts and enter the destination's. A shop
+            # keeps its 371/378/4428 analytics in the fiscal position of its
+            # warehouse, so the incoming leg (`expense`) is mapped with the
+            # destination's position and the rest with the source's. Mapping
+            # both with the first warehouse found left a transfer from the
+            # wholesale depot into a shop on 371 = 371, dropped as a no-op.
+            warehouse = src_location.warehouse_id
+            dest_position = dest_location.warehouse_id.l10n_ro_fiscal_position_id
+        position = warehouse.l10n_ro_fiscal_position_id if warehouse else False
+        for key in accounts.keys() - {"stock_journal"}:
+            if not accounts.get(key):
+                continue
+            key_position = (
+                dest_position
+                if key == "expense"
+                and (stock_move.l10n_ro_move_type == "internal_transfer")
+                else position
+            )
+            if key_position:
+                accounts[key] = key_position.map_account(accounts[key])
         return accounts

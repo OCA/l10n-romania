@@ -14,7 +14,9 @@ class StockPicking(models.Model):
         l10n_ro_records = self.filtered("is_l10n_ro_record")
         for picking in l10n_ro_records:
             if picking.purchase_id.l10n_ro_reception_in_progress:
-                invoices = picking.purchase_id.invoice_ids
+                # The warehouse user validating the receipt may not read bills;
+                # counting them is a check of the system, not of the user.
+                invoices = picking.sudo().purchase_id.invoice_ids
                 if len(invoices) > 1:
                     raise ValidationError(
                         self.env._(
