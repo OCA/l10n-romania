@@ -1,9 +1,13 @@
 # Copyright (C) 2024 NextERP Romania
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+from unittest.mock import MagicMock, patch
+
 from lxml import etree
 
 from odoo.tests import TransactionCase, tagged
+
+from ..models import ir_ui_menu
 
 
 @tagged("post_install", "-at_install")
@@ -124,3 +128,99 @@ class TestL10nRoHide(TransactionCase):
             self._binding_ids(self.non_ro_company),
             "The Romanian action must be hidden on a non-Romanian company",
         )
+
+    # ------------------------------------------------------------------ #
+    #  Menus
+    # ------------------------------------------------------------------ #
+    def _create_ro_menu(self):
+        action = self.env["ir.actions.act_window"].create(
+            {"name": "RO Test Menu Action", "res_model": "res.partner"}
+        )
+        menu = self.env["ir.ui.menu"].create(
+            {
+                "name": "RO Test Menu",
+                "action": f"ir.actions.act_window,{action.id}",
+            }
+        )
+        # Give it an xml id that belongs to an ``l10n_ro*`` module so the
+        # override recognises it as a Romanian menu.
+        self.env["ir.model.data"].create(
+            {
+                "name": "menu_l10n_ro_test",
+                "module": "l10n_ro_config",
+                "model": "ir.ui.menu",
+                "res_id": menu.id,
+            }
+        )
+        self.env.transaction.invalidate_ormcache()
+        return menu
+
+    def _load_menus(self, company):
+        return self.env["ir.ui.menu"].with_company(company).load_menus(False)
+
+    def test_ro_menu_hidden_on_non_ro_company(self):
+        menu = self._create_ro_menu()
+        # A submenu without an l10n_ro xml id follows its Romanian parent.
+        submenu = self.env["ir.ui.menu"].create(
+            {
+                "name": "RO Test Submenu",
+                "parent_id": menu.id,
+                "action": menu.action,
+            }
+        )
+        self.env.transaction.invalidate_ormcache()
+        # load_menus is ormcached per user only: the second call must not
+        # get the menus computed for the first company.
+        ro_menus = self._load_menus(self.ro_company)
+        self.assertIn(
+            menu.id,
+            ro_menus,
+            "The Romanian menu must be visible on a Romanian company",
+        )
+        self.assertIn(menu.id, ro_menus["root"]["children"])
+        self.assertIn(submenu.id, ro_menus[menu.id]["children"])
+        non_ro_menus = self._load_menus(self.non_ro_company)
+        self.assertNotIn(
+            menu.id,
+            non_ro_menus,
+            "The Romanian menu must be hidden on a non-Romanian company",
+        )
+        self.assertNotIn(menu.id, non_ro_menus["root"]["children"])
+        self.assertNotIn(
+            submenu.id,
+            non_ro_menus,
+            "The submenus of a Romanian menu must be hidden as well",
+        )
+        self.assertIn(
+            menu.id,
+            self._load_menus(self.ro_company),
+            "Hiding the menu must not alter the cached menus",
+        )
+
+    def test_ro_menu_follows_the_company_from_the_cids_cookie(self):
+        """The webclient loads the menus through a plain HTTP GET, without
+        ``allowed_company_ids`` in the context: the active company is only
+        known from the ``cids`` cookie."""
+        user = self.env.user
+        user.company_ids = [(4, self.ro_company.id), (4, self.non_ro_company.id)]
+        user.company_id = self.non_ro_company
+        menu_model = self.env["ir.ui.menu"].with_context(allowed_company_ids=None)
+        request = MagicMock()
+        with patch(f"{ir_ui_menu.__name__}.request", request):
+            request.cookies = {"cids": f"{self.ro_company.id}-{self.non_ro_company.id}"}
+            self.assertEqual(menu_model._l10n_ro_menu_company(), self.ro_company)
+            request.cookies = {"cids": f"{self.non_ro_company.id}-{self.ro_company.id}"}
+            self.assertEqual(menu_model._l10n_ro_menu_company(), self.non_ro_company)
+            # companies the user is not allowed on are ignored
+            request.cookies = {"cids": "999999"}
+            self.assertEqual(menu_model._l10n_ro_menu_company(), self.non_ro_company)
+            request.cookies = {}
+            self.assertEqual(menu_model._l10n_ro_menu_company(), self.non_ro_company)
+            # an explicit company in the context wins over the cookie
+            request.cookies = {"cids": str(self.non_ro_company.id)}
+            self.assertEqual(
+                self.env["ir.ui.menu"]
+                .with_company(self.ro_company)
+                ._l10n_ro_menu_company(),
+                self.ro_company,
+            )
