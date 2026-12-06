@@ -174,9 +174,7 @@ class RetailPriceChange(models.Model):
         # a rule search per article, which a shop that prices a whole category
         # with one rule feels immediately: the rule is cheap, looking it up
         # five thousand times is not.
-        prices = products._l10n_ro_get_retail_prices_batch(
-            warehouse=self.warehouse_id, company=self.company_id
-        )
+        prices = self._l10n_ro_decided_prices(self.warehouse_id, products)
         unpriced = products.filtered(lambda p: p.id not in prices)
         if unpriced:
             # The batch leaves an unpriced article out; a load has to refuse it
@@ -226,6 +224,7 @@ class RetailPriceChange(models.Model):
             raise UserError(self.env._("No journal defined."))
         self._refresh_from_stock()
         self._check_ledger_covers_stock()
+        self._l10n_ro_release_pins()
         self._update_pricelist()
         move = self._create_account_move()
         self._create_markup_ledger(move)
@@ -340,9 +339,7 @@ class RetailPriceChange(models.Model):
         if not lines:
             return
         rounding = self.company_id.currency_id.rounding
-        computed = lines.product_id._l10n_ro_get_retail_prices_batch(
-            warehouse=self.warehouse_id, company=self.company_id
-        )
+        computed = self._l10n_ro_decided_prices(self.warehouse_id, lines.product_id)
         for line in lines:
             already = computed.get(line.product_id.id)
             if already and (
@@ -488,7 +485,20 @@ class RetailPriceChange(models.Model):
         with each other and the printed document out of step with the books.
         A price decision that turned out wrong is revoked the way it was made,
         by posting another one.
+
+        The old shelf prices the draft pinned stay where they are, as ordinary
+        fixed rules: the shop never posted the new price, so it goes on
+        selling at the price account 371 still carries, and label, till and
+        stock stay in step. Removing them would put the new price on the till
+        with nothing to revalue the stock, and the nightly reconciliation
+        would only raise the same draft again. Deleting the pinned rule, or
+        posting a new document, is how the shop takes the new price after all.
         """
+        self.sudo().env["product.pricelist.item"].search(
+            [("l10n_ro_price_change_pin_id", "in", self.ids)]
+        ).with_context(skip_retail_price_change=True).write(
+            {"l10n_ro_price_change_pin_id": False}
+        )
         for doc in self:
             if doc.state != "draft":
                 raise UserError(
@@ -572,7 +582,11 @@ class RetailPriceChange(models.Model):
             )
 
         per_warehouse = {}
+        pins = {}
         for warehouse, product, new in moved:
+            old = old_snapshot.get((warehouse.id, product.id))
+            if old and on_hand.get((warehouse.id, product.id)):
+                pins.setdefault(warehouse, {})[product] = old["price_with_vat"]
             for location, qty in on_hand.get((warehouse.id, product.id), []):
                 per_warehouse.setdefault(warehouse, []).append(
                     {
@@ -587,8 +601,112 @@ class RetailPriceChange(models.Model):
                 )
         documents = self.browse()
         for warehouse, line_vals in per_warehouse.items():
-            documents |= self._l10n_ro_open_draft(warehouse, line_vals)
+            document = self._l10n_ro_open_draft(warehouse, line_vals)
+            document._l10n_ro_pin_old_prices(pins.get(warehouse, {}))
+            documents |= document
         return documents
+
+    # ------------------------------------------------------------------
+    # Keeping the old price on the shelf until the document is posted
+    # ------------------------------------------------------------------
+    @api.model
+    def _l10n_ro_decided_prices(self, warehouse, products):
+        """Shelf prices of ``products`` in ``warehouse``, ignoring the pins.
+
+        That is the price the shop has decided on: what a document compares
+        against and what posting it writes. The pins only hold the old price
+        on the till meanwhile. The context has to reach the pricelist, which
+        is read from the warehouse, so both are given it.
+        """
+        ctx = {"l10n_ro_ignore_price_pins": True}
+        return products.with_context(**ctx)._l10n_ro_get_retail_prices_batch(
+            warehouse=warehouse.with_context(**ctx), company=warehouse.company_id
+        )
+
+    def _l10n_ro_pin_old_prices(self, old_prices):
+        """Keep selling at the old price until this draft is posted.
+
+        ``old_prices`` is ``{product: price_with_vat}``, the shelf price
+        before the change. A new sale price used to reach the till the moment
+        it was set, while the stock was still valued at the old retail price
+        until somebody posted the Proces Verbal - days later, sometimes - and
+        every sale in between released a markup the stock did not carry.
+
+        A fixed rule per variant, on the shop's own retail pricelist and
+        marked with this document, holds the old price instead. It is the
+        same kind of rule the shop would type by hand, so the till, the
+        labels and the valuation of every movement read it without knowing
+        anything about documents. Each shop gets its own, so one shop posting
+        its document does not move the price in another.
+
+        A product already pinned by this draft keeps the price it was pinned
+        at - the shelf has not changed since - and the pin is written again so
+        that it stays the newest variant rule, the one that wins.
+
+        A pricelist shared by several retail warehouses is not pinned: one
+        shop's pin would hold the price of the others, which have documents
+        of their own. Such shops change price when the list does, as before.
+        """
+        self.ensure_one()
+        pricelist = self.warehouse_id.l10n_ro_retail_pricelist_id
+        if not old_prices or not pricelist:
+            return
+        if (
+            self.env["stock.warehouse"]
+            .sudo()
+            .search_count(
+                [
+                    ("l10n_ro_retail", "=", True),
+                    ("l10n_ro_retail_pricelist_id", "=", pricelist.id),
+                ],
+                limit=2,
+            )
+            > 1
+        ):
+            return
+        Item = (
+            self.env["product.pricelist.item"]
+            .sudo()
+            .with_context(skip_retail_price_change=True)
+        )
+        existing = Item.search(
+            [
+                ("l10n_ro_price_change_pin_id", "=", self.id),
+                ("product_id", "in", [p.id for p in old_prices]),
+            ]
+        )
+        kept = {item.product_id: item.fixed_price for item in existing}
+        existing.unlink()
+        company = self.company_id
+        convert = pricelist.currency_id and pricelist.currency_id != (
+            company.currency_id
+        )
+        vals_list = []
+        for product, price in old_prices.items():
+            if product in kept:
+                price = kept[product]
+            elif convert:
+                price = company.currency_id._convert(
+                    price, pricelist.currency_id, company, self.date
+                )
+            vals_list.append(
+                {
+                    "pricelist_id": pricelist.id,
+                    "applied_on": "0_product_variant",
+                    "product_tmpl_id": product.product_tmpl_id.id,
+                    "product_id": product.id,
+                    "compute_price": "fixed",
+                    "fixed_price": price,
+                    "l10n_ro_price_change_pin_id": self.id,
+                }
+            )
+        Item.create(vals_list)
+
+    def _l10n_ro_release_pins(self):
+        """Posting puts the decided price on the shelf: drop the pins."""
+        self.env["product.pricelist.item"].sudo().search(
+            [("l10n_ro_price_change_pin_id", "in", self.ids)]
+        ).with_context(skip_retail_price_change=True).unlink()
 
     @api.model
     def _l10n_ro_open_draft(self, warehouse, line_vals):
@@ -730,8 +848,8 @@ class RetailPriceChange(models.Model):
             )
             shelf = {
                 (warehouse.id, product_id): prices
-                for product_id, prices in covered._l10n_ro_get_retail_prices_batch(
-                    warehouse=warehouse, company=warehouse.company_id
+                for product_id, prices in self._l10n_ro_decided_prices(
+                    warehouse, covered
                 ).items()
             }
             # A product with no rule has no shelf price to compare against -

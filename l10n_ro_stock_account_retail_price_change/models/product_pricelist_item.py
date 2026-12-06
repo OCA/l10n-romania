@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Dakai Soft SRL
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import api, models
+from odoo import api, fields, models
 
 TRIGGER_FIELDS = {
     # What the rule prices, and what it answers with.
@@ -42,6 +42,18 @@ TRIGGER_FIELDS = {
 
 class ProductPricelistItem(models.Model):
     _inherit = "product.pricelist.item"
+
+    l10n_ro_price_change_pin_id = fields.Many2one(
+        "l10n.ro.retail.price.change",
+        string="Pinned by Price Change",
+        readonly=True,
+        copy=False,
+        index="btree_not_null",
+        ondelete="set null",
+        help="Draft retail price change document this rule belongs to. The "
+        "rule keeps the old shelf price in the shop until the document is "
+        "posted, and is removed when it is.",
+    )
 
     # ------------------------------------------------------------------
     # Which shelves a rule can move
@@ -274,6 +286,10 @@ class ProductPricelistItem(models.Model):
     def _l10n_ro_prices(self, targets):
         """Shelf prices for ``{warehouse: products}``, as they stand now.
 
+        The price decided, not the one a pending document still pins on the
+        shelf: a second change made while the first draft waits must be
+        compared with the first change, not with the pin.
+
         One pricelist call per warehouse rather than one per product. A
         product with no rule left on the shop's retail pricelist has no shelf
         price at all; it is left out rather than refused, because this hook
@@ -283,8 +299,8 @@ class ProductPricelistItem(models.Model):
         """
         result = {}
         for warehouse, products in targets.items():
-            prices = products._l10n_ro_get_retail_prices_batch(
-                warehouse=warehouse, company=warehouse.company_id
+            prices = self.env["l10n.ro.retail.price.change"]._l10n_ro_decided_prices(
+                warehouse, products
             )
             for product_id, price in prices.items():
                 result[(warehouse.id, product_id)] = price
