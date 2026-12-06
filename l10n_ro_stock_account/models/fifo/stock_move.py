@@ -13,6 +13,11 @@ class StockMove(models.Model):
     _name = "stock.move"
     _inherit = ["stock.move", "l10n.ro.mixin"]
 
+    def _inverse_value_manual(self):
+        if self.env.context.get("l10n_ro_fifo_value"):
+            return super(StockMove, self.sudo())._inverse_value_manual()
+        return super()._inverse_value_manual()
+
     # Partial composite index that backs the per-location FIFO stack lookup
     # (_run_fifo_get_stack). Cuts ~200ms searches down to ~3-5ms on large
     # histories. Partial WHERE keeps it small.
@@ -380,7 +385,14 @@ class StockMove(models.Model):
                     )
                 )
         if fifo_split_vals_list:
-            fifo_splitted_moves = self.env["stock.move"].create(fifo_split_vals_list)
+            # ``value_manual`` creates a ``product.value`` (Inventory/
+            # Administrator only); here it is computed from the FIFO stack,
+            # not typed by the user, so a warehouse user may validate.
+            fifo_splitted_moves = (
+                self.env["stock.move"]
+                .with_context(l10n_ro_fifo_value=True)
+                .create(fifo_split_vals_list)
+            )
             fifo_splitted_moves.write({"state": "assigned"})
             return fifo_splitted_moves
         return self.env["stock.move"]
@@ -463,7 +475,7 @@ class StockMove(models.Model):
                 # so it is stored in the product UoM too.
                 move_vals["fifo_neg_pending_qty"] = move_qty
                 move_vals["fifo_neg_origin_value"] = unit_value * move_qty
-            move.write(move_vals)
+            move.with_context(l10n_ro_fifo_value=True).write(move_vals)
             new_move_vals_list = []
             if fifo_item:
                 move._l10n_ro_update_fifo_move(fifo_item, move)

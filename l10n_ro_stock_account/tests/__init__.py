@@ -15,3 +15,4 @@ from . import test_ro_stock_dropship
 from . import test_fifo_company_context
 from . import test_suite
 from . import test_notice_delivery_untaxed
+from . import test_warehouse_user_access
