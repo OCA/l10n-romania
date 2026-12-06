@@ -7,6 +7,37 @@ from odoo import api, fields, models
 class AccountMove(models.Model):
     _inherit = "account.move"
 
+    def _l10n_ro_sale_line_price(self, line, so_line, reverting_to_so_currency, rate):
+        """Unit price of an invoice line coming from a sale order line, in the
+        invoice currency at the invoice rate."""
+        base_price = (
+            so_line.price_unit
+            if so_line
+            else (line._origin.price_unit or line.price_unit)
+        )
+        if so_line and so_line.is_downpayment:
+            # For deduction lines in final invoice: use the posted downpayment
+            # invoice price so the amount exactly offsets what was billed.
+            orig_lines = so_line.invoice_lines.filtered(
+                lambda lin: (
+                    lin.move_id.state == "posted" and lin.move_id != self._origin
+                )
+            )
+            if orig_lines:
+                orig = orig_lines[0]
+                orig_currency = orig.move_id.currency_id
+                if orig_currency == self.currency_id:
+                    return orig.price_unit
+                return orig_currency._convert(
+                    orig.price_unit,
+                    self.currency_id,
+                    self.company_id,
+                    orig.move_id.invoice_date or fields.Date.today(),
+                )
+        if reverting_to_so_currency:
+            return base_price
+        return base_price * rate
+
     @api.onchange("currency_id", "invoice_date", "invoice_currency_rate")
     def _onchange_currency_rate_to_invoice_line(self):
         if self.company_id.country_id.code != "RO":
@@ -21,61 +52,15 @@ class AccountMove(models.Model):
 
             reverting_to_so_currency = so_currency == self.currency_id
 
-            if not reverting_to_so_currency:
-                rate = self.invoice_currency_rate
-                if not rate or rate <= 0:
-                    return
+            rate = self.invoice_currency_rate
+            if not reverting_to_so_currency and (not rate or rate <= 0):
+                return
 
             for line in self.invoice_line_ids:
                 so_line = line.sale_line_ids and line.sale_line_ids[0]
-
-                if so_line and so_line.is_downpayment:
-                    # For deduction lines in final invoice:
-                    # use the posted downpayment invoice price
-                    # so the amount exactly offsets what was already billed.
-                    orig_lines = so_line.invoice_lines.filtered(
-                        lambda lin: lin.move_id.state == "posted"
-                        and lin.move_id != self._origin
-                    )
-                    if orig_lines:
-                        orig = orig_lines[0]
-                        orig_currency = orig.move_id.currency_id
-                        if orig_currency == self.currency_id:
-                            new_price = orig.price_unit
-                        else:
-                            new_price = orig_currency._convert(
-                                orig.price_unit,
-                                self.currency_id,
-                                self.company_id,
-                                orig.move_id.invoice_date or fields.Date.today(),
-                            )
-                    else:
-                        # Downpayment invoice itself (not a deduction):
-                        # use SO line price as base
-                        base_price = (
-                            so_line.price_unit
-                            if so_line
-                            else (line._origin.price_unit or line.price_unit)
-                        )
-                        new_price = (
-                            base_price
-                            if reverting_to_so_currency
-                            else base_price * rate
-                        )
-                elif reverting_to_so_currency:
-                    new_price = (
-                        so_line.price_unit
-                        if so_line
-                        else (line._origin.price_unit or line.price_unit)
-                    )
-                else:
-                    base_price = (
-                        so_line.price_unit
-                        if so_line
-                        else (line._origin.price_unit or line.price_unit)
-                    )
-                    new_price = base_price * rate
-
+                new_price = self._l10n_ro_sale_line_price(
+                    line, so_line, reverting_to_so_currency, rate
+                )
                 if abs(line.price_unit - new_price) > 0.0001:
                     line.price_unit = new_price
                     line.tax_ids = line.tax_ids
