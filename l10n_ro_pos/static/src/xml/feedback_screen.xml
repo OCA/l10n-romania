@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+
+    <t
+        t-name="l10n_ro_pos.FeedbackScreenInvoiceButton"
+        t-inherit="point_of_sale.FeedbackScreen"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//div[hasclass('desktop-format')]" position="after">
+            <button
+                t-if="this.canGenerateInvoice"
+                class="l10n-ro-generate-invoice btn btn-lg btn-secondary w-75 py-3 mt-2 rounded-3"
+                t-att-disabled="this.loading()"
+                t-on-click.stop="() => this.generateInvoice()"
+            >
+                <i class="fa fa-file-text-o me-2" />Generate Invoice
+            </button>
+        </xpath>
+    </t>
+
+</templates>
