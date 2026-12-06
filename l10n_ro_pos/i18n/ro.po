@@ -35,7 +35,7 @@ msgid ""
 "   !! changes will be overwritten.                   !!\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "   !! source digest: "
-"sha256:9b726ac09ccd5922dea40ffb6f509004dd7d9e3919557f0f68b4ed6a9933d542\n"
+"sha256:c1f060c72c3ae12ec97c449daefef87c1b93b312b253f8ec0abae4fd1614754e\n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
 "\n"
 ".. |badge1| image:: https://img.shields.io/badge/maturity-Mature-"
@@ -70,6 +70,31 @@ msgid ""
 "din gestiune.\n"
 "\n"
 "Afisare mesaje de avertizare pentru vanzare cu numerar mai mare de 5000.\n"
+"\n"
+"One registru de casa per shop\n"
+"-----------------------------\n"
+"\n"
+"Core lets a cash journal serve a single payment method, so every\n"
+"register ends up with a cash journal of its own. A Romanian shop running\n"
+"several registers in the same place keeps one *registru de casa* for\n"
+"that place -- the cash of all of them is a single till, counted and\n"
+"reported together -- so their payment methods point at the same cash\n"
+"journal.\n"
+"\n"
+"Each register still needs a payment method of its own: it closes its own\n"
+"drawer, and a method shared between two registers would mix them.\n"
+"\n"
+"Invoicing a receipt on request\n"
+"------------------------------\n"
+"\n"
+"The fiscal receipt settles the sale on its own, so nothing is invoiced\n"
+"by default. A customer who needs an invoice asks for one at the counter,\n"
+"and the screen shown after payment has a **Generate Invoice** button for\n"
+"exactly that moment: it invoices the order that was just paid and hands\n"
+"the PDF over. When the order has no customer yet, the button opens the\n"
+"customer list first -- the customer who wants the invoice is usually\n"
+"picked only then. The button shows once the order has reached the\n"
+"server, as long as it is not invoiced already and is not a refund.\n"
 "\n"
 "**Table of contents**\n"
 "\n"
@@ -106,6 +131,11 @@ msgid ""
 "- `Terrabit <https://www.terrabit.ro>`__:\n"
 "\n"
 "  - Dorin Hongu <dhongu@gmail.com>\n"
+"\n"
+"- `NextERP Romania <https://www.nexterp.ro>`__:\n"
+"\n"
+"  - Fekete Mihai <feketemihai@nexterp.ro>\n"
+"  - Sima Elisabeta <elisabeta.sima@nexterp.ro>\n"
 "\n"
 "Do not contact contributors directly about support or help with\n"
 "technical issues.\n"
@@ -149,23 +179,70 @@ msgid "A cash sale of more than 10,000 lei cannot be made."
 msgstr "Nu se poate face o vânzare cu numerar mai mare de 10.000 lei."
 
 #. module: l10n_ro_pos
+#: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_config__display_name
 #: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_order__display_name
+#: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_payment_method__display_name
 #: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_session__display_name
 #: model:ir.model.fields,field_description:l10n_ro_pos.field_report_point_of_sale_report_saledetails__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: l10n_ro_pos
+#. odoo-javascript
+#: code:addons/l10n_ro_pos/static/src/js/feedback_screen.esm.js:0
+msgid "Error generating invoice"
+msgstr ""
+
+#. module: l10n_ro_pos
+#. odoo-javascript
+#: code:addons/l10n_ro_pos/static/src/xml/feedback_screen.xml:0
+msgid "Generate Invoice"
+msgstr ""
+
+#. module: l10n_ro_pos
+#: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_config__id
 #: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_order__id
+#: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_payment_method__id
 #: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_session__id
 #: model:ir.model.fields,field_description:l10n_ro_pos.field_report_point_of_sale_report_saledetails__id
 msgid "ID"
 msgstr "ID"
 
 #. module: l10n_ro_pos
+#. odoo-javascript
+#: code:addons/l10n_ro_pos/static/src/js/feedback_screen.esm.js:0
+msgid "Invoice generated successfully."
+msgstr ""
+
+#. module: l10n_ro_pos
+#: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_config__is_l10n_ro_record
 #: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_order__is_l10n_ro_record
+#: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_payment_method__is_l10n_ro_record
 msgid "Is Romanian Record"
 msgstr "Este înregistrare românească"
+
+#. module: l10n_ro_pos
+#: model:ir.model.fields,field_description:l10n_ro_pos.field_pos_payment_method__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: l10n_ro_pos
+#: model:ir.model.fields,help:l10n_ro_pos.field_pos_payment_method__journal_id
+msgid ""
+"Leave empty to use the receivable account of customer.\n"
+"Defines the journal where to book the accumulated payments (or individual "
+"payment if Identify Customer is true) after closing the session.\n"
+"For cash journal, we directly write to the default account in the journal "
+"via bank transactions.\n"
+"For bank journal, we write to the outstanding account specified in this "
+"payment method.\n"
+"Only cash and bank journals are allowed."
+msgstr ""
+
+#. module: l10n_ro_pos
+#: model:ir.model,name:l10n_ro_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configurarea Punctului de Vânzare"
 
 #. module: l10n_ro_pos
 #: model:ir.model,name:l10n_ro_pos.model_report_point_of_sale_report_saledetails
@@ -175,6 +252,11 @@ msgstr "Detalii Punct de Vânzare"
 #. module: l10n_ro_pos
 #: model:ir.model,name:l10n_ro_pos.model_pos_order
 msgid "Point of Sale Order"
+msgstr ""
+
+#. module: l10n_ro_pos
+#: model:ir.model,name:l10n_ro_pos.model_pos_payment_method
+msgid "Point of Sale Payment Method"
 msgstr ""
 
 #. module: l10n_ro_pos
@@ -192,6 +274,15 @@ msgstr ""
 #: code:addons/l10n_ro_pos/static/src/xml/pos.xml:0
 msgid "Sale to individuals only.."
 msgstr "Vânzare doar către persoane fizice."
+
+#. module: l10n_ro_pos
+#. odoo-python
+#: code:addons/l10n_ro_pos/models/pos_config.py:0
+msgid ""
+"The cash payment method %(method)s is already used by another point of sale. "
+"Each register closes its own drawer, so it needs a payment method of its own "
+"-- they may share the cash journal behind it."
+msgstr ""
 
 #~ msgid "Point of Sale Orders"
 #~ msgstr "Comenzile Punctului de vânzare"
@@ -226,9 +317,6 @@ msgstr "Vânzare doar către persoane fizice."
 
 #~ msgid "Last Modified on"
 #~ msgstr "Ultima modificare la"
-
-#~ msgid "Point of Sale Configuration"
-#~ msgstr "Configurarea Punctului de Vânzare"
 
 #~ msgid "Point of Sale Payment Methods"
 #~ msgstr "Metode plată Punct de Vânzare"
