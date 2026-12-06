@@ -177,3 +177,121 @@ class TestRetailLandedCost(TestRetailCommon):
         self.assertAlmostEqual(
             sum(cost.l10n_ro_retail_markup_line_ids.mapped("cost")), 100.0, places=2
         )
+
+    def test_a_cost_on_goods_moved_into_a_shop_mapped_by_fiscal_position(self):
+        """The depot receives, sends part into a shop, then the transport
+        invoice arrives.
+
+        The shop keeps its 371/378/4428 analytics only in the fiscal position
+        of its warehouse, nothing on the location. The share of the cost that
+        followed the goods has to leave the depot's 371 and land on the shop's,
+        and the shop gives it back from its own markup. The transfer leg used
+        to be mapped with the depot's position on both sides, so the share was
+        dropped as 371 = 371 while the markup correction still took it off the
+        shop's 371, which went negative.
+        """
+        product = self.env["product.product"].create(
+            {
+                "name": "Marfa FIFO depozit",
+                "is_storable": True,
+                "categ_id": self.category_marfa_fifo.id,
+                "list_price": 119.0,
+                "standard_price": 50.0,
+                "taxes_id": [(6, 0, self.tax_19.ids)],
+            }
+        )
+        Account = self.env["account.account"]
+        stock_account = product.categ_id.property_stock_valuation_account_id
+        shop_371 = stock_account.copy({"code": "371fp"})
+        shop_378 = Account.create(
+            {
+                "code": "378fp",
+                "name": "Adaos comercial FP (test)",
+                "account_type": "asset_current",
+                "company_ids": [(4, self.env.company.id)],
+            }
+        )
+        shop_4428 = Account.create(
+            {
+                "code": "4428fp",
+                "name": "TVA neexigibila FP (test)",
+                "account_type": "liability_current",
+                "company_ids": [(4, self.env.company.id)],
+            }
+        )
+        position = self.env["account.fiscal.position"].create(
+            {
+                "name": "Magazin FP",
+                "account_ids": [
+                    (0, 0, {"account_src_id": src.id, "account_dest_id": dest.id})
+                    for src, dest in (
+                        (stock_account, shop_371),
+                        (self.account_378, shop_378),
+                        (self.account_4428, shop_4428),
+                    )
+                ],
+            }
+        )
+        pricelist = self.env["product.pricelist"].create(
+            {
+                "name": "Retail pricelist FP",
+                "currency_id": self.env.company.currency_id.id,
+                "company_id": self.env.company.id,
+            }
+        )
+        self.env["product.pricelist.item"].with_context(
+            skip_retail_price_change=True
+        ).create(
+            {
+                "pricelist_id": pricelist.id,
+                "applied_on": "3_global",
+                "compute_price": "formula",
+                "base": "list_price",
+            }
+        )
+        shop = self.env["stock.warehouse"].create(
+            {
+                "name": "Magazin FP",
+                "code": "MAGFP",
+                "l10n_ro_retail": True,
+                "l10n_ro_retail_pricelist_id": pricelist.id,
+                "l10n_ro_fiscal_position_id": position.id,
+            }
+        )
+        depot = self.location.warehouse_id
+        _po, move = self._do_purchase_receipt(depot, product, 10, 50.0)
+        self._do_transfer(depot.lot_stock_id, shop.lot_stock_id, product, 4)
+
+        def balance(account):
+            lines = self.env["account.move.line"].search(
+                [("account_id", "=", account.id), ("parent_state", "=", "posted")]
+            )
+            return sum(lines.mapped("balance"))
+
+        shop_371_before = balance(shop_371)
+        depot_371_before = balance(stock_account)
+        shop_378_before = balance(shop_378)
+        # The goods sit in the shop at shelf price, not on the depot's 371.
+        self.assertAlmostEqual(shop_371_before, 4 * 119.0, places=2)
+
+        cost = self._make_landed_cost(move.picking_id, 100.0)
+        self.assertTrue(
+            cost.l10n_ro_distributed_valuation_lines,
+            "No distributed line was created, so this proves nothing",
+        )
+        cost.button_validate()
+
+        # Six units stayed in the depot with sixty of the hundred; forty
+        # followed the four units into the shop.
+        self.assertAlmostEqual(balance(stock_account) - depot_371_before, 60.0, 2)
+        # The shop's 371 stays at shelf price: the forty came in with the cost
+        # and went out again with the markup correction.
+        self.assertAlmostEqual(balance(shop_371), shop_371_before, places=2)
+        self.assertGreaterEqual(balance(shop_371), 0.0)
+        # The shop's markup carries the forty less (378 is a credit balance).
+        self.assertAlmostEqual(balance(shop_378) - shop_378_before, 40.0, places=2)
+        markup, _vat = self._carried(shop, product)
+        self.assertAlmostEqual(
+            sum(cost.l10n_ro_retail_markup_line_ids.mapped("markup")), -40.0, 2
+        )
+        self.assertTrue(markup >= 0.0)
