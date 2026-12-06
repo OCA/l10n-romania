@@ -512,6 +512,7 @@ class StockMove(models.Model):
     def _create_account_move_ro_extra(self):
         """Create account move for specific location or analytic."""
         account_moves = self.env["account.move"]
+        AccountMove = self.env["account.move"].sudo()
         for move in self:
             aml_vals_list = []
             if move._should_create_account_move():
@@ -520,7 +521,9 @@ class StockMove(models.Model):
                     account_list, aml_vals_list
                 )
                 if aml_vals_list:
-                    account_move = self.env["account.move"].create(
+                    # Like core ``_create_account_move``: whoever validates the
+                    # transfer (a warehouse user) needs no accounting rights.
+                    account_move = AccountMove.create(
                         {
                             "l10n_ro_extra_stock_move_id": move.id,
                             "journal_id": self.company_id.account_stock_journal_id.id,
