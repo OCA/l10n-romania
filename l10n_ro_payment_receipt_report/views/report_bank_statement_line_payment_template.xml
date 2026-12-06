@@ -54,7 +54,7 @@
                                     </td>
                                     <td>
                                              (<span
-                                        t-esc="o.currency_id.amount_to_text(abs(o.amount))"
+                                        t-esc="o.currency_id.l10n_ro_amount_to_text(abs(o.amount), lang)"
                                     />)
                                         </td>
                                 </tr>
@@ -170,7 +170,7 @@
                                     <span style="padding-left:100px;">
                                         <t t-if="o.amount&lt;0">
                                             <span style="padding-left:150px;">(<t
-                                                t-esc="o.currency_id.amount_to_text(abs(o.amount))"
+                                                t-esc="o.currency_id.l10n_ro_amount_to_text(abs(o.amount), lang)"
                                             />)</span>
                                         </t>
                                         <t t-else="">
@@ -250,7 +250,7 @@
                                     <span style="padding-left:150px;">
                                         <t t-if="o.amount">
                                             <span style="padding-left:150px;">(<t
-                                                t-esc="o.currency_id.amount_to_text(abs(o.amount))"
+                                                t-esc="o.currency_id.l10n_ro_amount_to_text(abs(o.amount), lang)"
                                             />)</span>
                                         </t>
                                         <t t-else="">

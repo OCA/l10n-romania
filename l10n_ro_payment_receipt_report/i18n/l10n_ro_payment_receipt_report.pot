@@ -148,6 +148,11 @@ msgid "Casier,"
 msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
+#: model:ir.model,name:l10n_ro_payment_receipt_report.model_res_currency
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_ro_payment_receipt_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_payment_receipt_report.report_payment_receipt_copy
 msgid "Data"
 msgstr ""
@@ -164,6 +169,7 @@ msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
 #: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_res_currency__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -189,6 +195,7 @@ msgstr ""
 
 #. module: l10n_ro_payment_receipt_report
 #: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:l10n_ro_payment_receipt_report.field_res_currency__id
 msgid "ID"
 msgstr ""
 
