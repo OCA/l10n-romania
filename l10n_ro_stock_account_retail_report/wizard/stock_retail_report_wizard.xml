@@ -45,8 +45,8 @@
     <menuitem
         id="menu_stock_retail_report_wizard"
         name="Retail Stock by Period"
-        parent="stock.menu_warehouse_report"
+        parent="l10n_ro_stock_account_retail.menu_retail_report_root"
         action="action_stock_retail_report_wizard"
-        sequence="101"
+        sequence="20"
     />
 </odoo>

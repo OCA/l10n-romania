@@ -507,7 +507,6 @@ msgstr ""
 #: model:ir.actions.report,name:l10n_ro_stock_account_retail_report.action_report_retail_management
 #: model:ir.model,name:l10n_ro_stock_account_retail_report.model_l10n_ro_stock_retail_management_wizard
 #: model:ir.model,name:l10n_ro_stock_account_retail_report.model_report_l10n_ro_stock_account_retail_report_report_retail_mgmt
-#: model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_retail_management_account
 #: model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_retail_management_stock
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_retail_management_wizard_form
 msgid "Retail Management Report (14-3-14)"
@@ -570,11 +569,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_ro_stock_account_retail_report/wizard/retail_management_wizard.py:0
 msgid "Return to supplier"
-msgstr ""
-
-#. module: l10n_ro_stock_account_retail_report
-#: model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_l10n_ro_account_reports
-msgid "Romania"
 msgstr ""
 
 #. module: l10n_ro_stock_account_retail_report
