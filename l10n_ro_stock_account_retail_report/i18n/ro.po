@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-06 17:10+0000\n"
+"POT-Creation-Date: 2026-12-06 16:20+0000\n"
 "PO-Revision-Date: 2026-09-06 17:10+0000\n"
 "Last-Translator: NextERP Romania\n"
 "Language-Team: Romanian\n"
@@ -14,12 +14,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2);\n"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.actions.report,print_report_name:l10n_ro_stock_account_retail_report.action_report_retail_management
-msgid "'Raport gestiune %s %s - %s' % (object.warehouse_id.code, object.date_from, object.date_to)"
-msgstr "'Raport gestiune %s %s - %s' % (object.warehouse_id.code, object.date_from, object.date_to)"
+msgid ""
+"'Raport gestiune %s %s - %s' % (object.warehouse_id.code, object.date_from, "
+"object.date_to)"
+msgstr ""
+"'Raport gestiune %s %s - %s' % (object.warehouse_id.code, object.date_from, "
+"object.date_to)"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.report_retail_management_document
@@ -59,7 +64,8 @@ msgid "Account"
 msgstr "Cont"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_retail_management_wizard_form model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_retail_management_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_wizard_form
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -69,7 +75,8 @@ msgid "Carried PVA / Unit"
 msgstr "PVA unitar purtat"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__categ_id model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_search
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__categ_id
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_search
 msgid "Category"
 msgstr "Categorie"
 
@@ -79,7 +86,9 @@ msgid "Closing balance"
 msgstr "Sold final"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__company_id model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__company_id model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__company_id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__company_id
 msgid "Company"
 msgstr "Companie"
 
@@ -89,37 +98,50 @@ msgid "Cost / Unit"
 msgstr "Cost unitar"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_adjustment model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_adjustment
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "Cost Corrections"
 msgstr "Corecții de cost"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_in model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_in
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "Cost In"
 msgstr "Cost intrat"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_out model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_out
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "Cost Out"
 msgstr "Cost ieșit"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_adjustment
-msgid "Cost added by landed costs and purchase price differences, which move no goods."
-msgstr "Costul adăugat de costurile adiționale și de diferențele de preț de la achiziție, care nu mișcă marfă."
+msgid ""
+"Cost added by landed costs and purchase price differences, which move no "
+"goods."
+msgstr ""
+"Costul adăugat de costurile adiționale și de diferențele de preț de la "
+"achiziție, care nu mișcă marfă."
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__retail_value
-msgid "Cost plus the markup and deferred VAT carried - what account 371 holds for this stock."
-msgstr "Costul plus adaosul și TVA neexigibilă purtate - ceea ce ține contul 371 pentru acest stoc."
+msgid ""
+"Cost plus the markup and deferred VAT carried - what account 371 holds for "
+"this stock."
+msgstr ""
+"Costul plus adaosul și TVA neexigibilă purtate - ceea ce ține contul 371 "
+"pentru acest stoc."
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__create_uid model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__create_uid
 msgid "Created by"
 msgstr "Creat de"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__create_date model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__create_date
 msgid "Created on"
 msgstr "Creat pe"
 
@@ -155,7 +177,8 @@ msgid "Date To"
 msgstr "Data până la"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__vat_total model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__vat_total
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "Deferred VAT Carried (4428)"
 msgstr "TVA neexigibilă purtată (4428)"
 
@@ -187,11 +210,20 @@ msgstr "Diferență"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__price_gap_total
-msgid "Difference between the current shelf price and what the stock carries. Anything other than zero means a price change document is due for this product."
-msgstr "Diferența dintre prețul de raft actual și ce poartă stocul. Orice valoare diferită de zero înseamnă că pentru acest produs este nevoie de un proces verbal de schimbare a prețului."
+msgid ""
+"Difference between the current shelf price and what the stock carries. "
+"Anything other than zero means a price change document is due for this "
+"product."
+msgstr ""
+"Diferența dintre prețul de raft actual și ce poartă stocul. Orice valoare "
+"diferită de zero înseamnă că pentru acest produs este nevoie de un proces "
+"verbal de schimbare a prețului."
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__display_name model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__display_name model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__display_name model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_report_l10n_ro_stock_account_retail_report_report_retail_mgmt__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_report_l10n_ro_stock_account_retail_report_report_retail_mgmt__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
 
@@ -218,7 +250,8 @@ msgstr "Ieșiri"
 #. module: l10n_ro_stock_account_retail_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.report_retail_management_document
 msgid "Form 14-3-14 - stock kept at shelf price, VAT included"
-msgstr "Formular 14-3-14 - gestiune la preț de vânzare cu amănuntul, cu TVA inclus"
+msgstr ""
+"Formular 14-3-14 - gestiune la preț de vânzare cu amănuntul, cu TVA inclus"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__date_from
@@ -231,7 +264,10 @@ msgid "General ledger"
 msgstr "Contabilitate"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__id model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__id model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__id model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_report_l10n_ro_stock_account_retail_report_report_retail_mgmt__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__id
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_report_l10n_ro_stock_account_retail_report_report_retail_mgmt__id
 msgid "ID"
 msgstr "ID"
 
@@ -248,12 +284,14 @@ msgid "Inventory surplus"
 msgstr "Plus la inventar"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__write_uid model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Ultima actualizare făcută de"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__write_date model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__write_date
 msgid "Last Updated on"
 msgstr "Ultima actualizare pe"
 
@@ -263,7 +301,8 @@ msgid "Leave empty for every retail warehouse of the company."
 msgstr "Lăsați gol pentru toate gestiunile de tip magazin ale companiei."
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__markup_total model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__markup_total
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "Markup Carried (378)"
 msgstr "Adaos purtat (378)"
 
@@ -299,22 +338,31 @@ msgstr "Adaos ieșit (378)"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__markup_adjustment
-msgid "Markup moved by price changes, landed costs and purchase price differences, which move no goods."
-msgstr "Adaosul mișcat de schimbările de preț, de costurile adiționale și de diferențele de preț de la achiziție, care nu mișcă marfă."
+msgid ""
+"Markup moved by price changes, landed costs and purchase price differences, "
+"which move no goods."
+msgstr ""
+"Adaosul mișcat de schimbările de preț, de costurile adiționale și de "
+"diferențele de preț de la achiziție, care nu mișcă marfă."
 
 #. module: l10n_ro_stock_account_retail_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_wizard_form
 msgid ""
 "Movements before the start date are folded into the opening\n"
-"                    balance. The closing balance is the position at the end of\n"
-"                    the last day - cost, markup and deferred VAT add up to what\n"
+"                    balance. The closing balance is the position at the end "
+"of\n"
+"                    the last day - cost, markup and deferred VAT add up to "
+"what\n"
 "                    account 371 held, so the three columns can be compared\n"
 "                    against the trial balance."
 msgstr ""
 "Mișcările dinaintea datei de început sunt cumulate în soldul\n"
-"                    inițial. Soldul final este poziția de la sfârșitul ultimei\n"
-"                    zile - costul, adaosul și TVA neexigibilă însumate dau ce\n"
-"                    ținea contul 371, deci cele trei coloane se pot confrunta\n"
+"                    inițial. Soldul final este poziția de la sfârșitul "
+"ultimei\n"
+"                    zile - costul, adaosul și TVA neexigibilă însumate dau "
+"ce\n"
+"                    ținea contul 371, deci cele trei coloane se pot "
+"confrunta\n"
 "                    cu balanța de verificare."
 
 #. module: l10n_ro_stock_account_retail_report
@@ -333,7 +381,8 @@ msgid "Open"
 msgstr "Deschide"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_initial model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_initial
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "Opening Cost"
 msgstr "Cost inițial"
 
@@ -427,7 +476,8 @@ msgid "Product Template"
 msgstr "Șablon produs"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__quantity_adjustment model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__quantity_adjustment
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "Quantity Corrections"
 msgstr "Corecții de cantitate"
 
@@ -453,8 +503,17 @@ msgstr "Cantitate neînregistrată"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__quantity_adjustment
-msgid "Quantity brought in by events that are not stock moves, chiefly the retail opening balance. Without it the quantities of a period did not add up: opening plus in plus out fell short of the closing balance by whatever the opening balance had recognised, and nothing in the report said where the difference had gone."
-msgstr "Cantitatea adusă de evenimente care nu sunt mișcări de stoc, în principal soldul inițial retail. Fără ea cantitățile unei perioade nu se închideau: sold inițial plus intrări plus ieșiri rămânea sub soldul final cu cât recunoscuse soldul inițial, iar raportul nu arăta unde se dusese diferența."
+msgid ""
+"Quantity brought in by events that are not stock moves, chiefly the retail "
+"opening balance. Without it the quantities of a period did not add up: "
+"opening plus in plus out fell short of the closing balance by whatever the "
+"opening balance had recognised, and nothing in the report said where the "
+"difference had gone."
+msgstr ""
+"Cantitatea adusă de evenimente care nu sunt mișcări de stoc, în principal "
+"soldul inițial retail. Fără ea cantitățile unei perioade nu se închideau: "
+"sold inițial plus intrări plus ieșiri rămânea sub soldul final cu cât "
+"recunoscuse soldul inițial, iar raportul nu arăta unde se dusese diferența."
 
 #. module: l10n_ro_stock_account_retail_report
 #. odoo-python
@@ -478,12 +537,21 @@ msgid "Retail Management Report"
 msgstr "Raport de gestiune"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.actions.act_window,name:l10n_ro_stock_account_retail_report.action_retail_management_wizard model:ir.actions.report,name:l10n_ro_stock_account_retail_report.action_report_retail_management model:ir.model,name:l10n_ro_stock_account_retail_report.model_l10n_ro_stock_retail_management_wizard model:ir.model,name:l10n_ro_stock_account_retail_report.model_report_l10n_ro_stock_account_retail_report_report_retail_mgmt model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_retail_management_account model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_retail_management_stock model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_retail_management_wizard_form
+#: model:ir.actions.act_window,name:l10n_ro_stock_account_retail_report.action_retail_management_wizard
+#: model:ir.actions.report,name:l10n_ro_stock_account_retail_report.action_report_retail_management
+#: model:ir.model,name:l10n_ro_stock_account_retail_report.model_l10n_ro_stock_retail_management_wizard
+#: model:ir.model,name:l10n_ro_stock_account_retail_report.model_report_l10n_ro_stock_account_retail_report_report_retail_mgmt
+#: model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_retail_management_account
+#: model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_retail_management_stock
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_retail_management_wizard_form
 msgid "Retail Management Report (14-3-14)"
 msgstr "Raport de gestiune (14-3-14)"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.actions.act_window,name:l10n_ro_stock_account_retail_report.action_stock_retail_report model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_stock_retail_report model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_search
+#: model:ir.actions.act_window,name:l10n_ro_stock_account_retail_report.action_stock_retail_report
+#: model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_stock_retail_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_search
 msgid "Retail Stock"
 msgstr "Stoc în magazin"
 
@@ -494,7 +562,8 @@ msgid "Retail Stock %(date_from)s - %(date_to)s"
 msgstr "Stoc în magazin %(date_from)s - %(date_to)s"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model,name:l10n_ro_stock_account_retail_report.model_l10n_ro_stock_retail_report model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_wizard_form
+#: model:ir.model,name:l10n_ro_stock_account_retail_report.model_l10n_ro_stock_retail_report
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_wizard_form
 msgid "Retail Stock Report"
 msgstr "Raport stoc în magazin"
 
@@ -504,12 +573,14 @@ msgid "Retail Stock Report Period"
 msgstr "Perioada raportului de stoc în magazin"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.actions.act_window,name:l10n_ro_stock_account_retail_report.action_stock_retail_report_wizard model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_stock_retail_report_wizard
+#: model:ir.actions.act_window,name:l10n_ro_stock_account_retail_report.action_stock_retail_report_wizard
+#: model:ir.ui.menu,name:l10n_ro_stock_account_retail_report.menu_stock_retail_report_wizard
 msgid "Retail Stock by Period"
 msgstr "Stoc în magazin pe perioadă"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__retail_value model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__retail_value
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "Retail Value (371)"
 msgstr "Valoare la preț de vânzare (371)"
 
@@ -527,7 +598,8 @@ msgstr "Sold inițial preluat"
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__retail_price_unit
 msgid "Retail value per unit, VAT included, as loaded."
-msgstr "Valoarea de vânzare pe bucată, cu TVA inclus, așa cum a fost încărcată."
+msgstr ""
+"Valoarea de vânzare pe bucată, cu TVA inclus, așa cum a fost încărcată."
 
 #. module: l10n_ro_stock_account_retail_report
 #. odoo-python
@@ -542,8 +614,13 @@ msgstr "România"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__current_price_unit
-msgid "Shelf price the warehouse pricelist gives today, VAT included. Always today's price, whatever period the rest of the row covers."
-msgstr "Prețul de raft dat azi de lista de prețuri a gestiunii, cu TVA inclus. Întotdeauna prețul de azi, indiferent de perioada acoperită de restul rândului."
+msgid ""
+"Shelf price the warehouse pricelist gives today, VAT included. Always "
+"today's price, whatever period the rest of the row covers."
+msgstr ""
+"Prețul de raft dat azi de lista de prețuri a gestiunii, cu TVA inclus. "
+"Întotdeauna prețul de azi, indiferent de perioada acoperită de restul "
+"rândului."
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_management_wizard__warehouse_id
@@ -556,24 +633,41 @@ msgid "Shops"
 msgstr "Magazine"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_total model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__cost_total
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "Stock Value (cost)"
 msgstr "Valoare stoc (la cost)"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__quantity_unrecorded
-msgid "Stock on the shelf that the markup ledger has no record of, normally goods that were already there when this module was installed. Their shelf value is not on 371 yet: run the retail markup opening balance to settle them. Only filled when the report answers for today."
-msgstr "Marfă din magazin de care registrul adaosului nu are cunoștință, de obicei marfa care era deja acolo la instalarea modulului. Valoarea ei de raft nu este încă în 371: rulați soldul inițial al adaosului comercial pentru a o regla. Se completează doar când raportul răspunde pentru azi."
+msgid ""
+"Stock on the shelf that the markup ledger has no record of, normally goods "
+"that were already there when this module was installed. Their shelf value is "
+"not on 371 yet: run the retail markup opening balance to settle them. Only "
+"filled when the report answers for today."
+msgstr ""
+"Marfă din magazin de care registrul adaosului nu are cunoștință, de obicei "
+"marfa care era deja acolo la instalarea modulului. Valoarea ei de raft nu "
+"este încă în 371: rulați soldul inițial al adaosului comercial pentru a o "
+"regla. Se completează doar când raportul răspunde pentru azi."
 
 #. module: l10n_ro_stock_account_retail_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_search
-msgid "Stock on the shelf the markup ledger has no record                         of - run the opening balance to settle it"
-msgstr "Marfă din magazin de care registrul adaosului nu are                         cunoștință - rulați soldul inițial pentru a o regla"
+msgid ""
+"Stock on the shelf the markup ledger has no record                         "
+"of - run the opening balance to settle it"
+msgstr ""
+"Marfă din magazin de care registrul adaosului nu are                         "
+"cunoștință - rulați soldul inițial pentru a o regla"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report_wizard__date_to
-msgid "The closing balance is the position at the end of this day - the figure to compare against the trial balance."
-msgstr "Soldul final este poziția de la sfârșitul acestei zile - cifra de confruntat cu balanța de verificare."
+msgid ""
+"The closing balance is the position at the end of this day - the figure to "
+"compare against the trial balance."
+msgstr ""
+"Soldul final este poziția de la sfârșitul acestei zile - cifra de confruntat "
+"cu balanța de verificare."
 
 #. module: l10n_ro_stock_account_retail_report
 #. odoo-python
@@ -593,7 +687,8 @@ msgid "To"
 msgstr "Până la"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__price_gap_total model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__price_gap_total
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_list
 msgid "To Revalue"
 msgstr "De reevaluat"
 
@@ -646,14 +741,21 @@ msgid "Value correction"
 msgstr "Corecție de valoare"
 
 #. module: l10n_ro_stock_account_retail_report
-#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__warehouse_id model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_search
+#: model:ir.model.fields,field_description:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__warehouse_id
+#: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.view_stock_retail_report_search
 msgid "Warehouse"
 msgstr "Depozit"
 
 #. module: l10n_ro_stock_account_retail_report
 #: model:ir.model.fields,help:l10n_ro_stock_account_retail_report.field_l10n_ro_stock_retail_report__quantity_on_hand
-msgid "What the shop actually holds, from the quants. Only filled when the report answers for today: the quants keep no history, so a report asked for a past position leaves this empty."
-msgstr "Ce ține efectiv magazinul, din stoc. Se completează doar când raportul răspunde pentru azi: stocul nu păstrează istoric, deci un raport cerut pentru o poziție trecută lasă coloana goală."
+msgid ""
+"What the shop actually holds, from the quants. Only filled when the report "
+"answers for today: the quants keep no history, so a report asked for a past "
+"position leaves this empty."
+msgstr ""
+"Ce ține efectiv magazinul, din stoc. Se completează doar când raportul "
+"răspunde pentru azi: stocul nu păstrează istoric, deci un raport cerut "
+"pentru o poziție trecută lasă coloana goală."
 
 #. module: l10n_ro_stock_account_retail_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_stock_account_retail_report.report_retail_management_document
