@@ -42,6 +42,12 @@ class PosOrder(models.Model):
             if order._l10n_ro_is_refund_order():
                 raise order._l10n_ro_missing_partner_error()
 
+    def _create_order_picking(self):
+        # The lots of the receipt lines are synced after the lines: check the
+        # lots a return carries once they are all there, before its delivery.
+        self.lines._l10n_ro_take_refunded_lots()
+        return super()._create_order_picking()
+
     def _process_saved_order(self, draft):
         self.ensure_one()
         is_ro_refund = not draft and self._l10n_ro_is_refund_order()
