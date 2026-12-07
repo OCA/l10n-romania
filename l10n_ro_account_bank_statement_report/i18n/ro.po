@@ -126,9 +126,19 @@ msgid "Date"
 msgstr "Data"
 
 #. module: l10n_ro_account_bank_statement_report
+#: model:ir.model.fields,field_description:l10n_ro_account_bank_statement_report.field_account_bank_statement__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: l10n_ro_account_bank_statement_report
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_period
 msgid "Ending Balance"
 msgstr "Sold final"
+
+#. module: l10n_ro_account_bank_statement_report
+#: model:ir.model.fields,field_description:l10n_ro_account_bank_statement_report.field_account_bank_statement__id
+msgid "ID"
+msgstr ""
 
 #. module: l10n_ro_account_bank_statement_report
 #: model:ir.model.fields,field_description:l10n_ro_account_bank_statement_report.field_account_bank_statement__is_l10n_ro_record
@@ -174,9 +184,6 @@ msgstr "Sold inițial"
 #: model_terms:ir.ui.view,arch_db:l10n_ro_account_bank_statement_report.report_l10n_ro_statement_period
 msgid "Transaction No /<br/>Explanation"
 msgstr "Nr. tranzacție /<br/>Explicație"
-
-#~ msgid "Display Name"
-#~ msgstr "Nume afișat"
 
 #~ msgid "Explanation"
 #~ msgstr "Explicații"
