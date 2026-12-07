@@ -38,8 +38,9 @@ class TestPosRefundLots(TestPoSCommon):
                 }
             ]
         )
-        result = self.env["pos.order"].sync_from_ui([order])
-        return self.env["pos.order"].browse(result["pos.order"][0]["id"])
+        self.env["pos.order"].sync_from_ui([order])
+        # The answer also carries the refunded receipt: take the new order.
+        return self.env["pos.order"].search([("uuid", "=", order["uuid"])])
 
     def test_return_takes_back_the_lot_of_the_receipt(self):
         """A return made without lots takes back the lot of the refunded
@@ -47,6 +48,35 @@ class TestPosRefundLots(TestPoSCommon):
         self.open_new_session()
         sale = self._sell("LOT-REAL", qty=2)
         refund = self._sell(False, qty=-2, refunded_orderline_id=sale.lines.id)
+        self.assertEqual(refund.lines.pack_lot_ids.mapped("lot_name"), ["LOT-REAL"])
+        self.assertEqual(refund.picking_ids.state, "done")
+        self.assertEqual(refund.picking_ids.move_line_ids.lot_id, self.lot)
+
+    def test_return_takes_the_lot_that_left_the_shelf(self):
+        """The receipt says a lot that was not on the shelf and the delivery
+        was put right by hand: the return takes the lot really delivered,
+        not the one typed on the receipt."""
+        self.open_new_session()
+        sale = self._sell("NOT-ON-SHELF")
+        picking = sale.picking_ids
+        self.assertNotEqual(picking.state, "done")
+        picking.move_line_ids.unlink()
+        self.env["stock.move.line"].create(
+            {
+                "move_id": picking.move_ids.id,
+                "picking_id": picking.id,
+                "product_id": self.product.id,
+                "lot_id": self.lot.id,
+                "quantity": 1,
+                "location_id": picking.location_id.id,
+                "location_dest_id": picking.location_dest_id.id,
+            }
+        )
+        picking.move_ids.picked = True
+        picking._action_done()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(sale.lines._l10n_ro_delivered_lot_names(), ["LOT-REAL"])
+        refund = self._sell("NOT-ON-SHELF", qty=-1, refunded_orderline_id=sale.lines.id)
         self.assertEqual(refund.lines.pack_lot_ids.mapped("lot_name"), ["LOT-REAL"])
         self.assertEqual(refund.picking_ids.state, "done")
         self.assertEqual(refund.picking_ids.move_line_ids.lot_id, self.lot)
