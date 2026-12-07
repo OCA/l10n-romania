@@ -12,6 +12,7 @@ patch(OrderPaymentValidation.prototype, {
         const validated = await super.finalizeValidation(...arguments);
         if (validated !== false) {
             await this.l10nRoPrintPaymentDisposal();
+            await this.l10nRoPrintReturnReception();
         }
         return validated;
     },
@@ -37,6 +38,33 @@ patch(OrderPaymentValidation.prototype, {
             this.pos.env.services.notification.add(
                 _t(
                     "The payment disposal could not be printed. Print it from the refund order before the customer leaves."
+                ),
+                {type: "warning"}
+            );
+        }
+    },
+
+    /**
+     * The goods taken back go into the stock on a reception (NIR) the shop
+     * files with the credit note: printed right behind the payment disposal.
+     */
+    async l10nRoPrintReturnReception() {
+        if (!this.order.l10nRoIsRefund) {
+            return;
+        }
+        try {
+            const action = await this.pos.data.call(
+                "pos.order",
+                "l10n_ro_get_return_reception_report",
+                [this.order.id]
+            );
+            if (action) {
+                await this.pos.action.doAction(action);
+            }
+        } catch {
+            this.pos.env.services.notification.add(
+                _t(
+                    "The return reception could not be printed. Print it from the refund order."
                 ),
                 {type: "warning"}
             );

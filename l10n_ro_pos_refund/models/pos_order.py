@@ -211,6 +211,29 @@ class PosOrder(models.Model):
             return False
         return self._l10n_ro_payment_disposal_report_action()
 
+    def _l10n_ro_return_receptions(self):
+        """The transfers that put the refunded goods back on the shelf."""
+        self.ensure_one()
+        return self.picking_ids.filtered(
+            lambda picking: picking.state == "done"
+            and picking.location_dest_id.usage == "internal"
+        )
+
+    def l10n_ro_get_return_reception_report(self):
+        """Report action for the return reception (NIR), or False.
+
+        Called from the Point of Sale right after the payment disposal: the
+        goods taken back are received into the stock on a reception the
+        shop files with the credit note.
+        """
+        self.ensure_one()
+        receptions = self._l10n_ro_return_receptions()
+        if not self._l10n_ro_is_refund_order() or not receptions:
+            return False
+        return self.env.ref("stock.action_report_delivery").report_action(
+            receptions, config=False
+        )
+
     def action_l10n_ro_print_payment_disposal(self):
         self.ensure_one()
         if not self.l10n_ro_payment_disposal_id:
