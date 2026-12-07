@@ -183,6 +183,11 @@ class StockMoveLine(models.Model):
         move_qty = self._get_move_line_quantity()
         stock_move = self.move_id
         currency = self.company_id.currency_id
+        # The value reads the valuation layers and the landed-cost
+        # adjustments, which only inventory managers may read; whoever
+        # prints the valued note (a cashier, a shop manager) needs the
+        # figures, not the access.
+        stock_move = stock_move.sudo()
         sm_value = stock_move._get_value_data(add_extra_value=False)
         sm_value_with_extra = stock_move._get_value_data(add_extra_value=True)
         if not sm_value.get("quantity"):
