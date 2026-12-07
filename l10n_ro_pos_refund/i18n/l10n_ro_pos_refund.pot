@@ -56,6 +56,7 @@ msgstr ""
 
 #. module: l10n_ro_pos_refund
 #: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_pos_order__display_name
+#: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_pos_order_line__display_name
 #: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_pos_payment__display_name
 #: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_pos_session__display_name
 #: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_res_company__display_name
@@ -64,6 +65,7 @@ msgstr ""
 
 #. module: l10n_ro_pos_refund
 #: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_pos_order__id
+#: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_pos_order_line__id
 #: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_pos_payment__id
 #: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_pos_session__id
 #: model:ir.model.fields,field_description:l10n_ro_pos_refund.field_res_company__id
@@ -73,6 +75,11 @@ msgstr ""
 #. module: l10n_ro_pos_refund
 #: model_terms:ir.ui.view,arch_db:l10n_ro_pos_refund.view_pos_pos_form_l10n_ro_refund
 msgid "Payment Disposal"
+msgstr ""
+
+#. module: l10n_ro_pos_refund
+#: model:ir.model,name:l10n_ro_pos_refund.model_pos_order_line
+msgid "Point of Sale Order Lines"
 msgstr ""
 
 #. module: l10n_ro_pos_refund
