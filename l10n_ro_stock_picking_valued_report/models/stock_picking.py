@@ -83,8 +83,12 @@ class StockPicking(models.Model):
             landed_cost._fields["l10n_ro_cost_type"]._description_selection(self.env)
         )
         totals = {}
-        adjustments = self.env["stock.valuation.adjustment.lines"].search(
-            [("move_id", "in", self.move_ids.ids)]
+        # Read as superuser: printing the note does not require the right to
+        # manage landed costs.
+        adjustments = (
+            self.env["stock.valuation.adjustment.lines"]
+            .sudo()
+            .search([("move_id", "in", self.move_ids.ids)])
         )
         for adj in adjustments:
             ctype = adj.cost_id.l10n_ro_cost_type or "normal"

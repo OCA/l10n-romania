@@ -5,7 +5,7 @@
 
 import logging
 
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 from .common import TestStockPickingValued
 
@@ -172,3 +172,24 @@ class TestNirReport(TestStockPickingValued):
         """A reception from a supplier is a NIR whatever the operation type."""
         picking = self._move_in(self.supplier_location, self.warehouse.int_type_id)
         self.assertTrue(picking.l10n_ro_is_nir)
+
+    def test_nir_printed_by_stock_user(self):
+        """A stock user who does not manage inventory (a cashier, a shop
+        manager) prints the valued NIR: the values and landed costs are
+        read for the report only."""
+        picking = self._receive(10, 2.0)
+        user = new_test_user(
+            self.env,
+            login="ro_nir_printer",
+            groups="stock.group_stock_user",
+            company_id=self.env.company.id,
+        )
+        self.assertFalse(user.has_group("stock.group_stock_manager"))
+        picking.invalidate_recordset()
+        picking.move_line_ids.invalidate_recordset()
+        html, _type = (
+            self.env["ir.actions.report"]
+            .with_user(user)
+            ._render_qweb_html("stock.report_deliveryslip", picking.ids)
+        )
+        self.assertIn(picking.name.encode(), html)
