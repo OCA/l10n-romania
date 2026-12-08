@@ -144,6 +144,13 @@ msgid ""
 msgstr ""
 
 #. module: l10n_ro_pos_refund
+#. odoo-javascript
+#: code:addons/l10n_ro_pos_refund/static/src/js/order_payment_validation.esm.js:0
+msgid ""
+"The return reception could not be printed. Print it from the refund order."
+msgstr ""
+
+#. module: l10n_ro_pos_refund
 #. odoo-python
 #: code:addons/l10n_ro_pos_refund/models/pos_order.py:0
 msgid "There is no payment disposal for %(order)s."
