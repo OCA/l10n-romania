@@ -1,7 +1,7 @@
 # Copyright (C) 2022 NextERP Romania
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import groupby
 
@@ -13,6 +13,35 @@ class PurchaseOrder(models.Model):
     l10n_ro_reception_in_progress = fields.Boolean(
         string="Romania - Reception in progress"
     )
+
+    l10n_ro_can_create_reception_in_progress_invoice = fields.Boolean(
+        compute="_compute_l10n_ro_can_create_reception_in_progress_invoice",
+        string="Romania - Can create Reception in Progress bill",
+    )
+
+    @api.depends(
+        "state",
+        "order_line.product_qty",
+        "order_line.qty_received",
+        "order_line.qty_invoiced",
+        "order_line.display_type",
+    )
+    def _compute_l10n_ro_can_create_reception_in_progress_invoice(self):
+        for order in self:
+            lines = order.order_line.filtered(
+                lambda line: not line.display_type and line.product_id
+            )
+            order.l10n_ro_can_create_reception_in_progress_invoice = (
+                order.state == "purchase"
+                and any(
+                    line.product_uom_id.compare(line.qty_received, line.product_qty) < 0
+                    for line in lines
+                )
+                and any(
+                    line._l10n_ro_reception_in_progress_qty_to_invoice() > 0
+                    for line in lines
+                )
+            )
 
     def action_create_reception_in_progress_invoice(self):
         """Create the reception in progress invoice associated to the PO."""
@@ -38,6 +67,13 @@ class PurchaseOrder(models.Model):
                 if line.display_type in ("line_section", "line_subsection"):
                     pending_section = line
                     continue
+                if line.display_type:
+                    continue
+                # Bill only what was not billed yet (posted or draft bills,
+                # minus refunds), so several partial bills can be issued.
+                qty_to_invoice = line._l10n_ro_reception_in_progress_qty_to_invoice()
+                if qty_to_invoice <= 0:
+                    continue
                 if pending_section:
                     line_vals = pending_section._prepare_account_move_line()
                     line_vals.update({"sequence": sequence})
@@ -45,18 +81,21 @@ class PurchaseOrder(models.Model):
                     sequence += 1
                     pending_section = None
                 line_vals = line._prepare_account_move_line()
-                line_vals.update({"quantity": line.product_qty})
+                line_vals.update({"quantity": qty_to_invoice})
                 line_vals.update({"sequence": sequence})
                 invoice_vals["invoice_line_ids"].append((0, 0, line_vals))
                 sequence += 1
-            invoice_vals_list.append(invoice_vals)
+            if any(
+                cmd[2].get("display_type") not in ("line_section", "line_subsection")
+                for cmd in invoice_vals["invoice_line_ids"]
+            ):
+                invoice_vals_list.append(invoice_vals)
 
         if not invoice_vals_list:
             raise UserError(
                 self.env._(
-                    "There is no invoiceable line. If a product has a control"
-                    " policy based on received quantity, please make sure that"
-                    " a quantity has been received."
+                    "There is nothing left to bill as Reception in Progress: all"
+                    " the ordered quantities are already billed."
                 )
             )
 
@@ -106,3 +145,13 @@ class PurchaseOrder(models.Model):
                 l10n_ro_reception_in_progress=True, valued_type="reception_in_progress"
             )
         return super().action_create_invoice(attachment_ids=attachment_ids)
+
+
+class PurchaseOrderLine(models.Model):
+    _inherit = "purchase.order.line"
+
+    def _l10n_ro_reception_in_progress_qty_to_invoice(self):
+        """Ordered quantity not billed yet, rounded in the line UoM."""
+        self.ensure_one()
+        qty = self.product_uom_id.round(self.product_qty - self.qty_invoiced)
+        return qty if qty > 0 else 0.0
