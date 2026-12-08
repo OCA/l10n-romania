@@ -7,6 +7,10 @@
         <field name="arch" type="xml">
             <button name="action_acknowledge" position="after">
                 <field name="is_l10n_ro_record" invisible="1" />
+                <field
+                    name="l10n_ro_can_create_reception_in_progress_invoice"
+                    invisible="1"
+                />
                 <button
                     name="action_create_reception_in_progress_invoice"
                     string="Reception in Progress"
@@ -14,7 +18,7 @@
                     type="object"
                     class="oe_highlight"
                     context="{'create_bill':True}"
-                    invisible="not is_l10n_ro_record or state != 'purchase' or invoice_status != 'no'"
+                    invisible="not is_l10n_ro_record or not l10n_ro_can_create_reception_in_progress_invoice"
                 />
             </button>
         </field>
