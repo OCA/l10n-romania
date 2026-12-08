@@ -66,8 +66,20 @@ class AccountMoveLine(models.Model):
             res["value_diff"] = notice_price_diff
             return res
 
+        # ``stock.move.value`` includes the landed costs of the receipt
+        # (transport, customs...). They are not part of the purchase price,
+        # so only the price difference landed costs - previous corrections
+        # of this very comparison - stay in the stock value compared with
+        # the bills; a transport of 100 would otherwise read as a -100
+        # price difference.
+        landed_costs = stock_moves.sudo()._get_landed_cost()
         stock_value = stock_qty = 0.0
         for stock_move in stock_moves:
+            other_costs = sum(
+                adjustment.additional_landed_cost
+                for adjustment in landed_costs.get(stock_move, [])
+                if adjustment.cost_id.l10n_ro_cost_type != "price_diff"
+            )
             # ``move.quantity`` is in the move's own UoM while the invoiced
             # quantity below is converted to the product UoM: compare both in
             # the product UoM, otherwise a receipt encoded in a secondary unit
@@ -77,10 +89,10 @@ class AccountMoveLine(models.Model):
                 stock_move.quantity, stock_move.product_id.uom_id, round=False
             )
             if stock_move._is_incoming():
-                stock_value += stock_move.value
+                stock_value += stock_move.value - other_costs
                 stock_qty += move_qty
             else:
-                stock_value -= stock_move.value
+                stock_value -= stock_move.value - other_costs
                 stock_qty -= move_qty
         res["stock_move_id"] = stock_moves.sorted("id", reverse=True)[:1].id
         precision = line.product_uom_id.rounding or line.product_id.uom_id.rounding
