@@ -53,7 +53,7 @@ class TestBelowCostProposal(TestRetailCommon):
 
     def test_reception_below_cost_drafts_a_price_change(self):
         """A reception whose shelf price is under the cost asks for a price
-        change at the minimum shelf price; once the area manager posts it
+        change at the minimum shelf price; once it is approved (posted)
         the reception goes through with a non negative markup."""
         proposals = self._refused_reception()
         self.assertEqual(len(proposals), 1)

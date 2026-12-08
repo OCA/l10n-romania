@@ -15,9 +15,9 @@ class StockMove(models.Model):
         The reception is still refused - it would book a negative markup on
         378 - but instead of leaving the user to find the price to fix, a
         price change document is drafted with the minimum shelf price as the
-        proposed price. The area manager approves it by posting it, which
-        puts the new price on the shelf the retail way (PV, 371/378/4428),
-        and the reception then goes through.
+        proposed price. Once it is approved (posted), the new price goes on
+        the shelf the retail way (PV, 371/378/4428) and the reception then
+        goes through.
         """
         self.ensure_one()
         if (
@@ -48,8 +48,8 @@ class StockMove(models.Model):
                         "Shelf price (PVA, VAT included): %(price).2f\n"
                         "Proposed shelf price: %(minimum).2f\n\n"
                         "Price change %(document)s was drafted with the "
-                        "proposed price. Once the area manager approves it "
-                        "(Post), validate this reception again.",
+                        "proposed price. Once it is approved (Post), validate "
+                        "this reception again.",
                         product=self.product_id.display_name,
                         warehouse=warehouse.display_name,
                         cost=cost_unit,
