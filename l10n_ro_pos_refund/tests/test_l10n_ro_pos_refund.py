@@ -262,6 +262,18 @@ class TestL10nRoPosRefund(CommonPosTest):
             refund.l10n_ro_payment_disposal_id.ids,
         )
 
+    def test_the_return_reception_is_offered_to_the_pos(self):
+        refund = self._refund(self._sale(self.customer))
+        receptions = refund._l10n_ro_return_receptions()
+        self.assertTrue(receptions)
+        action = refund.l10n_ro_get_return_reception_report()
+        self.assertEqual(action["type"], "ir.actions.report")
+        self.assertEqual(action["context"]["active_ids"], receptions.ids)
+
+    def test_a_sale_offers_no_return_reception(self):
+        sale = self._sale(self.customer)
+        self.assertFalse(sale.l10n_ro_get_return_reception_report())
+
     def test_a_refund_without_a_disposal_offers_no_report(self):
         refund = self._refund(
             self._sale(self.customer), payment_method=self.bank_payment_method

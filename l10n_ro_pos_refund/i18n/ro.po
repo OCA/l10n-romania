@@ -1,0 +1,23 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ro_pos_refund
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: l10n_ro_pos_refund
+#. odoo-javascript
+#: code:addons/l10n_ro_pos_refund/static/src/js/order_payment_validation.esm.js:0
+msgid ""
+"The return reception could not be printed. Print it from the refund order."
+msgstr ""
+"NIR-ul de retur nu a putut fi tipărit. Tipăriți-l din comanda de retur."
