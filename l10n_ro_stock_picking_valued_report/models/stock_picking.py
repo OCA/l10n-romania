@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
+from odoo.tools.misc import formatLang
 
 # Romanian move types of goods received into stock from a third party.
 NIR_MOVE_TYPES = (
@@ -312,3 +313,9 @@ class StockPicking(models.Model):
                 pick.l10n_ro_amount_untaxed += line.l10n_ro_price_subtotal
                 pick.l10n_ro_amount_tax += line.l10n_ro_price_tax
                 pick.l10n_ro_amount_total += line.l10n_ro_price_total
+
+    def _l10n_ro_report_number(self, value, digits=2):
+        """Format an amount or a quantity for the printed NIR / aviz in the
+        report language (1.016,67 in Romanian), not with a fixed English
+        pattern."""
+        return formatLang(self.env, value or 0.0, digits=digits)

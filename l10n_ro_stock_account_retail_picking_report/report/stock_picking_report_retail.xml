@@ -58,7 +58,7 @@
 
         <!-- Totals, appended after the base total row's "Total" cell. -->
         <xpath
-            expr="//table[@name='l10n_ro_nir_table']/tfoot/tr[@name='nir_total_row']"
+            expr="//table[@name='l10n_ro_nir_table']//tr[@name='nir_total_row']"
             position="inside"
         >
             <t t-if="o.l10n_ro_retail_incoming">
