@@ -72,7 +72,7 @@
                 <tbody>
                     <tr>
                         <td>
-                            <span>Name: <t t-esc="user.name"/></span>
+                            <span>Name: <t t-esc="object.l10n_ro_stock_responsible_id.name"/></span>
                         </td>
                         <td>
                             <div><span>Delegate: <t t-esc="object.l10n_ro_delegate_id.name if object.l10n_ro_delegate_id else '.'*100"/></span><br/></div>
@@ -103,9 +103,7 @@
             <t t-esc="object.partner_id.name"/>,
             delegate: <t t-esc="object.l10n_ro_delegate_id.name if object.l10n_ro_delegate_id else '.'*60"/>,
             car no.: <t t-esc="object.l10n_ro_mean_transp or '.'*32"/>,
-            based on the accompanying documents: <t t-esc="object.purchase_id.partner_ref+'; ' if object.purchase_id.partner_ref else  ''"/>
-                                                 <t t-esc="object.purchase_id.invoice_ids[0].name if object.purchase_id.invoice_ids else  ''"/>
-                                                 <t t-esc="'' if  object.purchase_id.invoice_ids or  object.purchase_id.partner_ref else  '.'*60"/>, noting:
+            based on the accompanying documents: <t t-esc="object.l10n_ro_accompanying_documents or '.'*60"/>, noting:
                                     </span>]]>
         </field>
     </record>
@@ -142,7 +140,7 @@
                             </p>
                         </td>
                         <td>
-                            <span><t t-esc="user.name"/></span>
+                            <span><t t-esc="object.l10n_ro_stock_responsible_id.name"/></span>
                         </td>
                         <td>
                             <p>
@@ -217,7 +215,7 @@
                 <tbody>
                     <tr>
                         <td>
-                            <span>Name: <t t-esc="user.name"/></span>
+                            <span>Name: <t t-esc="object.l10n_ro_stock_responsible_id.name"/></span>
                         </td>
                         <td>
                         </td>
@@ -253,7 +251,7 @@
                 <tbody>
                     <tr>
                         <td>
-                            <span>Name: <t t-esc="user.name"/></span>
+                            <span>Name: <t t-esc="object.l10n_ro_stock_responsible_id.name"/></span>
                         </td>
                         <td>
                         </td>

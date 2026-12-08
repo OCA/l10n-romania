@@ -12,6 +12,10 @@
                     context="{'simple_form':True, 'parent_partner_id':partner_id } "
                 />
                 <field name="l10n_ro_mean_transp" />
+                <field
+                    name="l10n_ro_validated_by_id"
+                    invisible="not l10n_ro_validated_by_id"
+                />
             </field>
         </field>
     </record>

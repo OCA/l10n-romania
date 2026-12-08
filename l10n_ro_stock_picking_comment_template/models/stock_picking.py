@@ -14,6 +14,65 @@ class StockPicking(models.Model):
 
     l10n_ro_delegate_id = fields.Many2one("res.partner", string="Delegate")
     l10n_ro_mean_transp = fields.Char(string="Mean transport")
+    l10n_ro_validated_by_id = fields.Many2one(
+        "res.users",
+        string="Validated by",
+        copy=False,
+        readonly=True,
+        help="User who validated the transfer. Printed as the stock "
+        "responsible on the Romanian documents (NIR, aviz, consume voucher), "
+        "whoever prints them.",
+    )
+    l10n_ro_stock_responsible_id = fields.Many2one(
+        "res.users",
+        string="Stock responsible",
+        compute="_compute_l10n_ro_stock_responsible_id",
+    )
+    l10n_ro_accompanying_documents = fields.Char(
+        string="Accompanying documents",
+        compute="_compute_l10n_ro_accompanying_documents",
+    )
+
+    @api.depends("l10n_ro_validated_by_id", "write_uid")
+    def _compute_l10n_ro_stock_responsible_id(self):
+        """The user who validated the transfer, or - for transfers validated
+        before the field existed or not validated yet - the last one who
+        wrote on it. Never the user printing the document."""
+        for picking in self:
+            picking.l10n_ro_stock_responsible_id = (
+                picking.l10n_ro_validated_by_id or picking.write_uid
+            )
+
+    def _l10n_ro_get_accompanying_documents(self):
+        """Numbers of the papers the goods came with, printed on the NIR:
+        the vendor reference and bill of the purchase order and, when the
+        reception has them (e.g. typed at the till), the delivery note and
+        vendor invoice numbers kept on the transfer."""
+        self.ensure_one()
+        docs = []
+        purchase = self.purchase_id if "purchase_id" in self._fields else False
+        if purchase:
+            if purchase.partner_ref:
+                docs.append(purchase.partner_ref)
+            if purchase.invoice_ids:
+                docs.append(purchase.invoice_ids[0].name)
+        for fname in ("pos_notice_number", "pos_invoice_number"):
+            if fname in self._fields and self[fname]:
+                docs.append(self[fname])
+        return list(dict.fromkeys(doc for doc in docs if doc))
+
+    def _compute_l10n_ro_accompanying_documents(self):
+        for picking in self:
+            picking.l10n_ro_accompanying_documents = "; ".join(
+                picking._l10n_ro_get_accompanying_documents()
+            )
+
+    def _action_done(self):
+        res = super()._action_done()
+        self.filtered(lambda p: p.state == "done").write(
+            {"l10n_ro_validated_by_id": self.env.uid}
+        )
+        return res
 
     @api.onchange("l10n_ro_delegate_id")
     def on_change_delegate_id(self):
