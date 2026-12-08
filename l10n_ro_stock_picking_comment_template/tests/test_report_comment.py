@@ -82,3 +82,67 @@ class TestReportComment(TestROStockCommon):
                     self.assertIn("page-break-inside: avoid;", rendered)
                     self.assertNotIn("<br/><br/><br/>", rendered)
                     self.assertNotIn("<br><br><br>", rendered)
+
+    def test_reception_signed_by_validator(self):
+        """The NIR shows as stock responsible the user who validated the
+        reception, not the one printing it, and lists the accompanying
+        documents of the purchase."""
+        validator = new_test_user(
+            self.env,
+            login="ro_stock_validator",
+            name="Validator Depozit",
+            groups="stock.group_stock_user",
+            company_id=self.env.company.id,
+        )
+        printer = new_test_user(
+            self.env,
+            login="ro_stock_printer2",
+            name="Printer Office",
+            groups="stock.group_stock_user",
+            company_id=self.env.company.id,
+        )
+        purchase = self.env["purchase.order"].create(
+            {
+                "partner_id": self.supplier_1.id,
+                "partner_ref": "AVZ-123",
+                "order_line": [
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": self.product_fifo.id,
+                            "product_qty": 2,
+                            "price_unit": 10,
+                        },
+                    )
+                ],
+            }
+        )
+        purchase.button_confirm()
+        picking = purchase.picking_ids
+        self.assertFalse(picking.l10n_ro_validated_by_id)
+        picking.move_ids._set_quantity_done(2)
+        picking.move_ids.picked = True
+        picking.with_user(validator).sudo().button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(picking.l10n_ro_validated_by_id, validator)
+        # Someone else edits the transfer afterwards: still the validator.
+        picking.with_user(printer).sudo().l10n_ro_mean_transp = "B-01-XYZ"
+        self.assertEqual(picking.l10n_ro_stock_responsible_id, validator)
+        self.assertIn("AVZ-123", picking.l10n_ro_accompanying_documents)
+
+        after = self.env.ref(
+            "l10n_ro_stock_picking_comment_template.l10n_ro_picking_in_down"
+        )
+        before = self.env.ref(
+            "l10n_ro_stock_picking_comment_template.l10n_ro_picking_in_up"
+        )
+        rendered = str(
+            picking.with_user(printer).sudo().render_comment(after, engine="qweb")
+        )
+        self.assertIn("Validator Depozit", rendered)
+        self.assertNotIn("Printer Office", rendered)
+        rendered = str(
+            picking.with_user(printer).sudo().render_comment(before, engine="qweb")
+        )
+        self.assertIn("AVZ-123", rendered)
