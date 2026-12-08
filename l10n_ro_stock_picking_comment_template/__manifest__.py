@@ -23,7 +23,7 @@
         "demo/stock_picking_delegate_demo.xml",
     ],
     "license": "AGPL-3",
-    "version": "19.0.1.6.0",
+    "version": "19.0.1.6.1",
     "author": "NextERP Romania,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-romania",
     "installable": True,

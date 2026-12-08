@@ -61,10 +61,7 @@
         <field
             name="text"
         ><![CDATA[
-            <p>
-                <br/>
-            </p>
-            <table class="table table-bordered mb32" style="table-layout:auto"
+            <table class="table table-bordered mb32" style="table-layout:auto; page-break-inside: avoid;">
                 <thead>
                     <tr>
                         <th width="40%">Elaborate</th>
@@ -123,10 +120,7 @@
         <field
             name="text"
         ><![CDATA[
-            <p>
-                <br/>
-            </p>
-            <table class="table table-sm o_main_table table-bordered">
+            <table class="table table-sm o_main_table table-bordered" style="page-break-inside: avoid;">
                 <thead>
                     <tr>
                         <th width="35%">Members of the reception commission</th>
@@ -139,12 +133,12 @@
                     <tr>
                         <td>
                             <p>
-                                <br/><br/><br/>
+                                <br/><br/>
                             </p>
                         </td>
                         <td>
                             <p>
-                                <br/><br/><br/>
+                                <br/><br/>
                             </p>
                         </td>
                         <td>
@@ -152,7 +146,7 @@
                         </td>
                         <td>
                             <p>
-                                <br/><br/><br/>
+                                <br/><br/>
                             </p>
                         </td>
                     </tr>
@@ -212,10 +206,7 @@
         <field
             name="text"
         ><![CDATA[
-            <p>
-                <br/>
-            </p>
-            <table class="table table-bordered mb32" style="table-layout:auto"
+            <table class="table table-bordered mb32" style="table-layout:auto; page-break-inside: avoid;">
                 <thead>
                     <tr>
                         <th width="40%">Elaborate</th>
@@ -251,10 +242,7 @@
         <field
             name="text"
         ><![CDATA[
-            <p>
-                <br/>
-            </p>
-            <table class="table table-bordered mb32" style="table-layout:auto"
+            <table class="table table-bordered mb32" style="table-layout:auto; page-break-inside: avoid;">
                 <thead>
                     <tr>
                         <th width="40%">Elaborate</th>
