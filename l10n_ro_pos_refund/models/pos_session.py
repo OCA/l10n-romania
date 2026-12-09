@@ -82,3 +82,15 @@ class PosSession(models.Model):
             del amounts_by_key[key]
         else:
             amounts_by_key[key] = amounts
+
+    def _prepare_account_bank_statement_line_vals(
+        self, session, sign, amount, reason, partner_id, extras
+    ):
+        # A cash in / cash out of a Romanian till is a payment collection or
+        # disposal slip: number it from the cash journal's in/out sequence.
+        vals = super()._prepare_account_bank_statement_line_vals(
+            session, sign, amount, reason, partner_id, extras
+        )
+        if session.config_id.is_l10n_ro_record:
+            vals["is_l10n_ro_payment_disposal"] = True
+        return vals

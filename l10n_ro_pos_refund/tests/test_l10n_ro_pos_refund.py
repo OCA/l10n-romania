@@ -330,3 +330,12 @@ class TestL10nRoPosRefund(CommonPosTest):
         self.assertEqual(session.state, "closed")
         self.assertTrue(session.move_id)
         self.assertEqual(session.move_id.state, "posted")
+
+    def test_cash_in_out_is_a_payment_disposal(self):
+        session = self._session()
+        extras = {"translatedType": "out"}
+        session.try_cash_in_out("out", 5.0, "advance", False, extras)
+        session.try_cash_in_out("in", 3.0, "return", False, extras)
+        lines = session.statement_line_ids
+        self.assertEqual(len(lines), 2)
+        self.assertTrue(all(lines.mapped("is_l10n_ro_payment_disposal")))
