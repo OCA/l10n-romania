@@ -122,6 +122,37 @@ class TestNirReport(TestStockPickingValued):
         self.assertIn("th_nir_charges", html)
         self.assertIn("TOTAL NIR", html)
 
+    def _render_slip(self, picking):
+        report = self.env["ir.actions.report"]._render_qweb_html(
+            "stock.report_deliveryslip", picking.ids
+        )
+        return report[0].decode() if isinstance(report[0], bytes) else report[0]
+
+    def test_nir_total_row_and_ro_number_format(self):
+        """TOTAL NIR is the last body row (a tfoot is repeated on every PDF
+        page), carries no quantity total and amounts follow the Romanian
+        number format."""
+        picking = self._receive(1000, 1.01667)
+        html = self._render_slip(picking)
+        table = html[html.index('name="l10n_ro_nir_table"') :]
+        table = table[: table.index("</table>")]
+        self.assertNotIn("<tfoot", table)
+        self.assertIn("TOTAL NIR", table[table.index("<tbody") :])
+        qty_cell = table[table.index('name="tf_nir_qty"') :]
+        self.assertTrue(qty_cell.split(">", 1)[1].lstrip().startswith("</td>"))
+        self.assertIn("1.016,67", table)
+        self.assertNotIn("1,016.67", table)
+
+    def test_slip_date_done_without_time(self):
+        """A shipping date copied from an accounting date (midnight UTC)
+        prints as a date, not as 30.11.2026 02:00."""
+        self.env.user.tz = "Europe/Bucharest"
+        picking = self._receive(10, 1.0)
+        picking.date_done = "2026-11-30 00:00:00"
+        html = self._render_slip(picking)
+        self.assertIn("30.11.2026", html)
+        self.assertNotIn("02:00", html)
+
     def test_nir_forces_romanian(self):
         picking = self._receive(10, 1.0)
         Report = self.env["ir.actions.report"]
