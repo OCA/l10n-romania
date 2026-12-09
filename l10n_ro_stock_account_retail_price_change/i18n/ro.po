@@ -862,3 +862,34 @@ msgstr ""
 
 #~ msgid "UoM"
 #~ msgstr "UM"
+
+#. module: l10n_ro_stock_account_retail_price_change
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_retail_price_change/models/stock_move.py:0
+msgid ""
+"%(product)s: shelf price below cost on reception %(picking)s, proposed "
+"%(price).2f."
+msgstr ""
+"%(product)s: preț de raft sub cost la recepția %(picking)s, propus "
+"%(price).2f."
+
+#. module: l10n_ro_stock_account_retail_price_change
+#. odoo-python
+#: code:addons/l10n_ro_stock_account_retail_price_change/models/stock_move.py:0
+msgid ""
+"The retail price of %(product)s in %(warehouse)s is below cost.\n"
+"Cost per unit: %(cost).2f\n"
+"Shelf price (PVA, VAT included): %(price).2f\n"
+"Proposed shelf price: %(minimum).2f\n"
+"\n"
+"Price change %(document)s was drafted with the proposed price. Once it is "
+"approved (Post), validate this reception again."
+msgstr ""
+"Prețul cu amănuntul al produsului %(product)s în %(warehouse)s este sub "
+"cost.\n"
+"Cost unitar: %(cost).2f\n"
+"Preț de raft (PVA, cu TVA): %(price).2f\n"
+"Preț de raft propus: %(minimum).2f\n"
+"\n"
+"S-a creat schimbarea de preț %(document)s cu prețul propus. După ce "
+"e aprobată (Postează), validați din nou recepția."
