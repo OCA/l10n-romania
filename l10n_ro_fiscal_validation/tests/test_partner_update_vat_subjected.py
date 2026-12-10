@@ -93,3 +93,27 @@ class TestUpdatePartner(TestPartnerUpdateVatSubjectedBase):
         self.assertIn(cui, asked, "the partner must be part of what is asked of ANAF")
         self.assertEqual(partner.name, "PARTENER VERIFICAT ANAF SRL")
         self.assertTrue(partner.l10n_ro_vat_subjected)
+
+    def test_vat_subjected_cron_http_error(self):
+        """A non-200 ANAF answer must not write partners."""
+        partner = self.partners[0]
+        old_name = partner.name
+        partner.l10n_ro_vat_subjected = False
+
+        class FakeResponse:
+            status_code = 404
+            text = "Not Found"
+            content = b"Not Found"
+
+        def post(url, **kwargs):
+            return FakeResponse()
+
+        with (
+            mute_logger("odoo.addons.l10n_ro_fiscal_validation.models.res_partner"),
+            patch.object(requests, "post", post),
+            patch.object(requests.Session, "post", post),
+        ):
+            self.partner_model._update_l10n_ro_vat_subjected_all()
+
+        self.assertEqual(partner.name, old_name)
+        self.assertFalse(partner.l10n_ro_vat_subjected)

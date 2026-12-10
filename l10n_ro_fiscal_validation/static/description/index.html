@@ -428,26 +428,26 @@ sensible defaults are used when they are not set.</p>
 </thead>
 <tbody valign="top">
 <tr><td><tt class="docutils literal">l10n_ro_fiscal_validation.anaf_bulk_url</tt></td>
-<td><tt class="docutils literal"><span class="pre">https://webservicesp.anaf.ro/AsynchWebService/api/v/ws/tva</span></tt></td>
-<td>Endpoint that receives the asynchronous bulk
-VAT-status request. Override only if ANAF
-publishes a new URL or you want to route the
-call through a proxy.</td>
+<td><tt class="docutils literal"><span class="pre">https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva</span></tt></td>
+<td>Endpoint that receives the bulk VAT-status
+request. Override only if ANAF publishes a new
+URL or you want to route the call through a
+proxy.</td>
 </tr>
 <tr><td><tt class="docutils literal">l10n_ro_fiscal_validation.anaf_corr</tt></td>
 <td><tt class="docutils literal"><span class="pre">https://webservicesp.anaf.ro/AsynchWebService/api/v8/ws/tva?id=%s</span></tt></td>
-<td>Endpoint polled for the result of the bulk
-request. Must contain a single <tt class="docutils literal">%s</tt>
-placeholder — the <tt class="docutils literal">correlationId</tt> returned
-by the bulk call is interpolated into it.</td>
+<td>Endpoint polled when the bulk call returns a
+<tt class="docutils literal">correlationId</tt>. Unused with the default v9
+URL, which answers in the POST response. Must
+contain a single <tt class="docutils literal">%s</tt> placeholder.</td>
 </tr>
 <tr><td><tt class="docutils literal">l10n_ro_fiscal_validation.anaf_bulk_number</tt></td>
-<td><tt class="docutils literal">499</tt></td>
+<td><tt class="docutils literal">100</tt></td>
 <td>Maximum number of VAT numbers sent per ANAF
 call. Partners are split into chunks of this
-size before each request. ANAF currently caps
-a bulk request at 500 entries, so do not raise
-this above <tt class="docutils literal">499</tt>.</td>
+size before each request. PlatitorTvaRest v9
+caps a request at 100 entries, so do not raise
+this above <tt class="docutils literal">100</tt>.</td>
 </tr>
 <tr><td><tt class="docutils literal">l10n_ro_partner_create_by_vat.anaf_api_key</tt></td>
 <td><em>(empty)</em></td>
@@ -471,7 +471,7 @@ header name (e.g. <tt class="docutils literal">Authorization</tt>).</td>
 or via a data file / shell, e.g.:</p>
 <pre class="code python literal-block">
 <span class="bp">self</span><span class="o">.</span><span class="n">env</span><span class="p">[</span><span class="s2">&quot;ir.config_parameter&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sudo</span><span class="p">()</span><span class="o">.</span><span class="n">set_param</span><span class="p">(</span><span class="w">
-</span>    <span class="s2">&quot;l10n_ro_fiscal_validation.anaf_bulk_number&quot;</span><span class="p">,</span> <span class="s2">&quot;200&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;l10n_ro_fiscal_validation.anaf_bulk_number&quot;</span><span class="p">,</span> <span class="s2">&quot;50&quot;</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span>
 </pre>
 </div>
