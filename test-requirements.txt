@@ -1,0 +1,3 @@
+odoo-addon-account_statement_import_file @ git+https://github.com/OCA/bank-statement-import@refs/pull/1031/head#subdirectory=account_statement_import_file
+odoo-addon-account_statement_import_base @ git+https://github.com/OCA/bank-statement-import@refs/pull/1030/head#subdirectory=account_statement_import_base
+odoo-addon-l10n_ro_account_bank_statement_import_mt940_base @ git+https://github.com/OCA/l10n-romania@refs/pull/1787/head#subdirectory=l10n_ro_account_bank_statement_import_mt940_base
