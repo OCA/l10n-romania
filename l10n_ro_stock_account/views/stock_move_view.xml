@@ -28,4 +28,20 @@
             </xpath>
         </field>
     </record>
+
+    <record id="stock_move_view_list_inherit" model="ir.ui.view">
+        <field name="name">stock.move.view.list.inherit.l10n.ro.stock_account</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock_account.stock_move_view_list" />
+        <field name="arch" type="xml">
+            <field name="remaining_qty" position="attributes">
+                <attribute name="optional" />
+                <attribute name="sum">Total Remaining Qty</attribute>
+            </field>
+            <field name="remaining_value" position="attributes">
+                <attribute name="optional" />
+                <attribute name="sum">Total Remaining Value</attribute>
+            </field>
+        </field>
+    </record>
 </odoo>
