@@ -7,6 +7,7 @@ import logging
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
+from odoo.fields import Domain
 from odoo.tools.sql import column_exists, create_column
 
 _logger = logging.getLogger(__name__)
@@ -72,6 +73,49 @@ class StockMove(models.Model):
         store=True,
         string="Romania - Transfer Valuation Account",
     )
+
+    # Non-stored computed fields that are still summed in grouped list views:
+    # SQL cannot aggregate them, so the group totals are computed in Python.
+    _l10n_ro_python_aggregated_fields = ("remaining_qty", "remaining_value")
+
+    @api.model
+    def fields_get(self, allfields=None, attributes=None):
+        res = super().fields_get(allfields, attributes)
+        if attributes is None or "aggregator" in attributes:
+            for fname in self._l10n_ro_python_aggregated_fields:
+                if fname in res:
+                    res[fname]["aggregator"] = "sum"
+        return res
+
+    @api.model
+    def formatted_read_group(
+        self,
+        domain,
+        groupby=(),
+        aggregates=(),
+        having=(),
+        offset=0,
+        limit=None,
+        order=None,
+    ):
+        python_aggs = [
+            agg
+            for agg in aggregates
+            if agg.split(":")[0] in self._l10n_ro_python_aggregated_fields
+        ]
+        if not python_aggs:
+            return super().formatted_read_group(
+                domain, groupby, aggregates, having, offset, limit, order
+            )
+        sql_aggs = [agg for agg in aggregates if agg not in python_aggs]
+        groups = super().formatted_read_group(
+            domain, groupby, sql_aggs, having, offset, limit, order
+        )
+        for group in groups:
+            moves = self.search(Domain.AND([domain or [], group["__extra_domain"]]))
+            for agg in python_aggs:
+                group[agg] = sum(moves.mapped(agg.split(":")[0]))
+        return groups
 
     @api.depends("product_id", "account_move_id")
     def _compute_account(self):
