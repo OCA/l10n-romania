@@ -528,7 +528,9 @@ class StorageSheet(models.TransientModel):
             ( %(all_products)s OR sm.product_id in %(product)s ) AND
             sm.date >= %(datetime_from)s AND sm.date <= %(datetime_to)s AND
             sm.location_dest_id in %(locations)s AND
-            sm.account_in IS NOT NULL
+            sm.account_in IS NOT NULL AND
+            NOT (sm.location_id in %(locations)s AND
+                 sm.account_in IS NOT DISTINCT FROM sm.account_out)
 
         GROUP BY sm.product_id, sm.date, sm.reference,
                 sp.partner_id, sm.account_in,
@@ -581,7 +583,9 @@ class StorageSheet(models.TransientModel):
             ( %(all_products)s OR sm.product_id in %(product)s ) AND
             sm.date >= %(datetime_from)s AND sm.date <= %(datetime_to)s AND
             sm.location_id in %(locations)s AND
-            sm.account_out IS NOT NULL
+            sm.account_out IS NOT NULL AND
+            NOT (sm.location_dest_id in %(locations)s AND
+                 sm.account_in IS NOT DISTINCT FROM sm.account_out)
 
         GROUP BY sm.product_id, sm.date, sm.reference,
                 sp.partner_id, sm.account_out,
