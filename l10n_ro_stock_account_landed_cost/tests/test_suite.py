@@ -10,6 +10,7 @@ from .test_landed_cost_two_step_reception import (
 )
 from .test_ro_stock_avg import LandedCostAvgCases
 from .test_ro_stock_fifo import LandedCostFifoCases
+from .test_shared_stock_entry import SharedStockEntryCases
 from .test_stock_fifo_internal_transfer import LandedCostInternalTransferCases
 
 
@@ -19,6 +20,7 @@ class TestROStockAccountLandedCost(
     LandedCostFifoCases,
     LandedCostInternalTransferCases,
     LandedCostTwoStepReceptionCases,
+    SharedStockEntryCases,
     TestROStockCommon,
 ):
     """Every scenario that runs on the module's common setup.

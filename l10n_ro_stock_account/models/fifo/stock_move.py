@@ -173,6 +173,11 @@ class StockMove(models.Model):
         )
         if ro_fifo_moves_out:
             moves_out_fifo_splitted = ro_fifo_moves_out._split_for_fifo_assignment()
+            second = ro_fifo_moves_out + moves_out_fifo_splitted
+            # The split has just given every move the value of its layer. A
+            # layer worth 0 leaves no ``value_manual`` behind, so tell apart a
+            # move worth 0 from a move nobody valued.
+            zero_value_moves = second.filtered(lambda m: not m.value_manual)
             for move in moves_out_fifo_splitted:
                 # a split move that took the picked lines over already ships
                 # them: setting the quantity again would put it all on the
@@ -181,9 +186,13 @@ class StockMove(models.Model):
                 if move.product_id.uom_id.compare(lines_qty, move.product_qty):
                     move._set_quantity_done(move.quantity)
                 move.picked = True
-            res += super(
-                StockMove, ro_fifo_moves_out + moves_out_fifo_splitted
-            )._action_done(cancel_backorder=cancel_backorder)
+            if zero_value_moves:
+                second = second.with_context(
+                    l10n_ro_fifo_zero_value_ids=zero_value_moves.ids
+                )
+            res += super(StockMove, second)._action_done(
+                cancel_backorder=cancel_backorder
+            )
         return res
 
     def _set_value(self, correction_quantity=None):
@@ -208,6 +217,9 @@ class StockMove(models.Model):
                     continue
                 if move.value_manual:
                     move.value = move.value_manual
+                    continue
+                if move._l10n_ro_is_fifo_zero_value():
+                    move.value = 0
                     continue
                 value = 0
                 for move_line in move.move_line_ids:
@@ -264,6 +276,13 @@ class StockMove(models.Model):
             move._fifo_neg_apply_compensation()
         return res
 
+    def _l10n_ro_is_fifo_zero_value(self):
+        """The FIFO split of the validation in progress took this move from a
+        layer worth 0. That is its value: walking the stack again would start
+        from the bottom and charge the move with another layer."""
+        self.ensure_one()
+        return self.id in self.env.context.get("l10n_ro_fifo_zero_value_ids", ())
+
     def _get_value_from_origin_move(
         self,
         quantity,
@@ -302,6 +321,9 @@ class StockMove(models.Model):
         res = super()._get_value_from_std_price(
             quantity=quantity, std_price=std_price, at_date=at_date
         )
+        if len(self) == 1 and self._l10n_ro_is_fifo_zero_value():
+            res["value"] = 0
+            return res
         ro_fifo_move_with_origin = self.filtered(
             lambda move: move.company_id.fifo_per_location
             and move.product_id.cost_method == "fifo"
