@@ -100,10 +100,30 @@ class StockMove(models.Model):
             accounting_data["description"] += "\n" + description
         return accounting_data
 
+    def _l10n_ro_get_value_without_landed_cost(self):
+        """Value of the move less the landed costs already applied on it."""
+        self.ensure_one()
+        # A landed cost being validated is done before it reaches the value.
+        validating = self.env.context.get("landed_cost_in_progress")
+        applied = sum(
+            line.additional_landed_cost
+            for lines in (
+                self._get_landed_cost().get(self, []),
+                self._get_l10n_ro_distrib_landed_cost().get(self, []),
+            )
+            for line in lines
+            if line.cost_id.id != validating
+        )
+        return self.value - applied
+
     def _get_value_from_account_move(self, quantity, at_date=None):
-        """For Romania if it has an accounting entry, take the value from there.
-        For landed cost distribution will take real value, not value from standard
-        price, which can be different.
+        """For Romania, a move that went out is worth what was booked for it.
+
+        Its value was settled at validation and cannot be computed again: the
+        FIFO layers are consumed and the cost of the product has changed. The
+        stock entry is shared by all the moves of the picking, so its total is
+        not the value of the move; the move itself keeps it, with the landed
+        costs applied since, which ``_get_value_from_extra`` adds back.
         """
         valuation_data = super()._get_value_from_account_move(quantity, at_date=at_date)
         if not (self.is_l10n_ro_record and self.account_move_id and self._is_out()):
@@ -121,9 +141,9 @@ class StockMove(models.Model):
         # off ``_get_valued_qty()``), so the fallback must be in that
         # unit too - ``self.quantity`` is in the move's own UoM.
         quantity = quantity or self._get_valued_qty()
-        value = self.account_move_id.amount_total_signed
-        if self.l10n_ro_move_type == "internal_transfer":
-            value = value / 2
+        valued_qty = self._get_valued_qty()
+        ratio = quantity / valued_qty if valued_qty else 0
+        value = ratio * self._l10n_ro_get_value_without_landed_cost()
         valuation_data["quantity"] = quantity
         valuation_data["value"] = value
         valuation_data["description"] = self.env._(

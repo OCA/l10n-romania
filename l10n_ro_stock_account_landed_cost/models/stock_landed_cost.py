@@ -98,32 +98,29 @@ class StockLandedCost(models.Model):
         return res
 
     def button_validate(self):
+        # Outgoing moves take their value from the FIFO layers they consumed
+        # at validation time, which `_set_value` can no longer replay once
+        # those layers are gone, so their value is rebuilt here: the value
+        # without any landed cost, read before this one is done, plus every
+        # landed cost distributed on the move. Core computes the lines of a cost
+        # nobody computed; do it first, to know the moves.
+        self.filtered(
+            lambda c: c.state == "draft" and not c.valuation_adjustment_lines
+        ).compute_landed_cost()
+        base_values = {
+            move: move._l10n_ro_get_value_without_landed_cost()
+            for move in self.l10n_ro_distributed_valuation_lines.move_id
+            if move._is_out()
+        }
         res = super().button_validate()
-        for cost in self:
-            for dist_line in cost.l10n_ro_distributed_valuation_lines:
-                # Outgoing moves take their value from the FIFO layers they
-                # consumed at validation time, which `_set_value` can no
-                # longer replay once those layers are gone, so their value is
-                # rebuilt here: the base value without any landed cost, plus
-                # every landed cost distributed on the move.
-                dest_move = dist_line.move_id
-                if dest_move._is_out():
-                    # ``_get_value_from_extra`` is called by core with
-                    # ``_get_valued_qty()``, i.e. in the product UoM.
-                    lc_values = dest_move._get_value_from_extra(
-                        dest_move._get_valued_qty()
-                    )
-                    lc_amount = lc_values.get("value", 0)
-                    # `_get_value()` already adds the distributed landed cost
-                    # through `_get_value_from_extra`; asking for the value
-                    # without it is what keeps `lc_amount` from being counted
-                    # a second time.
-                    base_value = dest_move._get_value_data(add_extra_value=False)[
-                        "value"
-                    ]
-                    dest_move.value = base_value + lc_amount
-                else:
-                    dist_line.move_id._set_value()
+        for move in self.l10n_ro_distributed_valuation_lines.move_id:
+            if move in base_values:
+                # ``_get_value_from_extra`` is called by core with
+                # ``_get_valued_qty()``, i.e. in the product UoM.
+                lc_values = move._get_value_from_extra(move._get_valued_qty())
+                move.value = base_values[move] + lc_values.get("value", 0)
+            else:
+                move._set_value()
         return res
 
     def compute_landed_cost(self):

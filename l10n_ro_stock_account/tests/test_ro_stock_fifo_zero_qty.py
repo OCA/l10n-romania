@@ -159,3 +159,52 @@ class FifoZeroQtyCases:
             0.0,
             msg="The delivery consumes the oldest, zero-value layer",
         )
+
+    def test_fifo_out_move_split_over_a_zero_value_layer(self):
+        """A delivery split over a valued layer and a free one: the part taken
+        from the free layer is worth 0. Walking the stack again for it would
+        start from its bottom and charge the valued layer twice."""
+        self._receive(5, 50, "zv3_po1")
+        self._receive(5, 0, "zv3_po2")
+        out_moves = self._deliver(8, "zv3_so")
+        self.assertAlmostEqual(sum(out_moves.mapped("quantity")), 8.0)
+        self.assertEqual(
+            sorted((m.quantity, round(abs(m.value), 2)) for m in out_moves),
+            [(3.0, 0.0), (5.0, 250.0)],
+        )
+
+    def test_fifo_internal_transfer_from_zero_value_layer(self):
+        """A transfer split over a free layer and a valued one: the part taken
+        from the free layer moves no value, whatever the cost of the product is
+        at that time."""
+        self._receive(5, 0, "zv4_po1")
+        self._receive(5, 50, "zv4_po2")
+        self.assertGreater(self.product_fifo.standard_price, 0)
+        destination = self.env["stock.location"].create(
+            {
+                "name": "Free goods shelf",
+                "usage": "internal",
+                "location_id": self.location.location_id.id,
+                "company_id": self.env.company.id,
+            }
+        )
+        move = self.env["stock.move"].create(
+            {
+                "product_id": self.product_fifo.id,
+                "product_uom": self.product_fifo.uom_id.id,
+                "product_uom_qty": 8,
+                "location_id": self.location.id,
+                "location_dest_id": destination.id,
+                "company_id": self.env.company.id,
+            }
+        )
+        move._action_confirm()
+        move._set_quantity_done(8)
+        move.picked = True
+        moves = move._action_done()
+        self.assertEqual(set(moves.mapped("state")), {"done"})
+        self.assertEqual(set(moves.mapped("l10n_ro_move_type")), {"internal_transfer"})
+        self.assertEqual(
+            sorted((m.quantity, round(m.value, 2)) for m in moves),
+            [(3.0, 150.0), (5.0, 0.0)],
+        )
